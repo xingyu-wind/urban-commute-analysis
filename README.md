@@ -22,6 +22,14 @@ S6 入口：[数仓使用说明](bigdata/README.md)、[知识关联与项目实�
 
 ## 本地运行
 
+Windows 源码开发直接双击根目录 `start-dev.bat`，自动构建当前后端、启动 Java 与 Vite，等待就绪后打开 `http://127.0.0.1:5173`。需要 Java 21 JDK、Node.js 24；缺少前端依赖时自动安装，Maven 优先使用本地缓存，缺失时联网取得。
+
+- 本机快捷模式：没有数据库环境配置时，自动使用 `dist/ui-workbench-install-03` 内已初始化的项目便携 MySQL 和合成预测数据库，无需手填密码或另开 MySQL。凭据由当前 Windows 用户的 DPAPI 解密，只在内存中传递；不生成明文 `.env`，不重新初始化、清空或覆盖数据。可用 `COMMUTE_DEV_PACKAGE` 指向另一份已配置的同类运行包。需保留这份本地运行包及其数据库目录；此入口不是跨机器安装程序。
+- 启动窗口保持打开；关闭窗口会回收其子进程。推荐双击根目录 `stop-dev.bat` 正常停止本次前端、后端及 MySQL，或在启动窗口按 `Ctrl+C`。日志位于运行包的 `state/dev-backend.log`、`state/dev-frontend.log`。
+- 自定义数据库模式：将 `.env.example` 复制为根目录 `.env` 并填写 `DB_URL`、`DB_USER`、`DB_PASSWORD`，自行启动对应的已授权 MySQL。`.env` 已被 Git 忽略，按字面读取，进程环境变量优先；显式配置不完整时会报错，不自动切换数据库。此模式在 Backend、Frontend 两个窗口分别按 `Ctrl+C` 停止。
+
+两种模式均运行当前源码，后端启动会校验并执行 Flyway 迁移；默认后端端口 8080，可用 `SERVER_PORT` 调整，前端代理随之更新。`start-dev.bat -Check` 仅检查配置、命令和端口，不启动服务或连接数据库。
+
 普通Windows使用者优先使用[T2 ZIP候选包说明](docs/guides/windows-zip.md)：联网首次配置自动准备便携运行时，不需要IDE、Git、Maven、Node或独立MySQL服务。该路线使用合成预发布快照，不是离线安装程序或正式Release；阶段实测和限制见[T2报告](docs/stage-reports/T2.md)。下列命令保留为开发环境入口。
 
 先按 [S3 运行说明](docs/guides/s3-mysql.md) 准备已经授权的 MySQL 实例、库和私有进程变量。启动会执行迁移，不能指向未经授权的既有库。构建使用 Windows Maven Wrapper；集成测试必须通过隔离准备器，不直接在持久开发库运行 verify。
