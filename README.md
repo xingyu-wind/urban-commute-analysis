@@ -1,5 +1,7 @@
 # 城市通勤数据分析及智能预测系统
 
+本轮新增城市级上传到实际预测的源码闭环：原创 CSV/JSON → 表单确认与质量报告 → S5 入库 → 统计分析 → 网页后台训练 → S7 校验发布 → 重启查询。操作和依赖见 [城市闭环演示说明](docs/guides/city-workflow.md)，验收证据见 [本轮交付报告](docs/releases/city-workflow-delivery.md)。合成输入与计算结果明确区分，不宣称真实交通准确率。
+
 当前桌面交付目标为 **Windows 1.0.0 单机演示候选版（待独立验收，未正式发布）**。安装程序 `UrbanCommute-Setup-1.0.0.exe` 提供桌面快捷方式和独立应用窗口，内置 Java/Python/MySQL/Chromium 与合成演示数据，首次运行自动初始化。安装、数据保留与验收状态见 [Windows 桌面版说明](docs/guides/windows-desktop.md) 和 [交付报告](docs/releases/windows-1.0.0-delivery.md)。
 
 版本关系：`main(S8)` → `S9` → `T2/T3` → `T3-USB` → `Workbench` → `codex/windows-v1-desktop`。新分支从完整本地 Workbench `13f823b` 延续；旧提交、ZIP、数据库和失败证据保留。`VERSION` 是桌面产品版本；后端原 Maven `0.1.0-SNAPSHOT` 是历史内部组件身份，不冒充重新编译的桌面版本。
@@ -22,9 +24,9 @@ S6 入口：[数仓使用说明](bigdata/README.md)、[知识关联与项目实�
 
 ## 本地运行
 
-Windows 源码开发直接双击根目录 `start-dev.bat`，自动构建当前后端、启动 Java 与 Vite，等待就绪后打开 `http://127.0.0.1:5173`。需要 Java 21 JDK、Node.js 24；缺少前端依赖时自动安装，Maven 优先使用本地缓存，缺失时联网取得。
+Windows 源码开发直接双击根目录 `start-dev.bat`，自动构建当前后端、启动 Java 与 Vite，等待就绪后打开 `http://127.0.0.1:5173`。需要 Java 21 JDK、Node.js 24，以及安装正式锁定依赖的 Python 3.11 `ml/.venv`；缺少前端依赖时自动安装，Maven 优先使用本地缓存，缺失时联网取得。
 
-- 本机快捷模式：没有数据库环境配置时，自动使用 `dist/ui-workbench-install-03` 内已初始化的项目便携 MySQL 和合成预测数据库，无需手填密码或另开 MySQL。凭据由当前 Windows 用户的 DPAPI 解密，只在内存中传递；不生成明文 `.env`，不重新初始化、清空或覆盖数据。可用 `COMMUTE_DEV_PACKAGE` 指向另一份已配置的同类运行包。需保留这份本地运行包及其数据库目录；此入口不是跨机器安装程序。
+- 本机快捷模式：没有数据库环境配置时，复用 `dist/ui-workbench-install-03` 内已初始化的项目便携 MySQL，首次为城市闭环新建专用持久库和单库账号，之后复用该库；旧 model/warehouse 数据库不迁移、不清空、不覆盖，旧预置预测不作为本次上传输出。凭据由当前 Windows 用户的 DPAPI 加密保存，只在内存中传递；不生成明文 `.env`。沿用该本机包的管理员/只读登录身份。可用 `COMMUTE_DEV_PACKAGE` 指向另一份已配置的同类运行包。需保留这份本地运行包、数据库目录及 `data/private/dev-launcher`；此入口不是跨机器安装程序。
 - 启动窗口保持打开；关闭窗口会回收其子进程。推荐双击根目录 `stop-dev.bat` 正常停止本次前端、后端及 MySQL，或在启动窗口按 `Ctrl+C`。日志位于运行包的 `state/dev-backend.log`、`state/dev-frontend.log`。
 - 自定义数据库模式：将 `.env.example` 复制为根目录 `.env` 并填写 `DB_URL`、`DB_USER`、`DB_PASSWORD`，自行启动对应的已授权 MySQL。`.env` 已被 Git 忽略，按字面读取，进程环境变量优先；显式配置不完整时会报错，不自动切换数据库。此模式在 Backend、Frontend 两个窗口分别按 `Ctrl+C` 停止。
 

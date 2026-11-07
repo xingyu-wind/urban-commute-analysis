@@ -1,0 +1,28 @@
+{
+  "alpha": {
+    "rows": 4368,
+    "days": 1092,
+    "first": "2023-10-23T00:30:00Z",
+    "last": "2026-10-18T18:04:00Z",
+    "meanSpeed": "46.11727106227106227106227106",
+    "meanCongestion": "4.720682234432234432234432234",
+    "lastDayMean": "3.1475"
+  },
+  "beta": {
+    "rows": 4368,
+    "days": 1092,
+    "first": "2023-10-23T00:42:00Z",
+    "last": "2026-10-18T18:40:00Z",
+    "meanSpeed": "51.58286630036630036630036630",
+    "meanCongestion": "3.354283424908424908424908425",
+    "lastDayMean": "5.6475"
+  },
+  "problem": {
+    "rows": 13,
+    "accepted": 9,
+    "duplicates": 1,
+    "rejected": 3,
+    "missing": 1,
+    "importStatus": "REJECTED_ENTIRE_FILE"
+  }
+}

@@ -10,6 +10,7 @@ import os
 from pathlib import Path
 import shutil
 import socket
+import subprocess
 import time
 import urllib.request
 import webbrowser
@@ -40,6 +41,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--package', type=Path, required=True)
     parser.add_argument('--api-port', type=int, default=8080)
+    parser.add_argument('--no-open', action='store_true')
     args = parser.parse_args()
     package = args.package.resolve()
     spec = importlib.util.spec_from_file_location('project_portable', package / 'launcher/portable.py')
@@ -53,6 +55,12 @@ def main():
     config['schema'] = config['schemas']['model']
     # Decrypt through Windows current-user DPAPI; never print or write credentials.
     secret = portable.credentials()
+    model_python = Path(os.environ.get('COMMUTE_PYTHON', ROOT / 'ml/.venv/Scripts/python.exe')).resolve()
+    if not model_python.is_file():
+        raise RuntimeError('Missing Python 3.11 model environment. Install ml/.venv with ml and data-pipeline requirement locks; see docs/guides/city-workflow.md.')
+    probe = subprocess.run([str(model_python), '-c', "import sys;sys.path.insert(0,'ml');from forecast import runtime_config;runtime_config()"], cwd=ROOT, capture_output=True)
+    if probe.returncode:
+        raise RuntimeError('Model Python does not match the pinned scientific dependency locks; existing data retained.')
     portable.private_directory(STATE)
     stop_file = STATE / 'stop.request'
     running_file = STATE / 'running.json'
@@ -76,13 +84,38 @@ def main():
             print('Starting project MySQL...', flush=True)
             portable.start_mysql(job, config, secret)
             mysql_started = True
+            # Forward-only migrations run only against this NEW dedicated schema.
+            # Keep old model/warehouse schemas, accounts and data untouched.
+            private_db = STATE / 'city-db.dpapi'
+            if private_db.exists():
+                city_db = json.loads(portable.protect(private_db.read_bytes(), True))
+            else:
+                import secrets
+                import uuid
+                city_db = dict(schema='s3test_'+uuid.uuid4().hex, user='s3t_'+secrets.token_hex(10), password=secrets.token_hex(24))
+                with portable.sql(config, secret, '', root=True) as connection:
+                    with connection.cursor() as cursor:
+                        cursor.execute('SELECT @@server_uuid')
+                        city_db['uuid'] = cursor.fetchone()[0]
+                        cursor.execute('CREATE DATABASE `'+city_db['schema']+'` CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci')
+                        cursor.execute("CREATE USER %s@'%%' IDENTIFIED BY %s",(city_db['user'],city_db['password']))
+                        grant = city_db['schema'].replace('_',r'\_')
+                        cursor.execute('GRANT SELECT,INSERT,UPDATE,DELETE,CREATE,ALTER,INDEX,REFERENCES ON `'+grant+"`.* TO %s@'%%'",(city_db['user'],))
+                private_db.write_bytes(portable.protect(json.dumps(city_db).encode()))
+            print('City workflow database: '+city_db['schema']+' (dedicated; existing demo schemas retained)',flush=True)
+            print('Current source: '+str(ROOT)+' | city-workflow-v1 development | Java build + Vite',flush=True)
             env = portable.clean_env()
-            env.update(DB_URL=f'jdbc:mysql://127.0.0.1:{config["dbPort"]}/{config["schema"]}?connectionTimeZone=UTC',
-                       DB_USER=config['dbUser'], DB_PASSWORD=secret['dbPassword'],
-                       COMMUTE_PYTHON=str(portable.runtime('python')),
+            env.update(DB_URL=f'jdbc:mysql://127.0.0.1:{config["dbPort"]}/{city_db["schema"]}?connectionTimeZone=UTC',
+                       DB_USER=city_db['user'], DB_PASSWORD=city_db['password'],
+                       COMMUTE_PYTHON=str(model_python),
                        COMMUTE_BRIDGE=str(ROOT / 'scripts/s8_adapter_bridge.py'),
                        COMMUTE_PRIVATE_ROOT=str(STATE / 'uploads'),
                        COMMUTE_UPLOAD_TMP=str(STATE / 'multipart'))
+            env.update(TEST_DB_URL=env['DB_URL'], TEST_DB_USER=city_db['user'], TEST_DB_PASSWORD=city_db['password'],
+                       TEST_DB_SCHEMA=city_db['schema'], TEST_DB_SERVER_UUID=city_db['uuid'])
+            for role in ('ADMIN','READER'):
+                env['COMMUTE_BOOTSTRAP_'+role+'_USER']=secret[role]['username']
+                env['COMMUTE_BOOTSTRAP_'+role+'_PASSWORD']=secret[role]['password']
             (STATE / 'multipart').mkdir(exist_ok=True)
             java = shutil.which('java')
             node = shutil.which('node')
@@ -100,9 +133,10 @@ def main():
             job.launch([node, ROOT / 'frontend/node_modules/vite/bin/vite.js', '--host', '127.0.0.1',
                         '--port', '5173', '--strictPort'], 'dev-frontend', env=web_env, cwd=ROOT / 'frontend')
             wait_http('http://127.0.0.1:5173', job, stop_file)
-            portable.write(running_file, dict(pid=os.getpid(), ready=True, url='http://127.0.0.1:5173', package=str(package)))
+            portable.write(running_file, dict(pid=os.getpid(), ready=True, url='http://127.0.0.1:5173', package=str(package),
+                sourcePath=str(ROOT), workflowVersion='city-workflow-v1', backendSha256=portable.sha(ROOT/'backend/target/urban-commute-backend-0.1.0-SNAPSHOT.jar')))
             print('READY: http://127.0.0.1:5173 | Use stop-dev.bat or Ctrl+C here to stop all services.', flush=True)
-            webbrowser.open('http://127.0.0.1:5173')
+            if not args.no_open: webbrowser.open('http://127.0.0.1:5173')
             while not stop_file.exists():
                 if any(child.poll() is not None for child in job.children):
                     raise RuntimeError('A service exited; inspect development logs.')

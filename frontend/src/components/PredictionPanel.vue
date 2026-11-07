@@ -3,6 +3,7 @@ import { computed, onUnmounted, ref, watch } from 'vue'
 import { getPredictions } from '../api/prediction'
 import type { PredictionResponse } from '../types/prediction'
 import TrafficChart from './TrafficChart.vue'
+import ForecastTask from './ForecastTask.vue'
 const props = withDefaults(defineProps<{ cityId: string; datasetId?: string; compact?: boolean }>(), { datasetId: '', compact: false })
 const result = ref<PredictionResponse | null>(null), error = ref(''), busy = ref(false)
 let generation = 0
@@ -16,6 +17,15 @@ async function load() {
 watch(() => [props.cityId, props.datasetId], () => { void load() }, { immediate: true })
 onUnmounted(() => { generation++ })
 const release = computed(() => result.value?.data.release)
+const selectionReason = computed(() => {
+  const validation = result.value?.data.evaluations.filter(e => e.split === 'validation') ?? []
+  const selected = validation.find(e => e.modelName === release.value?.modelName)
+  const baselines = validation.filter(e => ['naive', 'seasonal7'].includes(e.modelName)).sort((a, b) => a.mae - b.mae || a.rmse - b.rmse)
+  if (!selected || !baselines[0]) return ''
+  const baseline = baselines[0]
+  const improvement = baseline.mae > 0 ? `${((baseline.mae - selected.mae) / baseline.mae * 100).toFixed(2)}%` : '基线误差为0，不计算百分比'
+  return `本次选择 ${selected.modelName}，验证 MAE ${selected.mae.toFixed(6)}；最佳基线 ${baseline.modelName} 的验证 MAE ${baseline.mae.toFixed(6)}；相对改善 ${improvement}。按验证 MAE、RMSE、固定顺序及1%回退规则选择，测试集未参与选模。`
+})
 const option = computed(() => {
   const h = result.value?.data.history ?? [], p = result.value?.data.predictions ?? []
   return { animation: false, aria: { enabled: true }, tooltip: { trigger: 'axis', confine: true, renderMode: 'richText' },
@@ -32,6 +42,7 @@ const option = computed(() => {
 <template>
   <section class="panel prediction-panel" :class="{ compact }" data-testid="prediction-panel" :aria-busy="busy">
     <div class="prediction-heading"><div><p class="eyebrow">NEXT 7 DAYS / FORECAST</p><h2>七日拥堵预测</h2></div><form @submit.prevent="load"><button :disabled="busy">{{ busy ? '查询中…' : '刷新预测' }}</button></form></div>
+    <ForecastTask v-if="!compact && datasetId" :city-id="cityId" :dataset-id="datasetId" @published="load" />
     <p v-if="busy" class="state-box" role="status">正在读取已发布预测…</p>
     <div v-else-if="error" role="alert" class="state-box error-state"><p>{{ error }}</p><button @click="load">重试预测</button></div>
     <template v-else-if="result">
@@ -43,6 +54,7 @@ const option = computed(() => {
           <table data-testid="prediction-points" class="prediction-points"><thead><tr><th>预测日期 UTC</th><th>拥堵指数 / 10</th></tr></thead><tbody><tr v-for="p in result.data.predictions" :key="p.date"><td>{{ p.date }}</td><td>{{ p.value.toFixed(6) }}</td></tr></tbody></table></div>
         <p class="prediction-limitation" data-testid="prediction-limitation">{{ release.limitation }}</p>
         <details v-if="!compact" class="model-details"><summary>模型详情 · 版本、输入与回测</summary>
+          <p data-testid="model-selection-reason">{{ selectionReason }}</p>
           <dl><dt>完整模型版本</dt><dd>{{ release.modelVersion }}</dd><dt>数据版本 / 输入 SHA-256</dt><dd>{{ release.datasetVersion }} / {{ release.inputSha256 }}</dd>
           <dt>训练时间 / 预测生成时间 UTC</dt><dd>{{ release.trainedAt }} / {{ release.generatedAt }}</dd>
           <dt>数据截止 UTC（不含此时点）</dt><dd>{{ release.dataCutoff }}</dd>

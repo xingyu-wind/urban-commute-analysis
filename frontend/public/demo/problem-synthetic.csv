@@ -1,0 +1,14 @@
+﻿city_id,city_name,dataset_id,dataset_version,source_type,speed_unit,congestion_unit,timezone,sampling,target_type,observed_at,collected_at,avg_speed_kmh,congestion_index
+demo-problem,原创合成问题城,demo-problem-v1,1,synthetic_test,km/h,0-10,UTC,four-6h-slots,CITY,2023-10-23T00:30:00Z,2023-10-23T00:31:00Z,45.04,4.99
+demo-problem,原创合成问题城,demo-problem-v1,1,synthetic_test,km/h,0-10,UTC,four-6h-slots,CITY,2023-10-23T06:14:00Z,2023-10-23T06:15:00Z,,5.13
+demo-problem,原创合成问题城,demo-problem-v1,1,synthetic_test,km/h,0-10,UTC,four-6h-slots,CITY,invalid-time,2023-10-23T12:32:00Z,43.52,5.37
+demo-problem,原创合成问题城,demo-problem-v1,1,synthetic_test,km/h,0-10,UTC,four-6h-slots,CITY,2023-10-23T18:32:00Z,2023-10-23T18:33:00Z,42.40,11
+demo-problem,原创合成问题城,demo-problem-v1,1,synthetic_test,km/h,0-10,UTC,four-6h-slots,CITY,2023-10-24T00:06:00Z,2023-10-24T00:07:00Z,44.36,5.16
+demo-problem,原创合成问题城,demo-problem-v1,1,synthetic_test,km/h,0-10,UTC,four-6h-slots,CITY,2023-10-24T06:14:00Z,2023-10-24T06:15:00Z,42.24,5.69
+demo-problem,原创合成问题城,demo-problem-v1,1,synthetic_test,km/h,0-10,UTC,four-6h-slots,CITY,2023-10-24T12:05:00Z,2023-10-24T12:06:00Z,44.80,5.05
+demo-problem,原创合成问题城,demo-problem-v1,1,synthetic_test,km/h,0-10,UTC,four-6h-slots,CITY,2023-10-24T18:15:00Z,2023-10-24T18:16:00Z,42.44,5.64
+demo-problem,原创合成问题城,demo-problem-v1,1,synthetic_test,km/h,0-10,UTC,four-6h-slots,CITY,2023-10-25T00:41:00Z,2023-10-25T00:42:00Z,44.84,5.04
+demo-problem,原创合成问题城,demo-problem-v1,1,synthetic_test,km/h,0-10,UTC,four-6h-slots,CITY,2023-10-25T06:04:00Z,2023-10-25T06:05:00Z,43.08,5.48
+demo-problem,原创合成问题城,demo-problem-v1,1,synthetic_test,km/h,0-10,UTC,four-6h-slots,CITY,2023-10-25T12:03:00Z,2023-10-25T12:04:00Z,43.44,5.39
+demo-problem,原创合成问题城,demo-problem-v1,1,synthetic_test,km/h,0-10,UTC,four-6h-slots,CITY,2023-10-25T18:18:00Z,2023-10-25T18:19:00Z,40.84,6.04
+demo-problem,原创合成问题城,demo-problem-v1,1,synthetic_test,km/h,0-10,UTC,four-6h-slots,CITY,2023-10-23T00:30:00Z,2023-10-23T00:31:00Z,45.04,4.99

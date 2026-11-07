@@ -33,7 +33,8 @@ public class SecurityConfig {
         boolean protectedRoute = java.util.Set.of("/api/v1/auth/me", "/api/v1/auth/logout",
             "/api/v1/auth/login", "/api/v1/auth/csrf", "/api/v1/operations/tasks",
             "/api/v1/operations/uploads").contains(path)
-            || path.matches("/api/v1/operations/imports/[^/]+/(confirm|execute|retry)");
+            || path.matches("/api/v1/operations/imports/[^/]+/(confirm|execute|retry)")
+            || path.matches("/api/v1/operations/forecasts(/check|/[^/]+/retry)?");
         // Denial, not a forward to MVC: an unlisted future Controller cannot execute.
         return protectedRoute ? (signedIn ? 403 : 401) : 404;
     }
@@ -68,6 +69,8 @@ public class SecurityConfig {
                 .requestMatchers(HttpMethod.GET, "/api/v1/auth/csrf").permitAll()
                 .requestMatchers(HttpMethod.POST, "/api/v1/auth/login").permitAll()
                 .requestMatchers(HttpMethod.GET, "/api/v1/operations/tasks").hasAnyRole("ADMIN", "READER")
+                .requestMatchers(HttpMethod.GET, "/api/v1/operations/forecasts", "/api/v1/operations/forecasts/check").hasAnyRole("ADMIN", "READER")
+                .requestMatchers(HttpMethod.POST, "/api/v1/operations/forecasts", "/api/v1/operations/forecasts/{id}/retry").hasRole("ADMIN")
                 .requestMatchers(HttpMethod.POST, "/api/v1/operations/uploads",
                     "/api/v1/operations/imports/{id}/confirm", "/api/v1/operations/imports/{id}/execute",
                     "/api/v1/operations/imports/{id}/retry").hasRole("ADMIN")

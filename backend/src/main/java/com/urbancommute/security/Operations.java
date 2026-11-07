@@ -94,12 +94,14 @@ public class Operations {
                 if(changed!=1) throw new OperationFailure(409,"ALREADY_CONFIRMED");
                 audit.record(req.getRemoteUser(),"CONFIRM",id,"SUCCESS",req);
             });
-            return Map.of("id",id,"configurationSha256",config.path("configurationSha256").asText(),"confirmedBy",req.getRemoteUser());
+            return Map.of("id",id,"configurationSha256",config.path("configurationSha256").asText(),"confirmedBy",req.getRemoteUser(),"quality",config.path("quality"));
         } catch(OperationFailure e) { audit.record(req.getRemoteUser(),"CONFIRM",id,e.code,req); throw e; }
     }
     public Object execute(String id, boolean retry, HttpServletRequest req) {
         Map<String,Object> record=row(id);
         if(record.get("configuration")==null) { audit.record(req.getRemoteUser(),"IMPORT",id,"UNCONFIRMED",req); throw new OperationFailure(409,"UNCONFIRMED"); }
+        boolean cityMode=json(record.get("configuration")).path("mode").asText().equals("city-upload-v1");
+        if (cityMode && json(record.get("configuration")).path("quality").path("status").asText().equals("REJECTED")) throw new OperationFailure(422,"QUALITY_REJECTED");
         String job=UUID.randomUUID().toString();
         // Compare-and-set/unique key prevents concurrent duplicate execution across server instances.
         if(retry) {
@@ -122,14 +124,18 @@ public class Operations {
         Path output=dir(id).resolve("normalized.json");
         try {
             erase(output);
-            JsonNode result=worker.run(Map.of("action","import","file",dir(id).resolve("input."+record.get("extension")).toString(),
-                    "configuration",json(record.get("configuration")),"normalized",output.toString()),dir(id));
+            JsonNode result=worker.run(Map.of("action","import","id",id,"directory",dir(id).toString(),"file",dir(id).resolve("input."+record.get("extension")).toString(),
+                    "configuration",json(record.get("configuration")),"normalized",output.toString()),dir(id),cityMode);
+            if (result.path("status").asText().equals("REJECTED")) throw new OperationFailure(422,"QUALITY_REJECTED");
             tx.executeWithoutResult(s -> {
                 jdbc.update("UPDATE managed_job SET status='SUCCEEDED',output_sha256=?,quality=?,updated_at=UTC_TIMESTAMP(3) WHERE id=? AND status='RUNNING'",
                     result.path("outputSha256").asText(),result.path("quality").toString(),jobId);
                 audit.record(req.getRemoteUser(),"IMPORT_FINISHED",jobId,"SUCCEEDED",req);
             });
-            return Map.of("jobId",jobId,"status","SUCCEEDED","outputSha256",result.path("outputSha256").asText(),"quality",result.path("quality"));
+            var response=new LinkedHashMap<String,Object>();
+            response.put("jobId",jobId); response.put("status","SUCCEEDED"); response.put("outputSha256",result.path("outputSha256").asText()); response.put("quality",result.path("quality"));
+            if(cityMode) { response.put("cityId",result.path("cityId").asText()); response.put("datasetId",result.path("datasetId").asText()); response.put("batch",result.path("batch")); }
+            return response;
         } catch(Exception e) {
             erase(output);
             String code=e instanceof OperationFailure f ? f.code : "IMPORT_FAILED";
@@ -142,7 +148,7 @@ public class Operations {
     }
     public Object tasks() {
         // Explicit projections: never expose raw file names, documents, rejected records or paths.
-        return Map.of("imports",jdbc.queryForList("SELECT id,import_id,status,attempts,operated_by,input_sha256,mapping_sha256,output_sha256,error_code,updated_at FROM managed_job ORDER BY updated_at DESC LIMIT 100"),
+        return Map.of("imports",jdbc.queryForList("SELECT id,import_id,status,attempts,operated_by,input_sha256,mapping_sha256,output_sha256,quality,error_code,updated_at FROM managed_job ORDER BY updated_at DESC LIMIT 100"),
             "etl",jdbc.queryForList("SELECT batch_id,status,attempts,source_sha256,file_sha256,input_count,written_count,error_code,started_at,finished_at FROM etl_batch ORDER BY started_at DESC LIMIT 100"),
             "hive",jdbc.queryForList("SELECT release_id,status,content_sha256,ads_sha256,row_count,error_code,published_at FROM warehouse_release ORDER BY captured_at DESC LIMIT 100"),
             "ml",jdbc.queryForList("SELECT job_id,status,model_version,dataset_id,city_id,content_sha256,data_cutoff,attempts,published_at FROM prediction_job ORDER BY generated_at DESC LIMIT 100"));

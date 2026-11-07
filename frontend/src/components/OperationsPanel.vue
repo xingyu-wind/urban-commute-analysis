@@ -1,5 +1,7 @@
 <script setup lang="ts">
 import { onMounted, ref } from 'vue'
+import CityUploadWizard from './CityUploadWizard.vue'
+const emit = defineEmits<{ imported: [value: { cityId: string; datasetId: string }] }>()
 
 const identity = ref<{ username: string; role: string } | null>(null)
 const username = ref(''), password = ref(''), message = ref(''), busy = ref(false)
@@ -17,7 +19,11 @@ async function request(path: string, init: RequestInit = {}) {
   const response = await fetch('/api/v1/' + path, { ...init, credentials: 'same-origin' })
   if (response.status === 401) { identity.value = null; throw new Error('请登录，或会话已经失效 (401)') }
   if (response.status === 403) throw new Error('当前账号无操作权限或安全凭证已失效 (403)')
-  if (!response.ok) throw new Error(`操作被拒绝 (${response.status})`)
+  if (!response.ok) {
+    const error = await response.json().catch(() => ({}))
+    const labels: Record<string, string> = { INVALID_FILENAME: '请使用英文字母、数字、下划线、点或短横线命名 CSV/JSON 文件，名称不要超过100个字符。', FILE_SIZE: '文件必须非空且不超过2 MiB。', FILE_TYPE: '文件类型不受支持，请选择 CSV 或平面 JSON。', ADAPTER_REJECTED: '文件未通过检查，请核对编码、表头、记录格式和行数限制。' }
+    throw new Error(`${labels[error.code] ?? '操作被拒绝'} (${error.code ?? response.status})`)
+  }
   return response.json()
 }
 async function perform(action: () => Promise<void>) {
@@ -72,6 +78,7 @@ onMounted(async () => {
   <section class="panel operations-panel" aria-labelledby="operations-title">
     <h2 id="operations-title">权限与运行管理</h2>
     <p>管理员可上传并确认映射；只读账号可查看任务。分析功能无需登录。</p>
+    <p><a href="/demo/template.csv" download>下载模板</a> · <a href="/demo/alpha-synthetic.csv" download>下载演示数据 A（原创合成城市）</a> · <a href="/demo/beta-synthetic.csv" download>下载演示数据 B</a> · <a href="/demo/problem-synthetic.csv" download>下载问题样例</a></p>
     <form v-if="!identity" @submit.prevent="login" class="operations-form">
       <label>账号<input v-model="username" autocomplete="username" required maxlength="64"></label>
       <label>密码<input v-model="password" type="password" autocomplete="current-password" required maxlength="72"></label>
@@ -84,10 +91,12 @@ onMounted(async () => {
       <button :disabled="busy" @click="perform(refresh)">刷新任务</button>
       <div v-if="identity.role === 'ADMIN'" class="operations-form">
         <h3>1. 上传与字段分析</h3>
-        <p>限 2 MiB CSV / 平面 JSON；仅上传有权使用的文件。外部原始文件保留于隔离目录。</p>
+        <p>限 2 MiB、20,000 行、400 列的 CSV / 平面 JSON；文件名使用英文字符。仅上传有权使用的文件，原始文件保留于私有目录。</p>
         <label>数据文件<input type="file" accept=".csv,.json" @change="file = ($event.target as HTMLInputElement).files?.[0] ?? null"></label>
         <button :disabled="busy || !file" @click="upload">上传并分析</button>
         <template v-if="proposal">
+          <CityUploadWizard :key="importId" :proposal="proposal" :import-id="importId" @changed="refresh" @imported="emit('imported', $event)" />
+          <details><summary>高级研究 JSON 配置（仅隔离研究路径）</summary>
           <p>字段分析完成，建议状态：{{ proposal.state }}。建议本身不可执行。</p>
           <details><summary>查看字段、候选映射及未确认项</summary><pre data-testid="proposal">{{ JSON.stringify(proposal, null, 2) }}</pre></details>
           <h3>2. 核对与确认映射</h3>
@@ -97,6 +106,7 @@ onMounted(async () => {
           <h3>3. 导入与质量检查</h3>
           <p>复用 S7 标准化和任务适用性检查。成功仅产生隔离研究输入；训练和正式发布仍使用既有受控离线流程。</p>
           <button :disabled="busy || !confirmed" @click="execute()">执行导入校验</button>
+          </details>
         </template>
       </div>
       <div v-if="tasks" class="operations-tasks">
@@ -120,6 +130,7 @@ onMounted(async () => {
 <style scoped>
 .operations-panel { margin-block: 1.5rem; padding: clamp(16px, 3vw, 32px); min-width: 0; }
 .operations-form { display: grid; gap: 12px; margin-block: 20px; }
+.operations-form > * { min-width: 0; }
 label { display: grid; gap: 6px; }
 input, textarea { max-width: 100%; min-width: 0; padding: 10px; border: 1px solid #bdc8cf; border-radius: 6px; font: inherit; }
 pre { white-space: pre-wrap; overflow-wrap: anywhere; background: #f2f5f7; padding: 12px; max-height: 380px; overflow: auto; font-size: 12px; }

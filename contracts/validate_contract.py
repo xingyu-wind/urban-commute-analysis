@@ -86,8 +86,12 @@ def load_contract():
     if spec["openapi"] != "3.1.0":
         raise ValueError("This suite requires OpenAPI 3.1.0")
     security_paths = {'/api/v1/auth/' + name for name in ('csrf','me','login','logout')} | {'/api/v1/operations/tasks','/api/v1/operations/uploads'} | {'/api/v1/operations/imports/{id}/' + name for name in ('confirm','execute','retry')}
-    if set(spec["paths"]) != PATHS | security_paths:
-        raise ValueError("Expected released analytics and S8 security endpoints")
+    forecast_paths = {'/api/v1/operations/forecasts': {'get','post'}, '/api/v1/operations/forecasts/check': {'get'}, '/api/v1/operations/forecasts/{id}/retry': {'post'}}
+    if set(spec["paths"]) != PATHS | security_paths | set(forecast_paths):
+        raise ValueError("Expected analytics, security and controlled city forecast endpoints")
+    for path, methods in forecast_paths.items():
+        if set(spec['paths'][path]) != methods:
+            raise ValueError('Unexpected city forecast methods')
     for path in PATHS:
         item = spec['paths'][path]
         if set(item) != {"get"}:

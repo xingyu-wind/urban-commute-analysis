@@ -39,6 +39,7 @@ try {
   await page.getByLabel('数据文件',{exact:true}).setInputFiles(process.env.S8_FIXTURE)
   await page.getByRole('button',{name:'上传并分析',exact:true}).click()
   await expect(page.getByTestId('proposal')).toContainText('PROPOSED',{timeout:60000})
+  await page.getByText('高级研究 JSON 配置（仅隔离研究路径）',{exact:true}).click()
   await expect(page.getByRole('button',{name:'执行导入校验',exact:true})).toBeDisabled()
   await page.getByLabel('完整映射审查 JSON',{exact:true}).fill(process.env.S8_REVIEW)
   await page.getByRole('button',{name:'确认映射与使用权',exact:true}).click()

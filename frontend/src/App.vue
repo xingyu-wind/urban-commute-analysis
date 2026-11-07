@@ -67,6 +67,9 @@ async function refresh() {
   } finally { if (!disposed && g === generation) loading.value = false }
 }
 function navigate(id: Page) { active.value = id; location.hash = id; window.scrollTo({ top: 0, behavior: 'instant' }) }
+async function imported(value: { cityId: string; datasetId: string }) {
+  await refresh(); selectCity(value.cityId); datasetId.value = value.datasetId; navigate('traffic')
+}
 function hashChanged() { active.value = readPage() }
 async function fullscreen() {
   fullscreenError.value = ''
@@ -105,7 +108,7 @@ onUnmounted(() => { disposed = true; generation++; clearInterval(interval); wind
           <PredictionPanel v-show="['overview', 'prediction', 'screen'].includes(active)" :key="'prediction/' + selectedId + '/' + datasetId" :city-id="selectedId" :dataset-id="datasetId" :compact="active !== 'prediction'" />
           <section v-if="active === 'traffic'" class="warehouse-entry"><button :aria-expanded="warehouseVisible" @click="warehouseVisible = !warehouseVisible">{{ warehouseVisible ? '收起数仓快照' : '查看 Hive 数仓快照与同窗比较' }}</button><WarehousePanel v-if="warehouseVisible" :city-id="selectedId" :dataset-id="datasetId" /></section>
         </template>
-        <OperationsPanel v-if="active === 'management'" />
+        <OperationsPanel v-if="active === 'management'" @imported="imported" />
         <details v-if="dataset && active !== 'management' && active !== 'screen'" class="data-details"><summary>数据详情与使用边界</summary><p>{{ sourceLabels[dataset.sourceType] }}（{{ dataset.sourceType }}）· {{ dataset.datasetId }}。来源及许可状态仅为数据库登记，不表示外部授权真实性已经核实。合成演示不能用于判断真实交通准确率。</p><p>CITY、REGION、ROAD 独立统计；样本数量为观测条数。日期使用 UTC，结束日期不包含当日；预测窗口由已发布模型的数据截止日决定。</p><dl><template v-for="(range, level) in dataset.levels" :key="level"><dt>{{ level }} · {{ range.sampleCount }} 条</dt><dd>{{ range.firstObservedAt ?? '无观测' }} → {{ range.lastObservedAt ?? '无观测' }}</dd></template></dl></details>
         <footer><span>城市通勤 · 数据驱动出行洞察</span><span>统计与预测来自已发布数据</span></footer>
       </main>

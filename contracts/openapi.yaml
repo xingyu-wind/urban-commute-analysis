@@ -1225,6 +1225,87 @@ paths:
         schema:
           type: string
           format: uuid
+  /api/v1/operations/forecasts:
+    get:
+      operationId: getCityForecastTasks
+      summary: Persistent tasks for one city and dataset (ADMIN or READER)
+      security:
+        - SessionCookie: []
+      parameters: &forecastTargetParameters
+        - {name: cityId, in: query, required: true, schema: {type: string, maxLength: 64}}
+        - {name: datasetId, in: query, required: true, schema: {type: string, maxLength: 64}}
+      responses:
+        '200':
+          description: Tasks in reverse creation order; JSON columns are serialized strings
+          content:
+            application/json:
+              schema: {type: array, items: {$ref: '#/components/schemas/CityForecastTask'}}
+        '401':
+          description: Login required
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/S8Error'}
+    post:
+      operationId: startCityForecast
+      summary: ADMIN + CSRF; re-admit S7 input, enqueue fixed worker, reuse identical/active task
+      security:
+        - SessionCookie: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [cityId, datasetId]
+              properties:
+                cityId: {type: string, maxLength: 64}
+                datasetId: {type: string, maxLength: 64}
+      responses:
+        '200':
+          description: Durable task accepted or reused; training runs outside the request
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/CityForecastTask'}
+        '422':
+          description: No committed input or insufficient S7 history/coverage
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/S8Error'}
+  /api/v1/operations/forecasts/check:
+    get:
+      operationId: checkCityForecast
+      summary: Reuse S7 admission and full lineage checks without training (ADMIN or READER)
+      security:
+        - SessionCookie: []
+      parameters: *forecastTargetParameters
+      responses:
+        '200':
+          description: Complete eligible daily history
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [days, samples, cutoff, status]
+                properties:
+                  days: {type: integer, minimum: 365}
+                  samples: {type: integer, minimum: 1460}
+                  cutoff: {type: string, format: date-time}
+                  status: {const: READY}
+  /api/v1/operations/forecasts/{id}/retry:
+    post:
+      operationId: retryCityForecast
+      summary: ADMIN + CSRF; retry FAILED tasks in a fresh private artifact directory
+      security:
+        - SessionCookie: []
+      parameters:
+        - {name: id, in: path, required: true, schema: {type: string, format: uuid}}
+      responses:
+        '200':
+          description: Task requeued; a competing active task is rejected
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/CityForecastTask'}
 components:
   securitySchemes:
     SessionCookie:
@@ -1232,6 +1313,30 @@ components:
       in: cookie
       name: JSESSIONID
   schemas:
+    CityForecastTask:
+      type: object
+      required: [id, city_id, dataset_id, status, import_ids, operated_by, error_code, result, events]
+      properties:
+        id: {type: string, format: uuid}
+        city_id: {type: string}
+        dataset_id: {type: string}
+        status: {enum: [WAITING, RUNNING, SUCCEEDED, FAILED]}
+        import_ids: {type: string, description: JSON array of managed_import IDs}
+        operated_by: {type: string}
+        error_code: {type: [string, 'null']}
+        result: {type: [string, 'null'], description: JSON containing publication ID and measured elapsedSeconds}
+        events:
+          type: array
+          maxItems: 100
+          description: Persistent forecast audit events, newest first; failed outcomes remain after retry
+          items:
+            type: object
+            required: [occurredAt, actor, action, outcome]
+            properties:
+              occurredAt: {type: string, format: date-time}
+              actor: {type: string}
+              action: {type: string}
+              outcome: {type: string}
     WarehouseMetric:
       type: object
       additionalProperties: false
@@ -2253,6 +2358,8 @@ components:
           pattern: ^[0-9a-f]{64}$
         confirmedBy:
           type: string
+        quality:
+          type: [object, 'null']
     S8Imported:
       type: object
       additionalProperties: false
@@ -2262,6 +2369,12 @@ components:
       - outputSha256
       - quality
       properties:
+        cityId:
+          type: string
+        datasetId:
+          type: string
+        batch:
+          type: object
         jobId:
           type: string
           format: uuid
