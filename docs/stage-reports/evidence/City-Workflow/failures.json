@@ -1,0 +1,35 @@
+{
+  "noRequestMocking": true,
+  "mode": "failures",
+  "startedAt": "2026-11-06T03:18:08.830Z",
+  "steps": [
+    {
+      "name": "short-history-stats-accepted-forecast-refused",
+      "status": 422,
+      "code": "INSUFFICIENT_HISTORY_OR_COVERAGE"
+    },
+    {
+      "name": "conflict-rolls-back-all-observations",
+      "code": "DATA_CONFLICT"
+    },
+    {
+      "name": "actual-worker-terminated-failed-pointer-preserved",
+      "taskId": "4a6dacda-65b7-4acb-93ac-9b5e7e22c985",
+      "error": "WORKER_UNAVAILABLE",
+      "priorPublication": "40702360d1e505ee57facde63c9b7042"
+    },
+    {
+      "name": "actual-worker-failure-retry-succeeded",
+      "taskId": "4a6dacda-65b7-4acb-93ac-9b5e7e22c985"
+    },
+    {
+      "name": "real-task-pending-for-restart",
+      "taskId": "1b273793-5a77-40a2-b5ac-827ee31eea0e",
+      "status": "WAITING"
+    }
+  ],
+  "cities": {},
+  "pageErrors": [],
+  "interruptedTask": "1b273793-5a77-40a2-b5ac-827ee31eea0e",
+  "passed": true
+}

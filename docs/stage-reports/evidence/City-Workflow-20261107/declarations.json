@@ -1,0 +1,338 @@
+{
+  "noRequestMocking": true,
+  "mode": "boundaries",
+  "startedAt": "2026-11-07T02:04:52.894Z",
+  "steps": [
+    {
+      "name": "unit-declaration-boundary",
+      "status": 422,
+      "code": "FILE_METADATA_CONFLICT"
+    },
+    {
+      "name": "collection-declaration-boundary",
+      "status": 422,
+      "code": "CONFIRM_COLLECTION_TIME"
+    },
+    {
+      "name": "regional-records-refused",
+      "status": 422,
+      "code": "CITY_LEVEL_REQUIRED"
+    },
+    {
+      "name": "existing-collection-field-cannot-be-overridden-in-form"
+    }
+  ],
+  "cities": {},
+  "pageErrors": [],
+  "taskResponses": [
+    {
+      "id": "b5169f48-c945-47fe-8ce5-be8fdae7eb19",
+      "city_id": "demo-alpha",
+      "dataset_id": "demo-alpha-v1",
+      "request_sha256": "1d4d0310b134c5805e3d650c3af264b076bdf4b209cdcac062dd2536c61bc69f",
+      "active_scope": null,
+      "status": "SUCCEEDED",
+      "operated_by": "demo-admin",
+      "import_ids": "[\"07b4bc44-8587-4f32-8ce4-9b3b44712b87\", \"0d5b971b-41af-4d48-93dd-8432c19ca2ea\", \"277797c1-c5a6-4a01-831e-03450829c28f\", \"4c896fdd-9e27-46dc-ab74-50e8317519ea\", \"57972c79-26e4-4821-b768-ee583c14c4d9\", \"5b6b0951-5fcc-4e5f-866b-5ca5ad5415ec\", \"74f0fd92-d398-4b37-913d-7d6f9685d8d7\", \"846709c9-7c38-418c-abb9-165f9154c0bb\", \"87426e50-0a47-4d60-9943-e8b40ca8c890\", \"9b1909cc-e3f0-474e-affa-58e910c60a66\", \"a8631f14-f8a3-4139-8644-2cab55e1be5d\", \"b5499cd8-40c2-4817-879f-92d7a9f17b30\", \"c6deebbc-b04b-45b7-9025-e85378da1c40\", \"d85b757e-e209-4bed-8aec-ae52a0b2fde0\", \"d931ec1e-b1f6-4a93-bcba-33d293199318\", \"e9be26fc-e090-452d-b637-243fefbc097f\", \"ed4b536c-26b4-4597-8b6d-6dad3a67efe0\", \"efc23f4f-cb35-4273-8f03-bdc37b6bc7c0\", \"fdc6093a-48ed-4bfb-81e1-213d87b8d24f\"]",
+      "result": "{\"model\": \"random_forest\", \"status\": \"SUCCEEDED\", \"metrics\": {\"mae\": 0.10751493045839496, \"rmse\": 0.13047303076755112}, \"dataCutoff\": \"2026-10-19T00:00:00.000Z\", \"publication\": {\"jobId\": \"d078095d88b2427b9c834caed356c93c\", \"reused\": false, \"verification\": {\"method\": \"fresh deterministic replay; no deserialization\", \"inputSha256\": \"ec29cabd2f075cbc9848732755f6a4c72b227dc27c2d1b149b52c012b5283813\", \"modelVersion\": \"4b939c70b48a11fea2462839ecb9394aef24e7f0b0017d2cb4a12e3704c87578\", \"verifiedPredictionCount\": 7}}, \"elapsedSeconds\": 30.219}",
+      "error_code": null,
+      "created_at": "2026-11-07T02:00:35.57",
+      "updated_at": "2026-11-07T02:03:06.287",
+      "events": [
+        {
+          "occurredAt": "2026-11-07T02:03:06.289000Z",
+          "actor": "demo-admin",
+          "action": "FORECAST_FINISHED",
+          "outcome": "SUCCEEDED"
+        },
+        {
+          "occurredAt": "2026-11-07T02:02:31.946000Z",
+          "actor": "demo-admin",
+          "action": "FORECAST_RETRY",
+          "outcome": "WAITING"
+        },
+        {
+          "occurredAt": "2026-11-07T02:01:54.198000Z",
+          "actor": "demo-admin",
+          "action": "FORECAST_RECOVERED",
+          "outcome": "SERVER_RESTARTED"
+        },
+        {
+          "occurredAt": "2026-11-07T02:00:35.571000Z",
+          "actor": "demo-admin",
+          "action": "FORECAST",
+          "outcome": "WAITING"
+        }
+      ]
+    },
+    {
+      "id": "aa4d9f79-0467-4410-bea7-4a0b1d3ebbb1",
+      "city_id": "demo-alpha",
+      "dataset_id": "demo-alpha-v1",
+      "request_sha256": "214b97900620632ffe1294e7b8d30c1577d9bc19854c1245d04c2fe77449e3a7",
+      "active_scope": null,
+      "status": "SUCCEEDED",
+      "operated_by": "demo-admin",
+      "import_ids": "[\"07b4bc44-8587-4f32-8ce4-9b3b44712b87\", \"0d5b971b-41af-4d48-93dd-8432c19ca2ea\", \"277797c1-c5a6-4a01-831e-03450829c28f\", \"4c896fdd-9e27-46dc-ab74-50e8317519ea\", \"5b6b0951-5fcc-4e5f-866b-5ca5ad5415ec\", \"74f0fd92-d398-4b37-913d-7d6f9685d8d7\", \"846709c9-7c38-418c-abb9-165f9154c0bb\", \"87426e50-0a47-4d60-9943-e8b40ca8c890\", \"9b1909cc-e3f0-474e-affa-58e910c60a66\", \"a8631f14-f8a3-4139-8644-2cab55e1be5d\", \"b5499cd8-40c2-4817-879f-92d7a9f17b30\", \"c6deebbc-b04b-45b7-9025-e85378da1c40\", \"d85b757e-e209-4bed-8aec-ae52a0b2fde0\", \"d931ec1e-b1f6-4a93-bcba-33d293199318\", \"e9be26fc-e090-452d-b637-243fefbc097f\", \"ed4b536c-26b4-4597-8b6d-6dad3a67efe0\", \"efc23f4f-cb35-4273-8f03-bdc37b6bc7c0\", \"fdc6093a-48ed-4bfb-81e1-213d87b8d24f\"]",
+      "result": "{\"model\": \"random_forest\", \"status\": \"SUCCEEDED\", \"metrics\": {\"mae\": 0.10751493045839496, \"rmse\": 0.13047303076755112}, \"dataCutoff\": \"2026-10-19T00:00:00.000Z\", \"publication\": {\"jobId\": \"c300a262408f79ccba410af47beefc51\", \"reused\": false, \"verification\": {\"method\": \"fresh deterministic replay; no deserialization\", \"inputSha256\": \"a2ffd38ecf254dcd0229dc4cda659e93cdf580676e3028a9270a96bdebb04c9c\", \"modelVersion\": \"b238940ebb42383b1aa449efe49255b1c43631c222b50f24451f87b51e3d90fd\", \"verifiedPredictionCount\": 7}}, \"elapsedSeconds\": 30.359}",
+      "error_code": null,
+      "created_at": "2026-11-07T01:59:29.583",
+      "updated_at": "2026-11-07T02:00:06.644",
+      "events": [
+        {
+          "occurredAt": "2026-11-07T02:00:06.645000Z",
+          "actor": "demo-admin",
+          "action": "FORECAST_FINISHED",
+          "outcome": "SUCCEEDED"
+        },
+        {
+          "occurredAt": "2026-11-07T01:59:32.453000Z",
+          "actor": "demo-admin",
+          "action": "FORECAST_RETRY",
+          "outcome": "WAITING"
+        },
+        {
+          "occurredAt": "2026-11-07T01:59:32.325000Z",
+          "actor": "demo-admin",
+          "action": "FORECAST_FINISHED",
+          "outcome": "WORKER_UNAVAILABLE"
+        },
+        {
+          "occurredAt": "2026-11-07T01:59:29.584000Z",
+          "actor": "demo-admin",
+          "action": "FORECAST",
+          "outcome": "WAITING"
+        }
+      ]
+    },
+    {
+      "id": "cb324ff3-653a-4534-b9b3-abb7e11e08dc",
+      "city_id": "demo-alpha",
+      "dataset_id": "demo-alpha-v1",
+      "request_sha256": "0f439753b2bba25c1decd4ef0f83e0001e990c53ac0c096aba68158cfc260710",
+      "active_scope": null,
+      "status": "SUCCEEDED",
+      "operated_by": "demo-admin",
+      "import_ids": "[\"0d5b971b-41af-4d48-93dd-8432c19ca2ea\", \"277797c1-c5a6-4a01-831e-03450829c28f\", \"4c896fdd-9e27-46dc-ab74-50e8317519ea\", \"5b6b0951-5fcc-4e5f-866b-5ca5ad5415ec\", \"74f0fd92-d398-4b37-913d-7d6f9685d8d7\", \"87426e50-0a47-4d60-9943-e8b40ca8c890\", \"9b1909cc-e3f0-474e-affa-58e910c60a66\", \"a8631f14-f8a3-4139-8644-2cab55e1be5d\", \"b5499cd8-40c2-4817-879f-92d7a9f17b30\", \"d85b757e-e209-4bed-8aec-ae52a0b2fde0\", \"d931ec1e-b1f6-4a93-bcba-33d293199318\", \"e9be26fc-e090-452d-b637-243fefbc097f\", \"ed4b536c-26b4-4597-8b6d-6dad3a67efe0\", \"efc23f4f-cb35-4273-8f03-bdc37b6bc7c0\", \"fdc6093a-48ed-4bfb-81e1-213d87b8d24f\"]",
+      "result": "{\"model\": \"random_forest\", \"status\": \"SUCCEEDED\", \"metrics\": {\"mae\": 0.10751493045839496, \"rmse\": 0.13047303076755112}, \"dataCutoff\": \"2026-10-19T00:00:00.000Z\", \"publication\": {\"jobId\": \"178b91aac369cd4afc6cd4a83a9d494e\", \"reused\": false, \"verification\": {\"method\": \"fresh deterministic replay; no deserialization\", \"inputSha256\": \"696e0622507322bff96d7029f1ff7b37f2f16d6d2b142419524bda51787322de\", \"modelVersion\": \"440cbbe5902f2420b06ae8f8704b42ec4b98a3a19b219ddb2398f0e2384f2535\", \"verifiedPredictionCount\": 7}}, \"elapsedSeconds\": 28.563}",
+      "error_code": null,
+      "created_at": "2026-11-07T01:55:42.252",
+      "updated_at": "2026-11-07T01:56:16.672",
+      "events": [
+        {
+          "occurredAt": "2026-11-07T01:56:16.674000Z",
+          "actor": "demo-admin",
+          "action": "FORECAST_FINISHED",
+          "outcome": "SUCCEEDED"
+        },
+        {
+          "occurredAt": "2026-11-07T01:55:42.255000Z",
+          "actor": "demo-admin",
+          "action": "FORECAST",
+          "outcome": "WAITING"
+        }
+      ]
+    },
+    {
+      "id": "1b273793-5a77-40a2-b5ac-827ee31eea0e",
+      "city_id": "demo-alpha",
+      "dataset_id": "demo-alpha-v1",
+      "request_sha256": "8e15f2eee609c8af5256eac3a9e7f0c544015a8fa5cfa35b4b67b457e2201c33",
+      "active_scope": null,
+      "status": "SUCCEEDED",
+      "operated_by": "demo-admin",
+      "import_ids": "[\"0d5b971b-41af-4d48-93dd-8432c19ca2ea\", \"277797c1-c5a6-4a01-831e-03450829c28f\", \"4c896fdd-9e27-46dc-ab74-50e8317519ea\", \"5b6b0951-5fcc-4e5f-866b-5ca5ad5415ec\", \"87426e50-0a47-4d60-9943-e8b40ca8c890\", \"9b1909cc-e3f0-474e-affa-58e910c60a66\", \"a8631f14-f8a3-4139-8644-2cab55e1be5d\", \"b5499cd8-40c2-4817-879f-92d7a9f17b30\", \"d85b757e-e209-4bed-8aec-ae52a0b2fde0\", \"d931ec1e-b1f6-4a93-bcba-33d293199318\", \"e9be26fc-e090-452d-b637-243fefbc097f\", \"ed4b536c-26b4-4597-8b6d-6dad3a67efe0\", \"efc23f4f-cb35-4273-8f03-bdc37b6bc7c0\", \"fdc6093a-48ed-4bfb-81e1-213d87b8d24f\"]",
+      "result": "{\"model\": \"random_forest\", \"status\": \"SUCCEEDED\", \"metrics\": {\"mae\": 0.10751493045839496, \"rmse\": 0.13047303076755112}, \"dataCutoff\": \"2026-10-19T00:00:00.000Z\", \"publication\": {\"jobId\": \"3ed6d8844afed8d879726d663dd778df\", \"reused\": false, \"verification\": {\"method\": \"fresh deterministic replay; no deserialization\", \"inputSha256\": \"18d762aa0267a2aa62e9a445ac5d3d1cd6e983fecc9f8115c681df7c93b49109\", \"modelVersion\": \"308f2c2ba6793ba2eccd35f1893b60d4ed6e441a09279510ca54479f2883a1c1\", \"verifiedPredictionCount\": 7}}, \"elapsedSeconds\": 29.5}",
+      "error_code": null,
+      "created_at": "2026-11-06T03:20:07.439",
+      "updated_at": "2026-11-06T03:21:45.674",
+      "events": [
+        {
+          "occurredAt": "2026-11-06T03:21:12.649000Z",
+          "actor": "demo-admin",
+          "action": "FORECAST_RETRY",
+          "outcome": "WAITING"
+        },
+        {
+          "occurredAt": "2026-11-06T03:20:07.440000Z",
+          "actor": "demo-admin",
+          "action": "FORECAST",
+          "outcome": "WAITING"
+        }
+      ]
+    },
+    {
+      "id": "4a6dacda-65b7-4acb-93ac-9b5e7e22c985",
+      "city_id": "demo-alpha",
+      "dataset_id": "demo-alpha-v1",
+      "request_sha256": "aee6c97f69bcf99df8e1a24231133fe85b34c2900a2aa58d4b64297e5b11d20c",
+      "active_scope": null,
+      "status": "SUCCEEDED",
+      "operated_by": "demo-admin",
+      "import_ids": "[\"0d5b971b-41af-4d48-93dd-8432c19ca2ea\", \"277797c1-c5a6-4a01-831e-03450829c28f\", \"4c896fdd-9e27-46dc-ab74-50e8317519ea\", \"5b6b0951-5fcc-4e5f-866b-5ca5ad5415ec\", \"87426e50-0a47-4d60-9943-e8b40ca8c890\", \"9b1909cc-e3f0-474e-affa-58e910c60a66\", \"a8631f14-f8a3-4139-8644-2cab55e1be5d\", \"b5499cd8-40c2-4817-879f-92d7a9f17b30\", \"d85b757e-e209-4bed-8aec-ae52a0b2fde0\", \"d931ec1e-b1f6-4a93-bcba-33d293199318\", \"e9be26fc-e090-452d-b637-243fefbc097f\", \"ed4b536c-26b4-4597-8b6d-6dad3a67efe0\", \"efc23f4f-cb35-4273-8f03-bdc37b6bc7c0\"]",
+      "result": "{\"model\": \"random_forest\", \"status\": \"SUCCEEDED\", \"metrics\": {\"mae\": 0.10751493045839496, \"rmse\": 0.13047303076755112}, \"dataCutoff\": \"2026-10-19T00:00:00.000Z\", \"publication\": {\"jobId\": \"81c319b40da6407b5a7c4402b3717583\", \"reused\": false, \"verification\": {\"method\": \"fresh deterministic replay; no deserialization\", \"inputSha256\": \"633a17cb8698642eab39c5a7676b1642217dcdf4602e7a9e7b0077f1c6133ce3\", \"modelVersion\": \"97461c7f1cadc327647243d7b5f5fcf369580fdf5b9e6cf2de21229f13aad781\", \"verifiedPredictionCount\": 7}}, \"elapsedSeconds\": 25.969}",
+      "error_code": null,
+      "created_at": "2026-11-06T03:19:09.936",
+      "updated_at": "2026-11-06T03:19:40.932",
+      "events": [
+        {
+          "occurredAt": "2026-11-06T03:19:11.609000Z",
+          "actor": "demo-admin",
+          "action": "FORECAST_RETRY",
+          "outcome": "WAITING"
+        },
+        {
+          "occurredAt": "2026-11-06T03:19:09.937000Z",
+          "actor": "demo-admin",
+          "action": "FORECAST",
+          "outcome": "WAITING"
+        }
+      ]
+    },
+    {
+      "id": "dfa15d32-4d0b-494c-af84-141ecb739901",
+      "city_id": "demo-alpha",
+      "dataset_id": "demo-alpha-v1",
+      "request_sha256": "d70c2168be58a6d9a2c624ceebe2481157c2127af501b6314d5962f46712d957",
+      "active_scope": null,
+      "status": "SUCCEEDED",
+      "operated_by": "demo-admin",
+      "import_ids": "[\"0d5b971b-41af-4d48-93dd-8432c19ca2ea\", \"277797c1-c5a6-4a01-831e-03450829c28f\", \"4c896fdd-9e27-46dc-ab74-50e8317519ea\", \"5b6b0951-5fcc-4e5f-866b-5ca5ad5415ec\", \"9b1909cc-e3f0-474e-affa-58e910c60a66\", \"a8631f14-f8a3-4139-8644-2cab55e1be5d\", \"b5499cd8-40c2-4817-879f-92d7a9f17b30\", \"d85b757e-e209-4bed-8aec-ae52a0b2fde0\", \"d931ec1e-b1f6-4a93-bcba-33d293199318\", \"e9be26fc-e090-452d-b637-243fefbc097f\", \"ed4b536c-26b4-4597-8b6d-6dad3a67efe0\", \"efc23f4f-cb35-4273-8f03-bdc37b6bc7c0\"]",
+      "result": "{\"model\": \"random_forest\", \"status\": \"SUCCEEDED\", \"metrics\": {\"mae\": 0.10751493045839496, \"rmse\": 0.13047303076755112}, \"dataCutoff\": \"2026-10-19T00:00:00.000Z\", \"publication\": {\"jobId\": \"40702360d1e505ee57facde63c9b7042\", \"reused\": false, \"verification\": {\"method\": \"fresh deterministic replay; no deserialization\", \"inputSha256\": \"aee26489b7c2a870393b9c5aa3b9052dcedaee4cb742e3f979f515c87c34275a\", \"modelVersion\": \"c1ad6b3088f55ed3cf97f41c288ee4ee6a706d026406a4f7653874ba84b0c85b\", \"verifiedPredictionCount\": 7}}, \"elapsedSeconds\": 24.656}",
+      "error_code": null,
+      "created_at": "2026-11-06T03:09:03.672",
+      "updated_at": "2026-11-06T03:17:03.561",
+      "events": [
+        {
+          "occurredAt": "2026-11-06T03:16:34.120000Z",
+          "actor": "demo-admin",
+          "action": "FORECAST_RETRY",
+          "outcome": "WAITING"
+        },
+        {
+          "occurredAt": "2026-11-06T03:09:03.673000Z",
+          "actor": "demo-admin",
+          "action": "FORECAST",
+          "outcome": "WAITING"
+        }
+      ]
+    },
+    {
+      "id": "22779fb0-0734-463a-8d20-41597577cc96",
+      "city_id": "demo-alpha",
+      "dataset_id": "demo-alpha-v1",
+      "request_sha256": "c07bf693f16fc879de431d27fcc28c0f0071f4f91c383ac02901c9c9d7ae2aad",
+      "active_scope": null,
+      "status": "SUCCEEDED",
+      "operated_by": "demo-admin",
+      "import_ids": "[\"0d5b971b-41af-4d48-93dd-8432c19ca2ea\", \"277797c1-c5a6-4a01-831e-03450829c28f\", \"4c896fdd-9e27-46dc-ab74-50e8317519ea\", \"5b6b0951-5fcc-4e5f-866b-5ca5ad5415ec\", \"9b1909cc-e3f0-474e-affa-58e910c60a66\", \"b5499cd8-40c2-4817-879f-92d7a9f17b30\", \"d85b757e-e209-4bed-8aec-ae52a0b2fde0\", \"d931ec1e-b1f6-4a93-bcba-33d293199318\", \"e9be26fc-e090-452d-b637-243fefbc097f\", \"ed4b536c-26b4-4597-8b6d-6dad3a67efe0\", \"efc23f4f-cb35-4273-8f03-bdc37b6bc7c0\"]",
+      "result": "{\"model\": \"random_forest\", \"status\": \"SUCCEEDED\", \"metrics\": {\"mae\": 0.10751493045839496, \"rmse\": 0.13047303076755112}, \"dataCutoff\": \"2026-10-19T00:00:00.000Z\", \"publication\": {\"jobId\": \"100925269decd76a3b98679a29d6e9fd\", \"reused\": false, \"verification\": {\"method\": \"fresh deterministic replay; no deserialization\", \"inputSha256\": \"2f8db85a0899e959087e5e6ff0ac1ee58a8891c1f746748b799809a1319d4dc5\", \"modelVersion\": \"764c980300496b8081d8fbe13e4e6e65e1ee046d0ffde638d3858eab31e059d2\", \"verifiedPredictionCount\": 7}}, \"elapsedSeconds\": 24.282}",
+      "error_code": null,
+      "created_at": "2026-11-06T03:08:09.172",
+      "updated_at": "2026-11-06T03:08:38.778",
+      "events": [
+        {
+          "occurredAt": "2026-11-06T03:08:11.051000Z",
+          "actor": "demo-admin",
+          "action": "FORECAST_RETRY",
+          "outcome": "WAITING"
+        },
+        {
+          "occurredAt": "2026-11-06T03:08:09.174000Z",
+          "actor": "demo-admin",
+          "action": "FORECAST",
+          "outcome": "WAITING"
+        }
+      ]
+    },
+    {
+      "id": "72d8111d-221e-4ea0-a155-ed0d739c472d",
+      "city_id": "demo-alpha",
+      "dataset_id": "demo-alpha-v1",
+      "request_sha256": "93a322d276ec2a606a5fd3f70739b2a4eb2bb40c233cd4b9c1534b04f355d85f",
+      "active_scope": null,
+      "status": "SUCCEEDED",
+      "operated_by": "demo-admin",
+      "import_ids": "[\"0d5b971b-41af-4d48-93dd-8432c19ca2ea\", \"4c896fdd-9e27-46dc-ab74-50e8317519ea\", \"5b6b0951-5fcc-4e5f-866b-5ca5ad5415ec\", \"b5499cd8-40c2-4817-879f-92d7a9f17b30\", \"d85b757e-e209-4bed-8aec-ae52a0b2fde0\", \"d931ec1e-b1f6-4a93-bcba-33d293199318\", \"ed4b536c-26b4-4597-8b6d-6dad3a67efe0\", \"efc23f4f-cb35-4273-8f03-bdc37b6bc7c0\"]",
+      "result": "{\"model\": \"random_forest\", \"status\": \"SUCCEEDED\", \"metrics\": {\"mae\": 0.10751493045839496, \"rmse\": 0.13047303076755112}, \"dataCutoff\": \"2026-10-19T00:00:00.000Z\", \"publication\": {\"jobId\": \"760950eb26070bf60aa63ecfdc648e29\", \"reused\": false, \"verification\": {\"method\": \"fresh deterministic replay; no deserialization\", \"inputSha256\": \"ca378f4b5707fcc9769e47b449254292cd39515b39996c2b6f43ff3c3c8158e8\", \"modelVersion\": \"c20a99cfb2a39375d25db2eb0eebdf4a3606f201ddc641537d8069d90a2736f3\", \"verifiedPredictionCount\": 7}}, \"elapsedSeconds\": 21.016}",
+      "error_code": null,
+      "created_at": "2026-11-06T03:04:34.717",
+      "updated_at": "2026-11-06T03:04:59.726",
+      "events": [
+        {
+          "occurredAt": "2026-11-06T03:04:34.718000Z",
+          "actor": "demo-admin",
+          "action": "FORECAST",
+          "outcome": "WAITING"
+        }
+      ]
+    },
+    {
+      "id": "af82d8fd-6742-4245-b41b-b2bec3378977",
+      "city_id": "demo-alpha",
+      "dataset_id": "demo-alpha-v1",
+      "request_sha256": "6b58b8880e1a065f3e223935a5fee55ef372a131c48d9dd47f08efa679e77dd4",
+      "active_scope": null,
+      "status": "SUCCEEDED",
+      "operated_by": "demo-admin",
+      "import_ids": "[\"0d5b971b-41af-4d48-93dd-8432c19ca2ea\", \"4c896fdd-9e27-46dc-ab74-50e8317519ea\", \"b5499cd8-40c2-4817-879f-92d7a9f17b30\", \"d931ec1e-b1f6-4a93-bcba-33d293199318\", \"efc23f4f-cb35-4273-8f03-bdc37b6bc7c0\"]",
+      "result": "{\"model\": \"random_forest\", \"status\": \"SUCCEEDED\", \"metrics\": {\"mae\": 0.10751493045839496, \"rmse\": 0.13047303076755112}, \"dataCutoff\": \"2026-10-19T00:00:00.000Z\", \"publication\": {\"jobId\": \"4ff97c314ab748931353a5661d99f71b\", \"reused\": false, \"verification\": {\"method\": \"fresh deterministic replay; no deserialization\", \"inputSha256\": \"f260da95abc9cdf9dd65787814fa3cee7ccade0f537452627d8945f1d74d0392\", \"modelVersion\": \"9f3e3fac1ab46346f92a2a2901d4405de9d2a165ba70f14b5c0cb05b52e9694a\", \"verifiedPredictionCount\": 7}}, \"elapsedSeconds\": 19.375}",
+      "error_code": null,
+      "created_at": "2026-11-06T03:00:35.37",
+      "updated_at": "2026-11-06T03:00:59.043",
+      "events": [
+        {
+          "occurredAt": "2026-11-06T03:00:35.377000Z",
+          "actor": "demo-admin",
+          "action": "FORECAST",
+          "outcome": "WAITING"
+        }
+      ]
+    },
+    {
+      "id": "5330dea7-b179-4c15-8976-e0097fa731bb",
+      "city_id": "demo-alpha",
+      "dataset_id": "demo-alpha-v1",
+      "request_sha256": "1f5d5a5aeefce743c7a5689f8244661581f7306c1ef71f1d50924a09df55ec27",
+      "active_scope": null,
+      "status": "SUCCEEDED",
+      "operated_by": "demo-admin",
+      "import_ids": "[\"b5499cd8-40c2-4817-879f-92d7a9f17b30\", \"d931ec1e-b1f6-4a93-bcba-33d293199318\"]",
+      "result": "{\"model\": \"random_forest\", \"status\": \"SUCCEEDED\", \"metrics\": {\"mae\": 0.10751493045839496, \"rmse\": 0.13047303076755112}, \"dataCutoff\": \"2026-10-19T00:00:00.000Z\", \"publication\": {\"jobId\": \"e6847590e6338b7952fc6771f7e25a9c\", \"reused\": false, \"verification\": {\"method\": \"fresh deterministic replay; no deserialization\", \"inputSha256\": \"a7656584cc7933e6f8defcde516b42a532e3b327212c6bf55f7985f443b7db18\", \"modelVersion\": \"4b976c961ff374c14d3eb406b6729ae0d2f353498560dc0e453c9e8c1d548cd0\", \"verifiedPredictionCount\": 7}}, \"elapsedSeconds\": 12.688}",
+      "error_code": null,
+      "created_at": "2026-11-06T02:56:20.989",
+      "updated_at": "2026-11-06T02:56:38.231",
+      "events": [
+        {
+          "occurredAt": "2026-11-06T02:56:20.995000Z",
+          "actor": "demo-admin",
+          "action": "FORECAST",
+          "outcome": "WAITING"
+        }
+      ]
+    },
+    {
+      "id": "d2b001e0-68f3-4080-b798-430e7b0b3d06",
+      "city_id": "demo-alpha",
+      "dataset_id": "demo-alpha-v1",
+      "request_sha256": "f0c60156070c947da54bc71cf5e35dd2416fd6ab5bf2671d9b54e5d3480e9170",
+      "active_scope": null,
+      "status": "FAILED",
+      "operated_by": "demo-admin",
+      "import_ids": "[\"d931ec1e-b1f6-4a93-bcba-33d293199318\"]",
+      "result": null,
+      "error_code": "ADAPTER_REJECTED",
+      "created_at": "2026-11-06T02:51:40.745",
+      "updated_at": "2026-11-06T02:51:49.213",
+      "events": [
+        {
+          "occurredAt": "2026-11-06T02:51:40.751000Z",
+          "actor": "demo-admin",
+          "action": "FORECAST",
+          "outcome": "WAITING"
+        }
+      ]
+    }
+  ],
+  "passed": true
+}

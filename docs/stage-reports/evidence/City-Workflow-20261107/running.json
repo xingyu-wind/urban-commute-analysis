@@ -1,0 +1,9 @@
+{
+  "pid": 16104,
+  "ready": true,
+  "url": "http://127.0.0.1:5173",
+  "package": "D:\\WindXingyu\\Code\\urban-commute-analysis\\dist\\ui-workbench-install-03",
+  "sourcePath": "D:\\WindXingyu\\Code\\urban-commute-analysis",
+  "workflowVersion": "city-workflow-v1",
+  "backendSha256": "c7b9461012772d206e74b192bfa977922ddae8a2b32b9fa38838fad082c464f0"
+}

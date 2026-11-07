@@ -1,0 +1,75 @@
+{
+  "noRequestMocking": true,
+  "mode": "failures",
+  "startedAt": "2026-11-07T01:58:17.822Z",
+  "steps": [
+    {
+      "name": "declared-unit-cannot-be-overridden",
+      "status": 422,
+      "code": "FILE_METADATA_CONFLICT"
+    },
+    {
+      "name": "regional-observations-cannot-be-city",
+      "status": 422,
+      "code": "CITY_LEVEL_REQUIRED"
+    },
+    {
+      "name": "short-history-stats-accepted-forecast-refused",
+      "status": 422,
+      "code": "INSUFFICIENT_HISTORY_OR_COVERAGE"
+    },
+    {
+      "name": "conflict-rolls-back-all-observations",
+      "code": "DATA_CONFLICT"
+    },
+    {
+      "name": "actual-worker-terminated-failed-pointer-preserved",
+      "taskId": "aa4d9f79-0467-4410-bea7-4a0b1d3ebbb1",
+      "error": "WORKER_UNAVAILABLE",
+      "priorPublication": "178b91aac369cd4afc6cd4a83a9d494e"
+    },
+    {
+      "name": "failed-attempt-audit-survives-successful-retry",
+      "taskId": "aa4d9f79-0467-4410-bea7-4a0b1d3ebbb1",
+      "events": [
+        {
+          "occurredAt": "2026-11-07T02:00:06.645000Z",
+          "actor": "demo-admin",
+          "action": "FORECAST_FINISHED",
+          "outcome": "SUCCEEDED"
+        },
+        {
+          "occurredAt": "2026-11-07T01:59:32.453000Z",
+          "actor": "demo-admin",
+          "action": "FORECAST_RETRY",
+          "outcome": "WAITING"
+        },
+        {
+          "occurredAt": "2026-11-07T01:59:32.325000Z",
+          "actor": "demo-admin",
+          "action": "FORECAST_FINISHED",
+          "outcome": "WORKER_UNAVAILABLE"
+        },
+        {
+          "occurredAt": "2026-11-07T01:59:29.584000Z",
+          "actor": "demo-admin",
+          "action": "FORECAST",
+          "outcome": "WAITING"
+        }
+      ]
+    },
+    {
+      "name": "actual-worker-failure-retry-succeeded",
+      "taskId": "aa4d9f79-0467-4410-bea7-4a0b1d3ebbb1"
+    },
+    {
+      "name": "real-task-pending-for-restart",
+      "taskId": "b5169f48-c945-47fe-8ce5-be8fdae7eb19",
+      "status": "WAITING"
+    }
+  ],
+  "cities": {},
+  "pageErrors": [],
+  "interruptedTask": "b5169f48-c945-47fe-8ce5-be8fdae7eb19",
+  "passed": true
+}

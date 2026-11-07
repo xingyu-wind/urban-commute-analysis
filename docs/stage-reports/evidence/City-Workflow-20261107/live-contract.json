@@ -1,0 +1,21 @@
+{
+  "passed": true,
+  "noMock": true,
+  "cases": [
+    {
+      "path": "/api/v1/operations/forecasts",
+      "method": "get",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/predictions",
+      "method": "get",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/predictions",
+      "method": "get",
+      "status": 200
+    }
+  ]
+}

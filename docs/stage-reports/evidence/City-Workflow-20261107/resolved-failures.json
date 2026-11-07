@@ -1,0 +1,37 @@
+[
+  {
+    "evidence": "outputs/city-20261107-declarations",
+    "problem": "helper text changed the accessible name of the collection policy control",
+    "fix": "explicit accessible name/description; real browser declarations-02 passed"
+  },
+  {
+    "evidence": "outputs/city-browser-01,02",
+    "problem": "Windows -I worker decoded UTF-8 Chinese metadata with legacy stdin encoding",
+    "fix": "explicit UTF-8 stdin; confirmed by subprocess test and real browser"
+  },
+  {
+    "evidence": "outputs/city-browser-03",
+    "problem": "old portable Python lacked official lock package metadata",
+    "fix": "use existing ml/.venv and preflight runtime_config; no dependency/quality gate removed"
+  },
+  {
+    "evidence": "outputs/city-regression-01,02",
+    "problem": "V7 migration expectations and outage recovery startup regression",
+    "fix": "explicit V7 assertions; defer recovery on unavailable DB; final 118 tests passed"
+  },
+  {
+    "evidence": "outputs/city-regression-03",
+    "problem": "legacy browser test looked for controls inside closed advanced details",
+    "fix": "open advanced section before assertions; final legacy CSV/JSON and browser passed"
+  },
+  {
+    "evidence": "outputs/city-browser-04,05; outputs/city-restart-01",
+    "problem": "browser test navigation/authentication timing and selecting city on management page",
+    "fix": "explicit auth lifecycle and navigate to prediction before selecting city; no mock or force click"
+  },
+  {
+    "evidence": "outputs/city-restart-02",
+    "problem": "new preview grid overflowed 390px viewport to 1376px",
+    "fix": "bound grid child and fieldset min width; 390px real-browser checks passed in restart-03,04"
+  }
+]

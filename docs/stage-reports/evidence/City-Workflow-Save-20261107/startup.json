@@ -1,0 +1,20 @@
+{
+  "passed": true,
+  "readOnly": true,
+  "uploadOrTrainPerformed": false,
+  "workflowCommit": "8e25ddd0df254ed920db5356e813d26f393a2e56",
+  "running": {
+    "pid": 19572,
+    "ready": true,
+    "url": "http://127.0.0.1:5173",
+    "package": "D:\\WindXingyu\\Code\\urban-commute-analysis\\dist\\ui-workbench-install-03",
+    "sourcePath": "D:\\WindXingyu\\Code\\urban-commute-analysis",
+    "workflowVersion": "city-workflow-v1",
+    "backendSha256": "c7b9461012772d206e74b192bfa977922ddae8a2b32b9fa38838fad082c464f0"
+  },
+  "health": "UP",
+  "cities": 3,
+  "predictionAJob": "d078095d88b2427b9c834caed356c93c",
+  "predictionBJob": "e4eb41c2eab3af3e345ef9126d61a529",
+  "predictionPointsPerCity": 7
+}

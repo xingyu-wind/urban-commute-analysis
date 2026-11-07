@@ -1,0 +1,33 @@
+[
+  {
+    "name": "isolated-core",
+    "command": [
+      "D:\\WindXingyu\\Code\\urban-commute-analysis\\ml\\.venv\\Scripts\\python.exe",
+      "D:\\WindXingyu\\Code\\urban-commute-analysis\\scripts\\s3_database.py",
+      "--output",
+      "D:\\WindXingyu\\Code\\urban-commute-analysis\\outputs\\city-regression-04\\core-database.json",
+      "--",
+      "D:\\WindXingyu\\Code\\urban-commute-analysis\\ml\\.venv\\Scripts\\python.exe",
+      "D:\\WindXingyu\\Code\\urban-commute-analysis\\scripts\\run_city_regression.py",
+      "--child",
+      "--output",
+      "D:\\WindXingyu\\Code\\urban-commute-analysis\\outputs\\city-regression-04\\core"
+    ],
+    "exitCode": 0
+  },
+  {
+    "name": "isolated-security",
+    "command": [
+      "D:\\WindXingyu\\Code\\urban-commute-analysis\\ml\\.venv\\Scripts\\python.exe",
+      "D:\\WindXingyu\\Code\\urban-commute-analysis\\scripts\\s3_database.py",
+      "--output",
+      "D:\\WindXingyu\\Code\\urban-commute-analysis\\outputs\\city-regression-04\\security-database.json",
+      "--",
+      "D:\\WindXingyu\\Code\\urban-commute-analysis\\ml\\.venv\\Scripts\\python.exe",
+      "D:\\WindXingyu\\Code\\urban-commute-analysis\\scripts\\s8_checks.py",
+      "--output",
+      "D:\\WindXingyu\\Code\\urban-commute-analysis\\outputs\\city-regression-04\\security"
+    ],
+    "exitCode": 0
+  }
+]

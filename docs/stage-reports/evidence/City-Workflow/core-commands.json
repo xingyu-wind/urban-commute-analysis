@@ -1,0 +1,31 @@
+[
+  {
+    "name": "backend-verify",
+    "command": [
+      "cmd",
+      "/c",
+      "backend\\mvnw.cmd",
+      "-f",
+      "backend/pom.xml",
+      "-B",
+      "-ntp",
+      "-o",
+      "verify"
+    ],
+    "exitCode": 0
+  },
+  {
+    "name": "python",
+    "command": [
+      "D:\\WindXingyu\\Code\\urban-commute-analysis\\ml\\.venv\\Scripts\\python.exe",
+      "-m",
+      "pytest",
+      "ml/tests",
+      "data-pipeline/tests",
+      "scripts/tests/test_city_workflow.py",
+      "-q",
+      "--junitxml=D:\\WindXingyu\\Code\\urban-commute-analysis\\outputs\\city-regression-04\\core\\pytest.xml"
+    ],
+    "exitCode": 0
+  }
+]

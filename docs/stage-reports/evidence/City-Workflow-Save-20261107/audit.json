@@ -1,0 +1,64 @@
+{
+  "passed": true,
+  "candidates": 89,
+  "candidateBytes": 6171978,
+  "largestBytes": 655374,
+  "knownSecretsChecked": 5,
+  "secretValuesWritten": false,
+  "issues": [],
+  "ignoredChecks": [
+    {
+      "path": "data/private/dev-launcher/city-db.dpapi",
+      "ignored": true
+    },
+    {
+      "path": "data/private/dev-launcher/uploads",
+      "ignored": true
+    },
+    {
+      "path": "dist/ui-workbench-install-03",
+      "ignored": true
+    },
+    {
+      "path": "ml/.venv",
+      "ignored": true
+    },
+    {
+      "path": "backend/target",
+      "ignored": true
+    },
+    {
+      "path": "frontend/node_modules",
+      "ignored": true
+    },
+    {
+      "path": "frontend/dist",
+      "ignored": true
+    },
+    {
+      "path": "outputs/version-save-20261107",
+      "ignored": true
+    }
+  ],
+  "evidenceManifests": [
+    {
+      "directory": "D:\\WindXingyu\\Code\\urban-commute-analysis\\docs\\stage-reports\\evidence\\City-Workflow",
+      "files": 23,
+      "passed": true
+    },
+    {
+      "directory": "D:\\WindXingyu\\Code\\urban-commute-analysis\\docs\\stage-reports\\evidence\\City-Workflow-20261107",
+      "files": 28,
+      "passed": true
+    }
+  ],
+  "notes": "Generated original synthetic CSVs and selected evidence JSON/PNGs are intentional reviewable deliverables; private raw uploads, dependencies, model weights and runtime packages remain local.",
+  "finalGitObjectReview": {
+    "passed": true,
+    "files": 100,
+    "bytes": 6215953,
+    "issues": [],
+    "selectedLogException": "docs/stage-reports/evidence/City-Workflow-20261107/boundaries.log (reviewed two-line 24-test summary only)",
+    "credentialValuesWritten": false
+  }
+}

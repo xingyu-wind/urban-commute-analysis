@@ -1,0 +1,574 @@
+{
+  "validationBaseHead": "91ed51bd59bb12dc804b26e52cb449b975e855a5",
+  "validationWasUncommitted": true,
+  "workflowCommit": "8e25ddd0df254ed920db5356e813d26f393a2e56",
+  "sourceFiles": [
+    {
+      "path": "backend/src/main/java/com/urbancommute/security/CityForecastController.java",
+      "testedRawSha256": "1b85d978777176bd2f4a87f108916832c0c08536573f3599ff635789c04a0e0c",
+      "currentRawSha256": "1b85d978777176bd2f4a87f108916832c0c08536573f3599ff635789c04a0e0c",
+      "rawBytesMatch": true,
+      "normalizedContentSha256": "1b85d978777176bd2f4a87f108916832c0c08536573f3599ff635789c04a0e0c",
+      "gitBlob": "56d552d70be3fc708f3392d9e871033ce672cf13",
+      "workflowCommitBlob": "56d552d70be3fc708f3392d9e871033ce672cf13",
+      "scope": "workflow-or-preserved-prior-work"
+    },
+    {
+      "path": "backend/src/main/java/com/urbancommute/security/CityForecasts.java",
+      "testedRawSha256": "314ea4ea48eeb3d31d59ce6f1c8f4280ecce5509e6d0c6c822efa1536623da7c",
+      "currentRawSha256": "314ea4ea48eeb3d31d59ce6f1c8f4280ecce5509e6d0c6c822efa1536623da7c",
+      "rawBytesMatch": true,
+      "normalizedContentSha256": "314ea4ea48eeb3d31d59ce6f1c8f4280ecce5509e6d0c6c822efa1536623da7c",
+      "gitBlob": "8d16b2951c6da79212dc09af05b07789fec84059",
+      "workflowCommitBlob": "8d16b2951c6da79212dc09af05b07789fec84059",
+      "scope": "workflow-or-preserved-prior-work"
+    },
+    {
+      "path": "database/migrations/V7__city_forecast_tasks.sql",
+      "testedRawSha256": "87dfbd3540ab08ded6bb784fdba4240b92ad6076e73862a4e19605e89665c87d",
+      "currentRawSha256": "87dfbd3540ab08ded6bb784fdba4240b92ad6076e73862a4e19605e89665c87d",
+      "rawBytesMatch": true,
+      "normalizedContentSha256": "87dfbd3540ab08ded6bb784fdba4240b92ad6076e73862a4e19605e89665c87d",
+      "gitBlob": "34df51ec6d708b826796b20c1933e1f085fb82c5",
+      "workflowCommitBlob": "34df51ec6d708b826796b20c1933e1f085fb82c5",
+      "scope": "workflow-or-preserved-prior-work"
+    },
+    {
+      "path": "docs/guides/city-workflow.md",
+      "testedRawSha256": "4e88794b51d2cda07b478f4b70ee2f707c17c85401e2bedaa796d504c756540a",
+      "currentRawSha256": "4e88794b51d2cda07b478f4b70ee2f707c17c85401e2bedaa796d504c756540a",
+      "rawBytesMatch": true,
+      "normalizedContentSha256": "4e88794b51d2cda07b478f4b70ee2f707c17c85401e2bedaa796d504c756540a",
+      "gitBlob": "0fef1c8700b6fb641f51916e8e8fc5084d92d962",
+      "workflowCommitBlob": null,
+      "scope": "documentation-in-save-commit"
+    },
+    {
+      "path": "frontend/public/demo/README.md",
+      "testedRawSha256": "a08a518f2e691513f0b9bc52887f4f709c1610f4538c91f53383ce40c9e39b43",
+      "currentRawSha256": "a08a518f2e691513f0b9bc52887f4f709c1610f4538c91f53383ce40c9e39b43",
+      "rawBytesMatch": true,
+      "normalizedContentSha256": "a08a518f2e691513f0b9bc52887f4f709c1610f4538c91f53383ce40c9e39b43",
+      "gitBlob": "27aefb1e79268b86686ccfd8ecef5dc0a2591f20",
+      "workflowCommitBlob": "27aefb1e79268b86686ccfd8ecef5dc0a2591f20",
+      "scope": "workflow-or-preserved-prior-work"
+    },
+    {
+      "path": "frontend/public/demo/alpha-synthetic.csv",
+      "testedRawSha256": "17883591a9b428fe450d1d5183102e6f121f9a0a869deac1e3b7db161d1c5683",
+      "currentRawSha256": "17883591a9b428fe450d1d5183102e6f121f9a0a869deac1e3b7db161d1c5683",
+      "rawBytesMatch": true,
+      "normalizedContentSha256": "805ee030fc9b89ecd02945cca2ca34e25e5ae210b2f66313d76fca4d90e55823",
+      "gitBlob": "d0466d311d0a1a07749702094dcc0760955653c1",
+      "workflowCommitBlob": "d0466d311d0a1a07749702094dcc0760955653c1",
+      "scope": "workflow-or-preserved-prior-work"
+    },
+    {
+      "path": "frontend/public/demo/beta-synthetic.csv",
+      "testedRawSha256": "4803fe95fbab6091d399cfcddcb4a748f04e34853ffbfa831f4c7d97e51413bf",
+      "currentRawSha256": "4803fe95fbab6091d399cfcddcb4a748f04e34853ffbfa831f4c7d97e51413bf",
+      "rawBytesMatch": true,
+      "normalizedContentSha256": "0c7ff0fa4f9088c46447329069c47bbd4ed740a1ccab5bd4227877b6f28648a7",
+      "gitBlob": "f41c16bf8d2a34440f0fb2c619542a2c9f107c29",
+      "workflowCommitBlob": "f41c16bf8d2a34440f0fb2c619542a2c9f107c29",
+      "scope": "workflow-or-preserved-prior-work"
+    },
+    {
+      "path": "frontend/public/demo/expected.json",
+      "testedRawSha256": "b1de052a640ee3b1150ddcfdbdce739175c395d5ed566ab2438d24c03f1a8c68",
+      "currentRawSha256": "b1de052a640ee3b1150ddcfdbdce739175c395d5ed566ab2438d24c03f1a8c68",
+      "rawBytesMatch": true,
+      "normalizedContentSha256": "f51e7bae6b68bda9f7ed26b2317aafe81033062a12ebfab8ed4da75cb8a886d6",
+      "gitBlob": "385b590f7464cc460c885433bf220e98fec68536",
+      "workflowCommitBlob": "385b590f7464cc460c885433bf220e98fec68536",
+      "scope": "workflow-or-preserved-prior-work"
+    },
+    {
+      "path": "frontend/public/demo/problem-synthetic.csv",
+      "testedRawSha256": "e005655ccce62cd999c463195b5ba95784281b3d0de016f17da8e3a6d6e15b97",
+      "currentRawSha256": "e005655ccce62cd999c463195b5ba95784281b3d0de016f17da8e3a6d6e15b97",
+      "rawBytesMatch": true,
+      "normalizedContentSha256": "a9d572cb0ba1ffbce341906d22e2aff9c96699432cc9f8c8d71eb88a8feb7ad6",
+      "gitBlob": "e9a5468baaeeeef944a1003829ce3d9de6783759",
+      "workflowCommitBlob": "e9a5468baaeeeef944a1003829ce3d9de6783759",
+      "scope": "workflow-or-preserved-prior-work"
+    },
+    {
+      "path": "frontend/public/demo/template.csv",
+      "testedRawSha256": "b706ac564f3df68f9b902ef581eddb21d01976b303560d7cdc47735bd8a4254a",
+      "currentRawSha256": "b706ac564f3df68f9b902ef581eddb21d01976b303560d7cdc47735bd8a4254a",
+      "rawBytesMatch": true,
+      "normalizedContentSha256": "574d54f0519769576434108b28edbe7a6e8560c5202fa701e4981c95050935c2",
+      "gitBlob": "f77e081031e9c63d0333e3ca9baa1ce5ee40a841",
+      "workflowCommitBlob": "f77e081031e9c63d0333e3ca9baa1ce5ee40a841",
+      "scope": "workflow-or-preserved-prior-work"
+    },
+    {
+      "path": "frontend/scripts/verify-city-workflow.mjs",
+      "testedRawSha256": "44e6147514b24392f91a3424e351f1ad793b378f45f48e0b4f78425380b71746",
+      "currentRawSha256": "44e6147514b24392f91a3424e351f1ad793b378f45f48e0b4f78425380b71746",
+      "rawBytesMatch": true,
+      "normalizedContentSha256": "44e6147514b24392f91a3424e351f1ad793b378f45f48e0b4f78425380b71746",
+      "gitBlob": "89b34014a330db90186db5d509dc2ae5ccb6eefc",
+      "workflowCommitBlob": "89b34014a330db90186db5d509dc2ae5ccb6eefc",
+      "scope": "workflow-or-preserved-prior-work"
+    },
+    {
+      "path": "frontend/src/api/operations.ts",
+      "testedRawSha256": "fd286a02d780b706f6ec98a6dddd13f3ad132b3ab323ebc6b457c808ed5c5ae0",
+      "currentRawSha256": "fd286a02d780b706f6ec98a6dddd13f3ad132b3ab323ebc6b457c808ed5c5ae0",
+      "rawBytesMatch": true,
+      "normalizedContentSha256": "fd286a02d780b706f6ec98a6dddd13f3ad132b3ab323ebc6b457c808ed5c5ae0",
+      "gitBlob": "2b64d079c7a156de99a95f4175ff9fd4fc532d99",
+      "workflowCommitBlob": "2b64d079c7a156de99a95f4175ff9fd4fc532d99",
+      "scope": "workflow-or-preserved-prior-work"
+    },
+    {
+      "path": "frontend/src/components/CityUploadWizard.vue",
+      "testedRawSha256": "13dc2e56d54826501bb391783ba9b05637eb3ec35c0c730748b3a7c6ac8b4464",
+      "currentRawSha256": "13dc2e56d54826501bb391783ba9b05637eb3ec35c0c730748b3a7c6ac8b4464",
+      "rawBytesMatch": true,
+      "normalizedContentSha256": "13dc2e56d54826501bb391783ba9b05637eb3ec35c0c730748b3a7c6ac8b4464",
+      "gitBlob": "63de5c7a171472d2ae4dda156bc14a8a89072e38",
+      "workflowCommitBlob": "63de5c7a171472d2ae4dda156bc14a8a89072e38",
+      "scope": "workflow-or-preserved-prior-work"
+    },
+    {
+      "path": "frontend/src/components/ForecastTask.vue",
+      "testedRawSha256": "6e7c319975d5e1c892c2a56bc30923e57728ca593c97d75acb251728bacacfdf",
+      "currentRawSha256": "6e7c319975d5e1c892c2a56bc30923e57728ca593c97d75acb251728bacacfdf",
+      "rawBytesMatch": true,
+      "normalizedContentSha256": "6e7c319975d5e1c892c2a56bc30923e57728ca593c97d75acb251728bacacfdf",
+      "gitBlob": "387d6bae8823bfcae3a0b311eddd7238047312ca",
+      "workflowCommitBlob": "387d6bae8823bfcae3a0b311eddd7238047312ca",
+      "scope": "workflow-or-preserved-prior-work"
+    },
+    {
+      "path": "scripts/city_workflow.py",
+      "testedRawSha256": "2dc05c022d473bc589ed326f2cc72989ea8804278e34d41769b8b034d1a6b07e",
+      "currentRawSha256": "2dc05c022d473bc589ed326f2cc72989ea8804278e34d41769b8b034d1a6b07e",
+      "rawBytesMatch": true,
+      "normalizedContentSha256": "2dc05c022d473bc589ed326f2cc72989ea8804278e34d41769b8b034d1a6b07e",
+      "gitBlob": "5168d1b641a9dc6fc7e68357db95b79bf9a87b44",
+      "workflowCommitBlob": "5168d1b641a9dc6fc7e68357db95b79bf9a87b44",
+      "scope": "workflow-or-preserved-prior-work"
+    },
+    {
+      "path": "scripts/collect_city_evidence.py",
+      "testedRawSha256": "456b028f27b39c7072922fd53d73f9dc9983e36f868cefdd57f112815e0c6dec",
+      "currentRawSha256": "456b028f27b39c7072922fd53d73f9dc9983e36f868cefdd57f112815e0c6dec",
+      "rawBytesMatch": true,
+      "normalizedContentSha256": "456b028f27b39c7072922fd53d73f9dc9983e36f868cefdd57f112815e0c6dec",
+      "gitBlob": "c03b3975b6762422c50b4af0e2573252cd7a80d2",
+      "workflowCommitBlob": "c03b3975b6762422c50b4af0e2573252cd7a80d2",
+      "scope": "workflow-or-preserved-prior-work"
+    },
+    {
+      "path": "scripts/dev-runtime.py",
+      "testedRawSha256": "27672f9bdf0f3191d56c97364239512f07dbebe4d1e704fe128b4d9d50dd056d",
+      "currentRawSha256": "27672f9bdf0f3191d56c97364239512f07dbebe4d1e704fe128b4d9d50dd056d",
+      "rawBytesMatch": true,
+      "normalizedContentSha256": "27672f9bdf0f3191d56c97364239512f07dbebe4d1e704fe128b4d9d50dd056d",
+      "gitBlob": "f71627a4ba1458260b48584c1a1e7279a4780cfb",
+      "workflowCommitBlob": "f71627a4ba1458260b48584c1a1e7279a4780cfb",
+      "scope": "workflow-or-preserved-prior-work"
+    },
+    {
+      "path": "scripts/generate_city_demo.py",
+      "testedRawSha256": "cbf0c0e6f33dc7ad88d2a1a8a093e6888b1e6a3bb05122b7688e7fb60a304ad3",
+      "currentRawSha256": "cbf0c0e6f33dc7ad88d2a1a8a093e6888b1e6a3bb05122b7688e7fb60a304ad3",
+      "rawBytesMatch": true,
+      "normalizedContentSha256": "cbf0c0e6f33dc7ad88d2a1a8a093e6888b1e6a3bb05122b7688e7fb60a304ad3",
+      "gitBlob": "eaac25d8f543f8cfdfe8fa5cd3ce3c85772ccbdf",
+      "workflowCommitBlob": "eaac25d8f543f8cfdfe8fa5cd3ce3c85772ccbdf",
+      "scope": "workflow-or-preserved-prior-work"
+    },
+    {
+      "path": "scripts/run_city_browser.py",
+      "testedRawSha256": "6125c75b88fcf6366a87aba193de1485dc6ccada3ac3e407f7e675b65e6e8087",
+      "currentRawSha256": "6125c75b88fcf6366a87aba193de1485dc6ccada3ac3e407f7e675b65e6e8087",
+      "rawBytesMatch": true,
+      "normalizedContentSha256": "6125c75b88fcf6366a87aba193de1485dc6ccada3ac3e407f7e675b65e6e8087",
+      "gitBlob": "52d0fcaf8a031ab0c7d5e71cbc198d78d7b811ea",
+      "workflowCommitBlob": "52d0fcaf8a031ab0c7d5e71cbc198d78d7b811ea",
+      "scope": "workflow-or-preserved-prior-work"
+    },
+    {
+      "path": "scripts/run_city_regression.py",
+      "testedRawSha256": "2106eea5e30e5fed3b34c488b81c042802caecc035d4729165fcf8a2952c49d7",
+      "currentRawSha256": "2106eea5e30e5fed3b34c488b81c042802caecc035d4729165fcf8a2952c49d7",
+      "rawBytesMatch": true,
+      "normalizedContentSha256": "2106eea5e30e5fed3b34c488b81c042802caecc035d4729165fcf8a2952c49d7",
+      "gitBlob": "7911c81b3e506d31e966a93b5c4808826a2a30f1",
+      "workflowCommitBlob": "7911c81b3e506d31e966a93b5c4808826a2a30f1",
+      "scope": "workflow-or-preserved-prior-work"
+    },
+    {
+      "path": "scripts/start-dev.ps1",
+      "testedRawSha256": "f6d9cd3a2f9e6d4ab3ff72c6bb1dca6485aaf27a8383c1a728dd4331b4e13763",
+      "currentRawSha256": "f6d9cd3a2f9e6d4ab3ff72c6bb1dca6485aaf27a8383c1a728dd4331b4e13763",
+      "rawBytesMatch": true,
+      "normalizedContentSha256": "f6d9cd3a2f9e6d4ab3ff72c6bb1dca6485aaf27a8383c1a728dd4331b4e13763",
+      "gitBlob": "0fbc798c044d4fc168fe119fb7468b9c4a1ed038",
+      "workflowCommitBlob": "0fbc798c044d4fc168fe119fb7468b9c4a1ed038",
+      "scope": "workflow-or-preserved-prior-work"
+    },
+    {
+      "path": "scripts/tests/test_city_workflow.py",
+      "testedRawSha256": "85af263abcf880222b364ad0ef68827bdf536f8819ba2695d349148f5564ed0f",
+      "currentRawSha256": "85af263abcf880222b364ad0ef68827bdf536f8819ba2695d349148f5564ed0f",
+      "rawBytesMatch": true,
+      "normalizedContentSha256": "85af263abcf880222b364ad0ef68827bdf536f8819ba2695d349148f5564ed0f",
+      "gitBlob": "3e4fd270d92d61b016712eb508d58f3fba59ceca",
+      "workflowCommitBlob": "3e4fd270d92d61b016712eb508d58f3fba59ceca",
+      "scope": "workflow-or-preserved-prior-work"
+    },
+    {
+      "path": "start-dev.bat",
+      "testedRawSha256": "891b79ffcfc69d62ed1c0033e0d82e0c801e2e5f9fe168f18c118efc5942bb0a",
+      "currentRawSha256": "891b79ffcfc69d62ed1c0033e0d82e0c801e2e5f9fe168f18c118efc5942bb0a",
+      "rawBytesMatch": true,
+      "normalizedContentSha256": "891b79ffcfc69d62ed1c0033e0d82e0c801e2e5f9fe168f18c118efc5942bb0a",
+      "gitBlob": "4670a411903299802dd92a9ebd75f5210f5506bb",
+      "workflowCommitBlob": "4670a411903299802dd92a9ebd75f5210f5506bb",
+      "scope": "workflow-or-preserved-prior-work"
+    },
+    {
+      "path": "stop-dev.bat",
+      "testedRawSha256": "55feebc3fe462cd4adfdc374c6bf7610d07d90e6b4409ba9204bc52d064f8764",
+      "currentRawSha256": "55feebc3fe462cd4adfdc374c6bf7610d07d90e6b4409ba9204bc52d064f8764",
+      "rawBytesMatch": true,
+      "normalizedContentSha256": "55feebc3fe462cd4adfdc374c6bf7610d07d90e6b4409ba9204bc52d064f8764",
+      "gitBlob": "0fc93c05dd9caa8265be7e8f6bb8e58f7511bd11",
+      "workflowCommitBlob": "0fc93c05dd9caa8265be7e8f6bb8e58f7511bd11",
+      "scope": "workflow-or-preserved-prior-work"
+    },
+    {
+      "path": "README.md",
+      "testedRawSha256": "703e235f2d616c89b831a2bf9edd131223dbdffa150f397abcbdaeba09c296e0",
+      "currentRawSha256": "703e235f2d616c89b831a2bf9edd131223dbdffa150f397abcbdaeba09c296e0",
+      "rawBytesMatch": true,
+      "normalizedContentSha256": "75394803b8ccc58487c1c71ad7f31dca5cebd4147ef099efbdf65ab5312f02c7",
+      "gitBlob": "2aba22850b19bb4cdd2ed8e34ee1c3e2e8aa79ca",
+      "workflowCommitBlob": "2aba22850b19bb4cdd2ed8e34ee1c3e2e8aa79ca",
+      "scope": "workflow-or-preserved-prior-work"
+    },
+    {
+      "path": "backend/src/main/java/com/urbancommute/security/AdapterWorker.java",
+      "testedRawSha256": "5da65da0627dc30c03cec0141e01ff0dce951dd7ae15e018b68bc351d70f3816",
+      "currentRawSha256": "5da65da0627dc30c03cec0141e01ff0dce951dd7ae15e018b68bc351d70f3816",
+      "rawBytesMatch": true,
+      "normalizedContentSha256": "5da65da0627dc30c03cec0141e01ff0dce951dd7ae15e018b68bc351d70f3816",
+      "gitBlob": "6d5d623bc528200ab6d93fe7848a95eae10937c6",
+      "workflowCommitBlob": "6d5d623bc528200ab6d93fe7848a95eae10937c6",
+      "scope": "workflow-or-preserved-prior-work"
+    },
+    {
+      "path": "backend/src/main/java/com/urbancommute/security/Operations.java",
+      "testedRawSha256": "faaf851ef516af45d26e39d939acfa6d69c59d95c46b71c2b6515c15a369fcf7",
+      "currentRawSha256": "faaf851ef516af45d26e39d939acfa6d69c59d95c46b71c2b6515c15a369fcf7",
+      "rawBytesMatch": true,
+      "normalizedContentSha256": "faaf851ef516af45d26e39d939acfa6d69c59d95c46b71c2b6515c15a369fcf7",
+      "gitBlob": "e7a910e56987dbc2d4ef006f43be8366271daeed",
+      "workflowCommitBlob": "e7a910e56987dbc2d4ef006f43be8366271daeed",
+      "scope": "workflow-or-preserved-prior-work"
+    },
+    {
+      "path": "backend/src/main/java/com/urbancommute/security/SecurityConfig.java",
+      "testedRawSha256": "1c9657b3af7e249d36bff27db5d2b030aa7bb770c2da5006e260def04346bec9",
+      "currentRawSha256": "1c9657b3af7e249d36bff27db5d2b030aa7bb770c2da5006e260def04346bec9",
+      "rawBytesMatch": true,
+      "normalizedContentSha256": "1c9657b3af7e249d36bff27db5d2b030aa7bb770c2da5006e260def04346bec9",
+      "gitBlob": "e298fbab288272921dc0acda4f3967659c3c7de7",
+      "workflowCommitBlob": "e298fbab288272921dc0acda4f3967659c3c7de7",
+      "scope": "workflow-or-preserved-prior-work"
+    },
+    {
+      "path": "backend/src/test/java/com/urbancommute/ApiIntegrationTest.java",
+      "testedRawSha256": "b1f2b32080b486d7863e55f1e9d1676e10128e7684cb509e74e9b8603ccb9e04",
+      "currentRawSha256": "b1f2b32080b486d7863e55f1e9d1676e10128e7684cb509e74e9b8603ccb9e04",
+      "rawBytesMatch": true,
+      "normalizedContentSha256": "b1f2b32080b486d7863e55f1e9d1676e10128e7684cb509e74e9b8603ccb9e04",
+      "gitBlob": "2434015d041df2aebb4c8fb5c2730a0793465620",
+      "workflowCommitBlob": "2434015d041df2aebb4c8fb5c2730a0793465620",
+      "scope": "workflow-or-preserved-prior-work"
+    },
+    {
+      "path": "contracts/openapi.yaml",
+      "testedRawSha256": "d5901bf0b05d76a3169a4e0d37a9a7705c70b566f3f545ec84a5df9268825992",
+      "currentRawSha256": "d5901bf0b05d76a3169a4e0d37a9a7705c70b566f3f545ec84a5df9268825992",
+      "rawBytesMatch": true,
+      "normalizedContentSha256": "10c60a413278552a92390c51c91f3c66b798d862a31233e6e36680c57ea255cc",
+      "gitBlob": "6d7963c0f841f907113f8ff9ce59fb102d6ab389",
+      "workflowCommitBlob": "6d7963c0f841f907113f8ff9ce59fb102d6ab389",
+      "scope": "workflow-or-preserved-prior-work"
+    },
+    {
+      "path": "contracts/validate_contract.py",
+      "testedRawSha256": "a58c18b581e60c33c4bf7fb66ed62a7370ec3b8c3abaa4a936196d4eba44eadf",
+      "currentRawSha256": "a58c18b581e60c33c4bf7fb66ed62a7370ec3b8c3abaa4a936196d4eba44eadf",
+      "rawBytesMatch": true,
+      "normalizedContentSha256": "a58c18b581e60c33c4bf7fb66ed62a7370ec3b8c3abaa4a936196d4eba44eadf",
+      "gitBlob": "b965f75dc6f68ac23823471b265ebff716816a2e",
+      "workflowCommitBlob": "b965f75dc6f68ac23823471b265ebff716816a2e",
+      "scope": "workflow-or-preserved-prior-work"
+    },
+    {
+      "path": "frontend/scripts/verify-s8.mjs",
+      "testedRawSha256": "6c2dcd1be4fd3ee1e4b1416caebcab5b424fd46969754a50545d17db453df270",
+      "currentRawSha256": "6c2dcd1be4fd3ee1e4b1416caebcab5b424fd46969754a50545d17db453df270",
+      "rawBytesMatch": true,
+      "normalizedContentSha256": "6c2dcd1be4fd3ee1e4b1416caebcab5b424fd46969754a50545d17db453df270",
+      "gitBlob": "43118bbfa9dd4acb61c1a8df0fe9eb575c234a97",
+      "workflowCommitBlob": "43118bbfa9dd4acb61c1a8df0fe9eb575c234a97",
+      "scope": "workflow-or-preserved-prior-work"
+    },
+    {
+      "path": "frontend/src/App.vue",
+      "testedRawSha256": "2c5611ade89adee68b9fcfbfca69e6061aa53bcdf91e342133f371788ed58ac4",
+      "currentRawSha256": "2c5611ade89adee68b9fcfbfca69e6061aa53bcdf91e342133f371788ed58ac4",
+      "rawBytesMatch": true,
+      "normalizedContentSha256": "8d9a03f8e65c30e1b0e01c67d02bdcc8e4907c00c5dda411ca99d7a270ec8b5d",
+      "gitBlob": "a2db0efce4ad36d0dfd8f757e41105fcbb9888a3",
+      "workflowCommitBlob": "a2db0efce4ad36d0dfd8f757e41105fcbb9888a3",
+      "scope": "workflow-or-preserved-prior-work"
+    },
+    {
+      "path": "frontend/src/components/OperationsPanel.vue",
+      "testedRawSha256": "e2d53bdfe1a3c3a8ec5964b10e45f8d675e94fcfabb8f9b16399b66331b64244",
+      "currentRawSha256": "e2d53bdfe1a3c3a8ec5964b10e45f8d675e94fcfabb8f9b16399b66331b64244",
+      "rawBytesMatch": true,
+      "normalizedContentSha256": "e2d53bdfe1a3c3a8ec5964b10e45f8d675e94fcfabb8f9b16399b66331b64244",
+      "gitBlob": "daa95c30b10de7bd0758ce1238b81340e871792c",
+      "workflowCommitBlob": "daa95c30b10de7bd0758ce1238b81340e871792c",
+      "scope": "workflow-or-preserved-prior-work"
+    },
+    {
+      "path": "frontend/src/components/PredictionPanel.vue",
+      "testedRawSha256": "f502d9a02c68cb43c4a98123a238b267f64da7bbbaba21593a19a29e0c85e9d8",
+      "currentRawSha256": "f502d9a02c68cb43c4a98123a238b267f64da7bbbaba21593a19a29e0c85e9d8",
+      "rawBytesMatch": true,
+      "normalizedContentSha256": "f47681043476a133d838b5c2a5de01a732d602467a098da2aeeac5fe538bbe1a",
+      "gitBlob": "584d3b7eb560ffc54bfba139cadc9b6b6d2bb60e",
+      "workflowCommitBlob": "584d3b7eb560ffc54bfba139cadc9b6b6d2bb60e",
+      "scope": "workflow-or-preserved-prior-work"
+    },
+    {
+      "path": "scripts/s8_adapter_bridge.py",
+      "testedRawSha256": "d2233fadab7296995af05bbb447125e8388af9ceb314bdb464ddd7399f90271b",
+      "currentRawSha256": "d2233fadab7296995af05bbb447125e8388af9ceb314bdb464ddd7399f90271b",
+      "rawBytesMatch": true,
+      "normalizedContentSha256": "d2233fadab7296995af05bbb447125e8388af9ceb314bdb464ddd7399f90271b",
+      "gitBlob": "c24e5d4332cd760d90bae2c32b73f12101441b92",
+      "workflowCommitBlob": "c24e5d4332cd760d90bae2c32b73f12101441b92",
+      "scope": "workflow-or-preserved-prior-work"
+    }
+  ],
+  "artifactFiles": [
+    {
+      "path": "docs/stage-reports/evidence/City-Workflow/alpha-analysis.png",
+      "rawSha256": "16f6fef36677f000dad685200aa5930352434adf80607e11e3acef33b33e0574"
+    },
+    {
+      "path": "docs/stage-reports/evidence/City-Workflow/alpha-prediction.json",
+      "rawSha256": "32a59f9e7ad8c9d2dd6cd5396b7167d03be696cefdcdb6201556c51fa44a7600"
+    },
+    {
+      "path": "docs/stage-reports/evidence/City-Workflow/alpha-prediction.png",
+      "rawSha256": "836b78950eff52259dd18e51f5945710fa500a72e38cca39de9faf016edd274c"
+    },
+    {
+      "path": "docs/stage-reports/evidence/City-Workflow/beta-prediction.json",
+      "rawSha256": "13f0f8169eb68ec486dc2462c7397ff4d80a23297966bab382802c1f1cfda6ed"
+    },
+    {
+      "path": "docs/stage-reports/evidence/City-Workflow/beta-prediction.png",
+      "rawSha256": "2117a64ad23c26bca81f2c6a4f72fc80e04deb50cf7b23b57629be29b13a79d6"
+    },
+    {
+      "path": "docs/stage-reports/evidence/City-Workflow/browser.json",
+      "rawSha256": "1c18f1af696bcec1f3785a236fb56b494c4da94b4de474eaac8c3c2cce7eeea4"
+    },
+    {
+      "path": "docs/stage-reports/evidence/City-Workflow/checks.json",
+      "rawSha256": "06a169459748067bac7994d477f0bfe2c3be0bccb5759bd95308ad5f32c7e0f3"
+    },
+    {
+      "path": "docs/stage-reports/evidence/City-Workflow/commands.json",
+      "rawSha256": "2c9c38919184c73d1498f941a59d65b3da8d41cd503c01868212d971d8ee1a71"
+    },
+    {
+      "path": "docs/stage-reports/evidence/City-Workflow/core-commands.json",
+      "rawSha256": "a76f6949168ab94103b0d95661d2db3766b285adec00fea9b013bcec421d0244"
+    },
+    {
+      "path": "docs/stage-reports/evidence/City-Workflow/failures.json",
+      "rawSha256": "8893ac98f01c505699cbada5843b06cff02a19beb03baac4d79787b14ba6959f"
+    },
+    {
+      "path": "docs/stage-reports/evidence/City-Workflow/frontend-tests.json",
+      "rawSha256": "f9d51076ad25b8fb4355506e528156ec2f5e009cad08cb39348fd880620cd9df"
+    },
+    {
+      "path": "docs/stage-reports/evidence/City-Workflow/model-comparison-trace.png",
+      "rawSha256": "1ed1623941259659045ee624becdc0a8f18d1f15974cc82b434adfde8edacd33"
+    },
+    {
+      "path": "docs/stage-reports/evidence/City-Workflow/quality-mobile.png",
+      "rawSha256": "2a1374608aa4e4a87ba3f5ea4f94c7de29df598844a293c77074654404f600b0"
+    },
+    {
+      "path": "docs/stage-reports/evidence/City-Workflow/quality.png",
+      "rawSha256": "6205776dbab49c9dd55a98f59246dfe4d0ea4f8592593e3705d9471061a891c1"
+    },
+    {
+      "path": "docs/stage-reports/evidence/City-Workflow/README.md",
+      "rawSha256": "27092b5ef09f401ac8b4352c105286612c72b0ba6c31f3fe3cd970056a3345ad"
+    },
+    {
+      "path": "docs/stage-reports/evidence/City-Workflow/reconciliation.json",
+      "rawSha256": "e36a8f01ca80d3795570f6847d43d2296afdda4d02e0f49a8c01db4796157be7"
+    },
+    {
+      "path": "docs/stage-reports/evidence/City-Workflow/resolved-failures.json",
+      "rawSha256": "bdf2e1145d85365843493ef9657d8ce6b726aae459c5963168c23c6571e3b9f9"
+    },
+    {
+      "path": "docs/stage-reports/evidence/City-Workflow/restart-failed-task.png",
+      "rawSha256": "620cd8a358570135646f818638745a3fab44161ea4ccb043efee1f31aaa48ac1"
+    },
+    {
+      "path": "docs/stage-reports/evidence/City-Workflow/restart.json",
+      "rawSha256": "75343178f33945be96ff92ea0b41284493df118f7b7447c1ddca3eb6cfe651b4"
+    },
+    {
+      "path": "docs/stage-reports/evidence/City-Workflow/running.json",
+      "rawSha256": "a20c05580eff0f76df1cdf49fb70275c11f5bb5cbc218ae1feab259a4adc028e"
+    },
+    {
+      "path": "docs/stage-reports/evidence/City-Workflow/security-browser.json",
+      "rawSha256": "198ad5be8db558ea7c47b991fc31c610628313c78ab9d4bc0f7d90308acd3986"
+    },
+    {
+      "path": "docs/stage-reports/evidence/City-Workflow/security.json",
+      "rawSha256": "455707c86b30fec3e9972a117dffe0aa09ec2f86a2d4270ea12270841e244562"
+    },
+    {
+      "path": "docs/stage-reports/evidence/City-Workflow/source-sha256.json",
+      "rawSha256": "fa3704f6f34cece7d028047d1c73d6a2203914c6f425a23387d59acec968cea5"
+    },
+    {
+      "path": "docs/stage-reports/evidence/City-Workflow-20261107/alpha-analysis.png",
+      "rawSha256": "16f6fef36677f000dad685200aa5930352434adf80607e11e3acef33b33e0574"
+    },
+    {
+      "path": "docs/stage-reports/evidence/City-Workflow-20261107/alpha-prediction.json",
+      "rawSha256": "b446eccb1b714cceb59a834938eaac37f346c374a32a1b82a6a3cf5617f17a27"
+    },
+    {
+      "path": "docs/stage-reports/evidence/City-Workflow-20261107/alpha-prediction.png",
+      "rawSha256": "c8baf32ebce2109f7feccc2a319504baadd457e22bc6a92e9135bdb4f830fc3f"
+    },
+    {
+      "path": "docs/stage-reports/evidence/City-Workflow-20261107/beta-prediction.json",
+      "rawSha256": "45f16caf1fa0a5e73fd5cd49f114445b8f202396632c1e94b02b01a229df3a40"
+    },
+    {
+      "path": "docs/stage-reports/evidence/City-Workflow-20261107/beta-prediction.png",
+      "rawSha256": "f8012248ec97cc4f4dd7e3237beab8b516925397764ff706aef4951a52a99ce9"
+    },
+    {
+      "path": "docs/stage-reports/evidence/City-Workflow-20261107/boundaries.log",
+      "rawSha256": "99c3d4c5dc0f49809f54d94561081838a1249d02ce06a7d7893a3257fb8dfad0"
+    },
+    {
+      "path": "docs/stage-reports/evidence/City-Workflow-20261107/browser.json",
+      "rawSha256": "eaf437d39475d1a824fdd3554a0f56fa7b26efb96b10303d7c6346058889c39f"
+    },
+    {
+      "path": "docs/stage-reports/evidence/City-Workflow-20261107/checks.json",
+      "rawSha256": "56e2e0afa9bc50ef135f94df2bea8816c4077dbcd6738b2215928ec395c64346"
+    },
+    {
+      "path": "docs/stage-reports/evidence/City-Workflow-20261107/commands.json",
+      "rawSha256": "843ae89dce5c0926cea32dbab762e5974f4b3dd25288c6b372c966f1f237e4fb"
+    },
+    {
+      "path": "docs/stage-reports/evidence/City-Workflow-20261107/core-commands.json",
+      "rawSha256": "45376f5477637fca1757c7bc36ad42ae0a1647c00bc2b23e46905ed49ecf928c"
+    },
+    {
+      "path": "docs/stage-reports/evidence/City-Workflow-20261107/declarations.json",
+      "rawSha256": "2d941b0cf5b1fade8f4d1763d1567a98dde3fd83e36b7b901a089d7d3b41caa3"
+    },
+    {
+      "path": "docs/stage-reports/evidence/City-Workflow-20261107/explicit-metadata-confirmation.png",
+      "rawSha256": "672b38d9b905b8e28d55c7c66b54234e19dd6c497694561131bfe0fcc4b4e95f"
+    },
+    {
+      "path": "docs/stage-reports/evidence/City-Workflow-20261107/failures.json",
+      "rawSha256": "934bfee1cf2f9ea4b406a36d065b25a274a04a96f6c464201bc5f0b6f0e87806"
+    },
+    {
+      "path": "docs/stage-reports/evidence/City-Workflow-20261107/frontend-tests.json",
+      "rawSha256": "8e99e01e1761f2c75821108fd8ede232fc3ce95699d2ef7523162646cce29b2c"
+    },
+    {
+      "path": "docs/stage-reports/evidence/City-Workflow-20261107/live-contract.json",
+      "rawSha256": "f27c91f7032b91d02d202b2fd23664d88f60f7a1d453eafb401532615f81bc63"
+    },
+    {
+      "path": "docs/stage-reports/evidence/City-Workflow-20261107/model-comparison-trace.png",
+      "rawSha256": "5825f1960e84a00298e2d0148d85ddf1ad358c090c87996ae6bcc8428dec2d3e"
+    },
+    {
+      "path": "docs/stage-reports/evidence/City-Workflow-20261107/quality-mobile.png",
+      "rawSha256": "c3b1f2131c76155d59a1a3154c3c2a5117f56949bf1c52b3cc33591f35ba253c"
+    },
+    {
+      "path": "docs/stage-reports/evidence/City-Workflow-20261107/quality.png",
+      "rawSha256": "4f8a3c1e341ae9caa790a9e435e57f5e670e88bb74c804f4981e7dfb3906e586"
+    },
+    {
+      "path": "docs/stage-reports/evidence/City-Workflow-20261107/README.md",
+      "rawSha256": "27092b5ef09f401ac8b4352c105286612c72b0ba6c31f3fe3cd970056a3345ad"
+    },
+    {
+      "path": "docs/stage-reports/evidence/City-Workflow-20261107/reconciliation.json",
+      "rawSha256": "4b8686e1f9585178a0b7e322d7b0c8e13b03792a27dda34be3363993fe042eb1"
+    },
+    {
+      "path": "docs/stage-reports/evidence/City-Workflow-20261107/resolved-failures.json",
+      "rawSha256": "965c70c0ef7bc2cddf61515ef981fdd79ff4fd99ee02282c9f0709476071359c"
+    },
+    {
+      "path": "docs/stage-reports/evidence/City-Workflow-20261107/restart-failed-task.png",
+      "rawSha256": "0e6cc4b12482614ff413b6d0ee7f991a06be2746ea30b5c3df0e06e728e3fb14"
+    },
+    {
+      "path": "docs/stage-reports/evidence/City-Workflow-20261107/restart.json",
+      "rawSha256": "a1086125aab29fc60e93bae9f206adfa35a8ba9b6fed4074d6cd0fa6f7e2d68f"
+    },
+    {
+      "path": "docs/stage-reports/evidence/City-Workflow-20261107/running.json",
+      "rawSha256": "7345331f45ed386d076aba4d16b1f2fc5f8132efe59ba05aa2c934a3e2dc095e"
+    },
+    {
+      "path": "docs/stage-reports/evidence/City-Workflow-20261107/security-browser.json",
+      "rawSha256": "198ad5be8db558ea7c47b991fc31c610628313c78ab9d4bc0f7d90308acd3986"
+    },
+    {
+      "path": "docs/stage-reports/evidence/City-Workflow-20261107/security.json",
+      "rawSha256": "455707c86b30fec3e9972a117dffe0aa09ec2f86a2d4270ea12270841e244562"
+    },
+    {
+      "path": "docs/stage-reports/evidence/City-Workflow-20261107/source-sha256.json",
+      "rawSha256": "52d3f10cdd57cf90976c37444c9420112c83b219c1c5a039848bf689dc72154e"
+    },
+    {
+      "path": "docs/stage-reports/evidence/City-Workflow-20261107/stop.json",
+      "rawSha256": "735ae6ca9d80ea7c2745bc47d499c8c765c4bfa754b5b62fda7c2c8ff5ee2eb2"
+    }
+  ],
+  "notes": "Historical raw hashes remain unchanged. Git blob IDs include the Git object header and follow .gitattributes; source line-ending normalization is explicit. Fixtures and historical evidence are preserved byte for byte. Old 2026-11-06 source snapshots are historical, not a claim of identity with the final 2026-11-07 code."
+}

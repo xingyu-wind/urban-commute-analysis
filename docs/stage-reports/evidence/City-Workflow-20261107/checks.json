@@ -1,0 +1,51 @@
+[
+  {
+    "command": "backend/mvnw.cmd -f backend/pom.xml -B -ntp -o verify",
+    "exitCode": 0,
+    "tests": 118
+  },
+  {
+    "command": "python -m pytest ml/tests data-pipeline/tests scripts/tests/test_city_workflow.py -q",
+    "exitCode": 0,
+    "tests": 134
+  },
+  {
+    "command": "npm.cmd --prefix frontend test -- --reporter=json --outputFile=../outputs/city-20261107-frontend-tests.json",
+    "exitCode": 0,
+    "tests": 98
+  },
+  {
+    "command": "npm.cmd --prefix frontend run build",
+    "exitCode": 0
+  },
+  {
+    "command": "contracts/.venv/Scripts/python.exe contracts/validate_contract.py",
+    "exitCode": 0
+  },
+  {
+    "command": "scripts/run_city_browser.py outputs/city-20261107-browser",
+    "exitCode": 0
+  },
+  {
+    "command": "scripts/run_city_browser.py outputs/city-20261107-failures failures",
+    "exitCode": 0
+  },
+  {
+    "command": "scripts/run_city_browser.py outputs/city-20261107-restart restart",
+    "exitCode": 0
+  },
+  {
+    "command": "scripts/collect_city_evidence.py --output outputs/city-20261107-reconciliation-final",
+    "exitCode": 0
+  },
+  {
+    "command": "git diff --check",
+    "exitCode": 0
+  },
+  {
+    "command": "ml/.venv/Scripts/python.exe -m pytest scripts/tests/test_city_workflow.py -q",
+    "exitCode": 0,
+    "tests": 24,
+    "scope": "final boundary suite including three guards added after the 134-test run"
+  }
+]
