@@ -38,6 +38,8 @@ server:
     include-stacktrace: never
     include-binding-errors: never
 commute:
+  demo-registration:
+    enabled: ${COMMUTE_DEMO_REGISTRATION_ENABLED:false}
   operations:
     root: ${COMMUTE_PRIVATE_ROOT:data/private/s8}
     python: ${COMMUTE_PYTHON:python}

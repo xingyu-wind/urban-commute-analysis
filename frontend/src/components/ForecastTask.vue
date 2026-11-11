@@ -4,12 +4,12 @@ import { operation } from '../api/operations'
 const props = defineProps<{ cityId: string; datasetId: string }>()
 const emit = defineEmits<{ published: [] }>()
 const role = ref(''), task = ref<any>(null), message = ref(''), busy = ref(false)
-let timer: ReturnType<typeof setInterval> | undefined, disposed = false
+let timer: ReturnType<typeof setInterval> | undefined, disposed = false, identityGeneration = 0
 const labels: Record<string,string> = { WAITING: '等待运行', RUNNING: '正在训练、评估并校验发布', SUCCEEDED: '训练与发布成功', FAILED: '任务失败' }
 const parse = (value: any) => typeof value === 'string' ? JSON.parse(value) : value
-async function refresh() {
+async function refresh(generation = identityGeneration) {
   const result = await operation('operations/forecasts?' + new URLSearchParams({ cityId: props.cityId, datasetId: props.datasetId }))
-  if (disposed) return
+  if (disposed || generation !== identityGeneration) return
   const was = task.value?.status
   task.value = result[0] ?? null
   if (task.value) { task.value.result = parse(task.value.result); task.value.import_ids = parse(task.value.import_ids) }
@@ -24,14 +24,19 @@ async function start(retry = false) {
   } catch (e) { message.value = e instanceof Error ? e.message : '预测任务失败' }
   finally { busy.value = false }
 }
-onMounted(async () => {
+async function syncIdentity() {
+  const generation = ++identityGeneration
+  clearInterval(timer); role.value = ''; task.value = null; message.value = ''
   try {
-    role.value = (await operation('auth/me')).role
-    await refresh()
-    if (!disposed) timer = setInterval(() => { void refresh().catch(() => { message.value = '任务查询中断，请重新登录或刷新。' }) }, 2000)
+    const identity = await operation('auth/me')
+    if (disposed || generation !== identityGeneration) return
+    role.value = identity.role
+    await refresh(generation)
+    if (!disposed && generation === identityGeneration) timer = setInterval(() => { void refresh(generation).catch(() => { message.value = '任务查询中断，请重新登录或刷新。' }) }, 2000)
   } catch { /* Anonymous users retain public prediction read access. */ }
-})
-onUnmounted(() => { disposed = true; clearInterval(timer) })
+}
+onMounted(() => { window.addEventListener('commute-auth-changed', syncIdentity); void syncIdentity() })
+onUnmounted(() => { disposed = true; identityGeneration++; clearInterval(timer); window.removeEventListener('commute-auth-changed', syncIdentity) })
 </script>
 <template>
   <div class="forecast-task">

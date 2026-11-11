@@ -10,6 +10,8 @@
 | GET / HEAD | `/api/v1/warehouse/metrics` | 公开已发布 ADS |
 | GET / HEAD | `/api/v1/predictions` | 公开已发布 CITY 日拥堵指数 |
 | GET | `/api/v1/auth/csrf` | 公开当前会话 token |
+| GET | `/api/v1/auth/registration` | 公开注册开关状态 |
+| POST | `/api/v1/auth/register` | CSRF；仅显式本机演示注册模式，固定 ADMIN，默认关闭 |
 | POST | `/api/v1/auth/login` | 公开认证入口，CSRF |
 | GET | `/api/v1/auth/me` | 已登录 |
 | POST | `/api/v1/auth/logout` | 会话退出、CSRF |

@@ -492,6 +492,104 @@ paths:
           $ref: '#/components/responses/InternalError'
         '503':
           $ref: '#/components/responses/ServiceUnavailable'
+  /api/v1/auth/registration:
+    get:
+      operationId: getDemoRegistrationStatus
+      summary: Local demonstration registration availability
+      security: []
+      responses:
+        '200':
+          description: Registration is disabled by default outside the local development launcher.
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                required: [enabled]
+                properties:
+                  enabled: {type: boolean}
+  /api/v1/auth/register:
+    post:
+      operationId: registerDemoAccount
+      summary: Register a local demonstration administrator
+      description: Requires session-bound CSRF and explicit COMMUTE_DEMO_REGISTRATION_ENABLED. Case-sensitive ASCII usernames; fixed ADMIN role. No automatic login. Maximum JSON body 2048 bytes. Password UTF-8 encoding must not exceed 72 bytes. Account and audit insert are atomic.
+      security: []
+      parameters:
+        - in: header
+          name: X-CSRF-TOKEN
+          required: true
+          schema: {type: string}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [username, password, confirmPassword]
+              properties:
+                username: {type: string, minLength: 3, maxLength: 64, pattern: '^[a-zA-Z0-9_-]+$'}
+                password: {type: string, maxLength: 72, writeOnly: true, description: 'Server validates 16-72 UTF-16 units and at most 72 UTF-8 bytes, matching the existing password length rule.'}
+                confirmPassword: {type: string, maxLength: 72, writeOnly: true, description: 'Must exactly match password.'}
+      responses:
+        '201':
+          description: Registered; log in with the chosen password.
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                required: [registered]
+                properties:
+                  registered: {type: boolean, enum: [true]}
+        '400':
+          description: Invalid fields, username, password or confirmation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/S8Error'
+        '401':
+          description: Missing or invalid CSRF
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/S8Error'
+        '403':
+          description: Registration disabled or invalid CSRF for an authenticated session
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/S8Error'
+        '409':
+          description: Case-sensitive username already exists
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/S8Error'
+        '413':
+          description: JSON exceeds 2048 bytes
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/S8Error'
+        '429':
+          description: At most one attempt per session per second and 60 global attempts per minute
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/S8Error'
+        '500':
+          description: Registration or audit failed; account rolled back
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/S8Error'
+        '503':
+          description: Database unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/S8Error'
   /api/v1/auth/csrf:
     get:
       operationId: s8GetApiV1AuthCsrf

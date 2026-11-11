@@ -27,7 +27,7 @@ async function login(role) {
   await expect(page.getByLabel('账号',{exact:true})).toBeVisible()
   await page.getByLabel('账号',{exact:true}).fill(process.env['CITY_'+role+'_USER'])
   await page.getByLabel('密码',{exact:true}).fill(process.env['CITY_'+role+'_PASSWORD'])
-  await page.getByRole('button',{name:'登录',exact:true}).click()
+  await page.getByRole('button',{name:'登录账号',exact:true}).click()
   await expect(page.getByTestId('identity')).toContainText(role==='ADMIN'?'管理员':'只读用户')
 }
 async function apiImport(content,name='failure-test.csv',execute=true,reviewOverride={},expectedConfirmation=200) {

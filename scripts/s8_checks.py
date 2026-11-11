@@ -146,7 +146,7 @@ def main():
         for who, role in ((anonymous,'anonymous'),(reader,'reader'),(admin,'admin')):
             for path in ('/not-a-route','/api/v1/traffic/admin','/api/v1/warehouse/publish',
                          '/api/v1/operations/admin','/api/v1/operations/uploads/extra',
-                         '/api/v1/auth/register','/api/v1/operations/imports/'+('0'*36)+'/delete'):
+                         '/api/v1/auth/future-register','/api/v1/operations/imports/'+('0'*36)+'/delete'):
                 for method in ('GET','POST','PUT','PATCH','DELETE'):
                     headers = {}
                     if method not in ('GET',):
@@ -162,6 +162,13 @@ def main():
                 token=request(who,'GET','/api/v1/auth/csrf',200)[1]
                 request(who,method,'/api/v1/operations/uploads',401 if role=='anonymous' else 403,
                         headers={token['headerName']:token['token']},csrf=False,label='s9-write-method-'+role)
+            # Registration is now an explicit, default-off route. Keep the unknown
+            # route negative above, and assert the new off-switch and wrong methods.
+            request(who,'POST','/api/v1/auth/register',403,{},label='registration-default-disabled-'+role)
+            for method in ('GET','PUT','PATCH','DELETE'):
+                token=request(who,'GET','/api/v1/auth/csrf',200)[1]
+                request(who,method,'/api/v1/auth/register',401 if role=='anonymous' else 403,
+                    headers={token['headerName']:token['token']},csrf=False,label='registration-wrong-method-'+role)
             for method,path in (('GET','/api/v1/auth/login'),('PUT','/api/v1/auth/login'),
                                 ('POST','/api/v1/auth/me'),('POST','/api/v1/auth/csrf'),
                                 ('GET','/api/v1/auth/logout'),('POST','/api/v1/operations/tasks')):

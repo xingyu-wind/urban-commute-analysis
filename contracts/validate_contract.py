@@ -85,10 +85,14 @@ def load_contract():
     spec = yaml.load(SPEC_PATH.read_text(encoding="utf-8"), Loader=UniqueLoader)
     if spec["openapi"] != "3.1.0":
         raise ValueError("This suite requires OpenAPI 3.1.0")
-    security_paths = {'/api/v1/auth/' + name for name in ('csrf','me','login','logout')} | {'/api/v1/operations/tasks','/api/v1/operations/uploads'} | {'/api/v1/operations/imports/{id}/' + name for name in ('confirm','execute','retry')}
+    security_paths = {'/api/v1/auth/' + name for name in ('csrf','me','login','logout','registration','register')} | {'/api/v1/operations/tasks','/api/v1/operations/uploads'} | {'/api/v1/operations/imports/{id}/' + name for name in ('confirm','execute','retry')}
     forecast_paths = {'/api/v1/operations/forecasts': {'get','post'}, '/api/v1/operations/forecasts/check': {'get'}, '/api/v1/operations/forecasts/{id}/retry': {'post'}}
     if set(spec["paths"]) != PATHS | security_paths | set(forecast_paths):
         raise ValueError("Expected analytics, security and controlled city forecast endpoints")
+    registration_methods = {'/api/v1/auth/registration': {'get'}, '/api/v1/auth/register': {'post'}}
+    for path, methods in registration_methods.items():
+        if set(spec['paths'][path]) != methods:
+            raise ValueError('Unexpected registration methods')
     for path, methods in forecast_paths.items():
         if set(spec['paths'][path]) != methods:
             raise ValueError('Unexpected city forecast methods')

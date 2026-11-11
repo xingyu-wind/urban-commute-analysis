@@ -24,9 +24,11 @@ S6 入口：[数仓使用说明](bigdata/README.md)、[知识关联与项目实�
 
 ## 本地运行
 
+首次注册、后续登录及注册模式开关见 [本机账号说明](docs/guides/local-registration.md)。源码开发启动器显式开启本机演示注册，其他部署默认关闭。
+
 Windows 源码开发直接双击根目录 `start-dev.bat`，自动构建当前后端、启动 Java 与 Vite，等待就绪后打开 `http://127.0.0.1:5173`。需要 Java 21 JDK、Node.js 24，以及安装正式锁定依赖的 Python 3.11 `ml/.venv`；缺少前端依赖时自动安装，Maven 优先使用本地缓存，缺失时联网取得。
 
-- 本机快捷模式：没有数据库环境配置时，复用 `dist/ui-workbench-install-03` 内已初始化的项目便携 MySQL，首次为城市闭环新建专用持久库和单库账号，之后复用该库；旧 model/warehouse 数据库不迁移、不清空、不覆盖，旧预置预测不作为本次上传输出。凭据由当前 Windows 用户的 DPAPI 加密保存，只在内存中传递；不生成明文 `.env`。沿用该本机包的管理员/只读登录身份。可用 `COMMUTE_DEV_PACKAGE` 指向另一份已配置的同类运行包。需保留这份本地运行包、数据库目录及 `data/private/dev-launcher`；此入口不是跨机器安装程序。
+- 本机快捷模式：没有数据库环境配置时，复用 `dist/ui-workbench-install-03` 内已初始化的项目便携 MySQL，首次为城市闭环新建专用持久库和单库账号，之后复用该库；旧 model/warehouse 数据库不迁移、不清空、不覆盖，旧预置预测不作为本次上传输出。凭据由当前 Windows 用户的 DPAPI 加密保存，只在内存中传递；不生成明文 `.env`。首次进入“数据管理 → 注册”，自行设置账号和密码，以后直接登录；注册账号具有上传和预测权限，旧管理员/只读身份继续有效。可用 `COMMUTE_DEV_PACKAGE` 指向另一份已配置的同类运行包。需保留这份本地运行包、数据库目录及 `data/private/dev-launcher`；此入口不是跨机器安装程序。
 - 启动窗口保持打开；关闭窗口会回收其子进程。推荐双击根目录 `stop-dev.bat` 正常停止本次前端、后端及 MySQL，或在启动窗口按 `Ctrl+C`。日志位于运行包的 `state/dev-backend.log`、`state/dev-frontend.log`。
 - 自定义数据库模式：将 `.env.example` 复制为根目录 `.env` 并填写 `DB_URL`、`DB_USER`、`DB_PASSWORD`，自行启动对应的已授权 MySQL。`.env` 已被 Git 忽略，按字面读取，进程环境变量优先；显式配置不完整时会报错，不自动切换数据库。此模式在 Backend、Frontend 两个窗口分别按 `Ctrl+C` 停止。
 

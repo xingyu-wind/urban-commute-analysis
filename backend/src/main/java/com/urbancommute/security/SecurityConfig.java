@@ -31,7 +31,7 @@ public class SecurityConfig {
             ? req.getRequestURI().substring(req.getContextPath().length()) : req.getServletPath();
         if (java.util.Set.of(PUBLIC_READ).contains(path)) return 405;
         boolean protectedRoute = java.util.Set.of("/api/v1/auth/me", "/api/v1/auth/logout",
-            "/api/v1/auth/login", "/api/v1/auth/csrf", "/api/v1/operations/tasks",
+            "/api/v1/auth/login", "/api/v1/auth/csrf", "/api/v1/auth/register", "/api/v1/auth/registration", "/api/v1/operations/tasks",
             "/api/v1/operations/uploads").contains(path)
             || path.matches("/api/v1/operations/imports/[^/]+/(confirm|execute|retry)")
             || path.matches("/api/v1/operations/forecasts(/check|/[^/]+/retry)?");
@@ -66,8 +66,8 @@ public class SecurityConfig {
         http.authorizeHttpRequests(auth -> auth
                 .requestMatchers(HttpMethod.GET, PUBLIC_READ).permitAll()
                 .requestMatchers(HttpMethod.HEAD, PUBLIC_READ).permitAll()
-                .requestMatchers(HttpMethod.GET, "/api/v1/auth/csrf").permitAll()
-                .requestMatchers(HttpMethod.POST, "/api/v1/auth/login").permitAll()
+                .requestMatchers(HttpMethod.GET, "/api/v1/auth/csrf", "/api/v1/auth/registration").permitAll()
+                .requestMatchers(HttpMethod.POST, "/api/v1/auth/login", "/api/v1/auth/register").permitAll()
                 .requestMatchers(HttpMethod.GET, "/api/v1/operations/tasks").hasAnyRole("ADMIN", "READER")
                 .requestMatchers(HttpMethod.GET, "/api/v1/operations/forecasts", "/api/v1/operations/forecasts/check").hasAnyRole("ADMIN", "READER")
                 .requestMatchers(HttpMethod.POST, "/api/v1/operations/forecasts", "/api/v1/operations/forecasts/{id}/retry").hasRole("ADMIN")

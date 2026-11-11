@@ -61,6 +61,9 @@ try {
         }
     }
 
+    # Local demonstration route opts in explicitly; process/.env can disable it.
+    if ($null -eq $env:COMMUTE_DEMO_REGISTRATION_ENABLED) { $env:COMMUTE_DEMO_REGISTRATION_ENABLED = 'true' }
+
     if ($Service -eq 'Backend') {
         $Host.UI.RawUI.WindowTitle = 'Urban Commute - Backend (Ctrl+C to stop)'
         & java -jar 'backend/target/urban-commute-backend-0.1.0-SNAPSHOT.jar' '--server.address=127.0.0.1'

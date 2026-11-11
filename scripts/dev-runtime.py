@@ -105,6 +105,7 @@ def main():
             print('City workflow database: '+city_db['schema']+' (dedicated; existing demo schemas retained)',flush=True)
             print('Current source: '+str(ROOT)+' | city-workflow-v1 development | Java build + Vite',flush=True)
             env = portable.clean_env()
+            env['COMMUTE_DEMO_REGISTRATION_ENABLED'] = os.environ.get('COMMUTE_DEMO_REGISTRATION_ENABLED', 'true')
             env.update(DB_URL=f'jdbc:mysql://127.0.0.1:{config["dbPort"]}/{city_db["schema"]}?connectionTimeZone=UTC',
                        DB_USER=city_db['user'], DB_PASSWORD=city_db['password'],
                        COMMUTE_PYTHON=str(model_python),
