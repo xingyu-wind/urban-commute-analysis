@@ -1,0 +1,39 @@
+{
+  "code": "OK",
+  "message": "Success",
+  "data": {
+    "cityId": "demo-alpha",
+    "defaultDatasetId": "demo-alpha-v1",
+    "datasets": [
+      {
+        "datasetId": "demo-alpha-v1",
+        "sourceType": "synthetic_test",
+        "levels": {
+          "CITY": {
+            "sampleCount": 4368,
+            "firstObservedAt": "2023-10-23T00:30:00Z",
+            "lastObservedAt": "2026-10-18T18:04:00Z"
+          },
+          "REGION": {
+            "sampleCount": 0,
+            "firstObservedAt": null,
+            "lastObservedAt": null
+          },
+          "ROAD": {
+            "sampleCount": 0,
+            "firstObservedAt": null,
+            "lastObservedAt": null
+          }
+        },
+        "predictionAvailable": true,
+        "predictionCutoff": "2026-10-19T00:00:00.000Z"
+      }
+    ]
+  },
+  "meta": {
+    "requestId": "3ba4ea8a-d826-415d-8e31-2f8dec3acb8d",
+    "dataAsOf": null,
+    "sourceType": null,
+    "datasetId": null
+  }
+}

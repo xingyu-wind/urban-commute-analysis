@@ -89,7 +89,7 @@ onUnmounted(() => { disposed = true; generation++; clearInterval(interval); wind
       <div class="sidebar-note"><span class="dot" /> 让数据连接城市<p>观测 · 分析 · 预测</p></div>
     </aside>
     <div class="workspace-body">
-      <header class="topbar"><span>城市通勤数据分析及智能预测系统</span><div class="topbar-actions"><span class="service-status" data-testid="service-status" :class="{ failed: service === '服务暂不可用' }" role="status"><span class="dot" />{{ service }}</span><button :disabled="loading" @click="refresh">{{ loading ? '正在加载…' : '刷新数据' }}</button><button v-if="active === 'screen'" @click="fullscreen">全屏 / 退出</button></div></header>
+      <header class="topbar"><span>城市通勤数据分析及智能预测系统</span><div class="topbar-actions"><a href="#preview-a">首页设计 A/B</a><span class="service-status" data-testid="service-status" :class="{ failed: service === '服务暂不可用' }" role="status"><span class="dot" />{{ service }}</span><button :disabled="loading" @click="refresh">{{ loading ? '正在加载…' : '刷新数据' }}</button><button v-if="active === 'screen'" @click="fullscreen">全屏 / 退出</button></div></header>
       <main>
         <section class="page-heading"><div><p class="eyebrow">{{ active === 'screen' ? 'CITY INTELLIGENCE / DATA SCREEN' : 'CITY INTELLIGENCE / WORKSPACE' }}</p><h1>{{ heading.label === '全屏大屏' ? '城市通勤态势总览' : heading.label }}</h1><p class="subtitle">{{ heading.caption }}</p></div><span v-if="dataset" class="source-badge">{{ sourceLabels[dataset.sourceType] ?? dataset.sourceType }}</span></section>
         <p v-if="fullscreenError" role="status">{{ fullscreenError }}</p>

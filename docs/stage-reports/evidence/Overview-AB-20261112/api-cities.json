@@ -1,0 +1,24 @@
+{
+  "code": "OK",
+  "message": "Success",
+  "data": [
+    {
+      "id": "demo-alpha",
+      "name": "原创合成ALPHA城"
+    },
+    {
+      "id": "demo-beta",
+      "name": "原创合成BETA城"
+    },
+    {
+      "id": "demo-short",
+      "name": "原创合成SHORT城"
+    }
+  ],
+  "meta": {
+    "requestId": "7fdb172f-4575-4016-ae29-80046ccfc56c",
+    "dataAsOf": null,
+    "sourceType": "mixed_catalog",
+    "datasetId": null
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "repository": "https://github.com/anthropics/skills",
+  "path": "skills/frontend-design",
+  "commit": "2c5958ecac7cee2b583967a2c4981d0f4a75c579",
+  "installedAtLocalDate": "2026-11-12",
+  "installedBy": "Codex built-in skill-installer/scripts/install-skill-from-github.py",
+  "scope": "project",
+  "upstreamFiles": ["SKILL.md", "LICENSE.txt"],
+  "notes": "Source and installer scripts inspected before installation. No upstream executable script was run."
+}

@@ -1,0 +1,558 @@
+{
+  "origin": "http://127.0.0.1:5173",
+  "browser": "157.0.8103.52",
+  "viewportConditions": [
+    {
+      "direction": "a",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "city": "demo-alpha",
+      "dataset": "demo-alpha-v1",
+      "from": "2026-10-12",
+      "toExclusive": "2026-10-19",
+      "source": "synthetic_test",
+      "file": "a-1920x1080.png",
+      "dimensions": {
+        "scroll": 1920,
+        "client": 1920,
+        "chart": 1270,
+        "svg": 1270
+      }
+    },
+    {
+      "direction": "a",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "city": "demo-alpha",
+      "dataset": "demo-alpha-v1",
+      "from": "2026-10-12",
+      "toExclusive": "2026-10-19",
+      "source": "synthetic_test",
+      "file": "a-1366x768.png",
+      "dimensions": {
+        "scroll": 1366,
+        "client": 1366,
+        "chart": 778,
+        "svg": 778
+      }
+    },
+    {
+      "direction": "a",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "city": "demo-alpha",
+      "dataset": "demo-alpha-v1",
+      "from": "2026-10-12",
+      "toExclusive": "2026-10-19",
+      "source": "synthetic_test",
+      "file": "a-390x844.png",
+      "dimensions": {
+        "scroll": 390,
+        "client": 390,
+        "chart": 336,
+        "svg": 336
+      }
+    },
+    {
+      "direction": "b",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "city": "demo-alpha",
+      "dataset": "demo-alpha-v1",
+      "from": "2026-10-12",
+      "toExclusive": "2026-10-19",
+      "source": "synthetic_test",
+      "file": "b-1920x1080.png",
+      "dimensions": {
+        "scroll": 1920,
+        "client": 1920,
+        "chart": 1062.21875,
+        "svg": 1062
+      }
+    },
+    {
+      "direction": "b",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "city": "demo-alpha",
+      "dataset": "demo-alpha-v1",
+      "from": "2026-10-12",
+      "toExclusive": "2026-10-19",
+      "source": "synthetic_test",
+      "file": "b-1366x768.png",
+      "dimensions": {
+        "scroll": 1366,
+        "client": 1366,
+        "chart": 675.0625,
+        "svg": 675
+      }
+    },
+    {
+      "direction": "b",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "city": "demo-alpha",
+      "dataset": "demo-alpha-v1",
+      "from": "2026-10-12",
+      "toExclusive": "2026-10-19",
+      "source": "synthetic_test",
+      "file": "b-390x844.png",
+      "dimensions": {
+        "scroll": 390,
+        "client": 390,
+        "chart": 336,
+        "svg": 336
+      }
+    }
+  ],
+  "assertions": [
+    "a: statistics equal actual summary API, data cutoff visible",
+    "a: 1920 layout and ECharts resize",
+    "a: 1366 layout and ECharts resize",
+    "a: 390 layout and ECharts resize",
+    "a: actual empty window uses unknown values and no stale chart",
+    "a: interrupted series transport removes all stale statistics; retry recovers",
+    "b: statistics equal actual summary API, data cutoff visible",
+    "b: 1920 layout and ECharts resize",
+    "b: 1366 layout and ECharts resize",
+    "b: 390 layout and ECharts resize",
+    "b: actual empty window uses unknown values and no stale chart",
+    "b: interrupted series transport removes all stale statistics; retry recovers",
+    "A/B switches in place and preserves query results and dates",
+    "city changes dataset association; dataset selector and refresh remain usable",
+    "invalid dates clear previous statistics and show adjacent explanation",
+    "real browser offline failure clears stale success; retry recovers",
+    "loading clears old results; stalled real request resumes without payload replacement",
+    "keyboard focus has a visible outline",
+    "Tab reaches all five main filter controls with visible focus",
+    "original overview route remains reachable, preview styles absent",
+    "original traffic route remains reachable, preview styles absent",
+    "original prediction route remains reachable, preview styles absent",
+    "original management route remains reachable, preview styles absent",
+    "original screen route remains reachable, preview styles absent",
+    "no new healthy-console/page errors; no write requests"
+  ],
+  "errors": [
+    {
+      "type": "console",
+      "message": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "url": "http://127.0.0.1:5173/favicon.ico"
+    },
+    {
+      "type": "console",
+      "message": "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "url": "http://127.0.0.1:5173/api/v1/auth/me"
+    },
+    {
+      "type": "console",
+      "message": "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "url": "http://127.0.0.1:5173/api/v1/auth/me"
+    }
+  ],
+  "writes": [],
+  "responses": [
+    {
+      "url": "http://127.0.0.1:5173/api/v1/cities",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5173/api/v1/traffic/availability?cityId=demo-short",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5173/api/v1/traffic/availability?cityId=demo-beta",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5173/api/v1/traffic/availability?cityId=demo-alpha",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5173/api/v1/traffic/summary?cityId=demo-alpha&datasetId=demo-alpha-v1&from=2026-10-12T00%3A00%3A00Z&to=2026-10-19T00%3A00%3A00Z",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5173/api/v1/traffic/series?cityId=demo-alpha&datasetId=demo-alpha-v1&from=2026-10-12T00%3A00%3A00Z&to=2026-10-19T00%3A00%3A00Z&granularity=day",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5173/api/v1/traffic/summary?cityId=demo-alpha&datasetId=demo-alpha-v1&from=2030-01-01T00%3A00%3A00Z&to=2030-01-02T00%3A00%3A00Z",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5173/api/v1/traffic/series?cityId=demo-alpha&datasetId=demo-alpha-v1&from=2030-01-01T00%3A00%3A00Z&to=2030-01-02T00%3A00%3A00Z&granularity=day",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5173/api/v1/traffic/summary?cityId=demo-alpha&datasetId=demo-alpha-v1&from=2030-01-01T00%3A00%3A00Z&to=2030-01-02T00%3A00%3A00Z",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5173/api/v1/traffic/series?cityId=demo-alpha&datasetId=demo-alpha-v1&from=2030-01-01T00%3A00%3A00Z&to=2030-01-02T00%3A00%3A00Z&granularity=day",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5173/api/v1/cities",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5173/api/v1/traffic/availability?cityId=demo-short",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5173/api/v1/traffic/availability?cityId=demo-beta",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5173/api/v1/traffic/availability?cityId=demo-alpha",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5173/api/v1/traffic/summary?cityId=demo-alpha&datasetId=demo-alpha-v1&from=2026-10-12T00%3A00%3A00Z&to=2026-10-19T00%3A00%3A00Z",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5173/api/v1/traffic/series?cityId=demo-alpha&datasetId=demo-alpha-v1&from=2026-10-12T00%3A00%3A00Z&to=2026-10-19T00%3A00%3A00Z&granularity=day",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5173/api/v1/cities",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5173/api/v1/traffic/availability?cityId=demo-short",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5173/api/v1/traffic/availability?cityId=demo-beta",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5173/api/v1/traffic/availability?cityId=demo-alpha",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5173/api/v1/traffic/summary?cityId=demo-alpha&datasetId=demo-alpha-v1&from=2026-10-12T00%3A00%3A00Z&to=2026-10-19T00%3A00%3A00Z",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5173/api/v1/cities",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5173/api/v1/traffic/availability?cityId=demo-short",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5173/api/v1/traffic/availability?cityId=demo-beta",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5173/api/v1/traffic/availability?cityId=demo-alpha",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5173/api/v1/traffic/summary?cityId=demo-alpha&datasetId=demo-alpha-v1&from=2026-10-12T00%3A00%3A00Z&to=2026-10-19T00%3A00%3A00Z",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5173/api/v1/traffic/series?cityId=demo-alpha&datasetId=demo-alpha-v1&from=2026-10-12T00%3A00%3A00Z&to=2026-10-19T00%3A00%3A00Z&granularity=day",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5173/api/v1/traffic/summary?cityId=demo-alpha&datasetId=demo-alpha-v1&from=2030-01-01T00%3A00%3A00Z&to=2030-01-02T00%3A00%3A00Z",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5173/api/v1/traffic/series?cityId=demo-alpha&datasetId=demo-alpha-v1&from=2030-01-01T00%3A00%3A00Z&to=2030-01-02T00%3A00%3A00Z&granularity=day",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5173/api/v1/traffic/summary?cityId=demo-alpha&datasetId=demo-alpha-v1&from=2030-01-01T00%3A00%3A00Z&to=2030-01-02T00%3A00%3A00Z",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5173/api/v1/traffic/series?cityId=demo-alpha&datasetId=demo-alpha-v1&from=2030-01-01T00%3A00%3A00Z&to=2030-01-02T00%3A00%3A00Z&granularity=day",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5173/api/v1/cities",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5173/api/v1/traffic/availability?cityId=demo-short",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5173/api/v1/traffic/availability?cityId=demo-beta",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5173/api/v1/traffic/availability?cityId=demo-alpha",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5173/api/v1/traffic/summary?cityId=demo-alpha&datasetId=demo-alpha-v1&from=2026-10-12T00%3A00%3A00Z&to=2026-10-19T00%3A00%3A00Z",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5173/api/v1/traffic/series?cityId=demo-alpha&datasetId=demo-alpha-v1&from=2026-10-12T00%3A00%3A00Z&to=2026-10-19T00%3A00%3A00Z&granularity=day",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5173/api/v1/cities",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5173/api/v1/traffic/availability?cityId=demo-short",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5173/api/v1/traffic/availability?cityId=demo-alpha",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5173/api/v1/traffic/availability?cityId=demo-beta",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5173/api/v1/traffic/summary?cityId=demo-alpha&datasetId=demo-alpha-v1&from=2026-10-12T00%3A00%3A00Z&to=2026-10-19T00%3A00%3A00Z",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5173/api/v1/cities",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5173/api/v1/traffic/availability?cityId=demo-short",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5173/api/v1/traffic/availability?cityId=demo-beta",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5173/api/v1/traffic/availability?cityId=demo-alpha",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5173/api/v1/traffic/summary?cityId=demo-alpha&datasetId=demo-alpha-v1&from=2026-10-12T00%3A00%3A00Z&to=2026-10-19T00%3A00%3A00Z",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5173/api/v1/traffic/series?cityId=demo-alpha&datasetId=demo-alpha-v1&from=2026-10-12T00%3A00%3A00Z&to=2026-10-19T00%3A00%3A00Z&granularity=day",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5173/api/v1/traffic/summary?cityId=demo-beta&datasetId=demo-beta-v1&from=2026-10-12T00%3A00%3A00Z&to=2026-10-19T00%3A00%3A00Z",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5173/api/v1/traffic/series?cityId=demo-beta&datasetId=demo-beta-v1&from=2026-10-12T00%3A00%3A00Z&to=2026-10-19T00%3A00%3A00Z&granularity=day",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5173/api/v1/cities",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5173/api/v1/traffic/availability?cityId=demo-short",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5173/api/v1/traffic/availability?cityId=demo-alpha",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5173/api/v1/traffic/availability?cityId=demo-beta",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5173/api/v1/traffic/summary?cityId=demo-beta&datasetId=demo-beta-v1&from=2026-10-12T00%3A00%3A00Z&to=2026-10-19T00%3A00%3A00Z",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5173/api/v1/traffic/series?cityId=demo-beta&datasetId=demo-beta-v1&from=2026-10-12T00%3A00%3A00Z&to=2026-10-19T00%3A00%3A00Z&granularity=day",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5173/api/v1/cities",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5173/api/v1/traffic/availability?cityId=demo-short",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5173/api/v1/traffic/availability?cityId=demo-beta",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5173/api/v1/traffic/availability?cityId=demo-alpha",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5173/api/v1/traffic/summary?cityId=demo-alpha&datasetId=demo-alpha-v1&from=2026-10-12T00%3A00%3A00Z&to=2026-10-19T00%3A00%3A00Z",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5173/api/v1/traffic/series?cityId=demo-alpha&datasetId=demo-alpha-v1&from=2026-10-12T00%3A00%3A00Z&to=2026-10-19T00%3A00%3A00Z&granularity=day",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5173/api/v1/cities",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5173/api/v1/traffic/availability?cityId=demo-short",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5173/api/v1/traffic/availability?cityId=demo-beta",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5173/api/v1/traffic/availability?cityId=demo-alpha",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5173/api/v1/traffic/summary?cityId=demo-alpha&datasetId=demo-alpha-v1&from=2026-10-12T00%3A00%3A00Z&to=2026-10-19T00%3A00%3A00Z",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5173/api/v1/traffic/series?cityId=demo-alpha&datasetId=demo-alpha-v1&from=2026-10-12T00%3A00%3A00Z&to=2026-10-19T00%3A00%3A00Z&granularity=day",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5173/api/v1/cities",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5173/api/v1/traffic/availability?cityId=demo-short",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5173/api/v1/traffic/availability?cityId=demo-alpha",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5173/api/v1/traffic/availability?cityId=demo-beta",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5173/api/v1/traffic/summary?cityId=demo-alpha&datasetId=demo-alpha-v1&from=2026-10-12T00%3A00%3A00Z&to=2026-10-19T00%3A00%3A00Z",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5173/api/v1/traffic/series?cityId=demo-alpha&datasetId=demo-alpha-v1&from=2026-10-12T00%3A00%3A00Z&to=2026-10-19T00%3A00%3A00Z&granularity=day",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5173/api/v1/cities",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5173/api/v1/traffic/availability?cityId=demo-short",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5173/api/v1/traffic/availability?cityId=demo-beta",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5173/api/v1/traffic/availability?cityId=demo-alpha",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5173/api/v1/traffic/summary?cityId=demo-alpha&from=2026-10-12T00%3A00%3A00Z&to=2026-10-19T00%3A00%3A00Z&datasetId=demo-alpha-v1",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5173/api/v1/traffic/regions?cityId=demo-alpha&from=2026-10-12T00%3A00%3A00Z&to=2026-10-19T00%3A00%3A00Z&datasetId=demo-alpha-v1",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5173/api/v1/traffic/series?cityId=demo-alpha&from=2026-10-12T00%3A00%3A00Z&to=2026-10-19T00%3A00%3A00Z&datasetId=demo-alpha-v1&granularity=day",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5173/api/v1/traffic/roads?cityId=demo-alpha&from=2026-10-12T00%3A00%3A00Z&to=2026-10-19T00%3A00%3A00Z&datasetId=demo-alpha-v1&page=1&pageSize=10",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5173/api/v1/predictions?cityId=demo-alpha&datasetId=demo-alpha-v1",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5173/api/v1/auth/me",
+      "status": 401
+    },
+    {
+      "url": "http://127.0.0.1:5173/api/v1/auth/registration",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5173/api/v1/auth/me",
+      "status": 401
+    }
+  ],
+  "startedAt": "2026-11-12T14:28:40.812Z",
+  "expectedTransportErrors": [
+    {
+      "type": "console",
+      "message": "Failed to load resource: net::ERR_CONNECTION_FAILED",
+      "url": "http://127.0.0.1:5173/api/v1/traffic/series?cityId=demo-alpha&datasetId=demo-alpha-v1&from=2026-10-12T00%3A00%3A00Z&to=2026-10-19T00%3A00%3A00Z&granularity=day"
+    },
+    {
+      "type": "console",
+      "message": "Failed to load resource: net::ERR_CONNECTION_FAILED",
+      "url": "http://127.0.0.1:5173/api/v1/traffic/series?cityId=demo-alpha&datasetId=demo-alpha-v1&from=2026-10-12T00%3A00%3A00Z&to=2026-10-19T00%3A00%3A00Z&granularity=day"
+    }
+  ],
+  "expectedOfflineErrors": [
+    {
+      "type": "console",
+      "message": "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+      "url": "http://127.0.0.1:5173/api/v1/cities"
+    }
+  ],
+  "existingResourceErrors": [
+    {
+      "type": "console",
+      "message": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "url": "http://127.0.0.1:5173/favicon.ico"
+    },
+    {
+      "type": "console",
+      "message": "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "url": "http://127.0.0.1:5173/api/v1/auth/me"
+    },
+    {
+      "type": "console",
+      "message": "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "url": "http://127.0.0.1:5173/api/v1/auth/me"
+    }
+  ],
+  "newErrors": [],
+  "passed": true,
+  "sourceHashes": {
+    "../src/PreviewRoot.vue": "d56dafeaabf405e594145604e79ca07707192579828295a5ec19fc3242932201",
+    "../src/preview/OverviewPreview.vue": "cf8763970c6840dfcb0dceebb77fc036c996f0979cb489a3cb5e0518efd25c4d",
+    "../src/preview/useOverview.ts": "df9ced924280890ad152d3b3f5aa523872d5ec000c01822c1ace37406e34d9e9",
+    "../src/api/traffic.ts": "fb29990bf719ead1fc05fb2bd74c75b4fef0ffb4f2c5c608a637cabc78c035f4",
+    "../src/api/availability.ts": "61badc859e8c1b5dcbfb4714c50efcdf893a4f25e46d5479ffced18a9c082797"
+  },
+  "finishedAt": "2026-11-12T14:28:46.526Z"
+}
