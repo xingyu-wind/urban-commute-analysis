@@ -32,15 +32,15 @@ const pageCount = computed(() => Math.max(1, Math.ceil((roads.value?.data.total 
 const empty = computed(() => metrics.value?.sampleCount === 0)
 const sparse = computed(() => series.value?.data.items.some(r => r.metrics.sampleCount === 0) || (metrics.value?.sampleCount ?? 0) < 5)
 const provenance = computed(() => summary.value?.meta)
-const common = computed(() => ({ animation: false, backgroundColor: 'transparent', textStyle: { color: props.view === 'screen' ? '#acbfd5' : '#52657e', fontFamily: 'Segoe UI, Microsoft YaHei, sans-serif' },
+const common = computed(() => ({ animation: false, backgroundColor: 'transparent', textStyle: { color: props.view === 'screen' ? '#acbfd5' : '#52657e', fontFamily: 'Microsoft YaHei, Segoe UI, sans-serif', fontSize: props.view === 'screen' ? 16 : 14 },
   tooltip: { trigger: 'axis', renderMode: 'richText', confine: true }, aria: { enabled: true },
   grid: { left: 48, right: 48, top: 45, bottom: 65 } }))
-const axis = computed(() => ({ axisLabel: { color: props.view === 'screen' ? '#9bb1cd' : '#64748b', hideOverlap: true }, nameTextStyle: { color: props.view === 'screen' ? '#9bb1cd' : '#64748b' }, axisLine: { lineStyle: { color: '#c3cfde' } }, axisTick: { show: false }, splitLine: { lineStyle: { color: '#c3cfde44', type: 'dashed' } } }))
+const axis = computed(() => ({ axisLabel: { color: props.view === 'screen' ? '#9bb1cd' : '#64748b', hideOverlap: true, fontSize: props.view === 'screen' ? 16 : 13 }, nameTextStyle: { color: props.view === 'screen' ? '#9bb1cd' : '#64748b' }, axisLine: { lineStyle: { color: '#c3cfde' } }, axisTick: { show: false }, splitLine: { lineStyle: { color: '#c3cfde44', type: 'dashed' } } }))
 // MySQL coordinates have six decimals. Keep padded bounds at the same precision;
 // binary tails such as 120.03999999999999 can violate ECharts' tick extent checks.
 const coordinateBound = (value: number) => Number(value.toFixed(6))
 const trendOption = computed(() => ({ ...common.value, color: ['#17A398', '#E8A34B'],
-  legend: { textStyle: { color: props.view === 'screen' ? '#acbfd5' : '#52657e' }, top: 5, data: ['平均速度 km/h', '拥堵指数 0–10'] },
+  legend: { textStyle: { fontSize: props.view === 'screen' ? 16 : 14, color: props.view === 'screen' ? '#acbfd5' : '#52657e' }, top: 5, data: ['平均速度 km/h', '拥堵指数 0–10'] },
   xAxis: { ...axis.value, type: 'category', data: series.value?.data.items.map(r => r.bucket.slice(5, granularity.value === 'day' ? 10 : 16).replace('T', ' ')) ?? [] },
   yAxis: [{ ...axis.value, type: 'value', name: 'km/h', min: 0 }, { ...axis.value, type: 'value', name: '指数', min: 0, max: 10 }],
   dataZoom: [{ type: 'inside' }, { type: 'slider', bottom: 8, height: 18, borderColor: '#293e54', textStyle: { color: props.view === 'screen' ? '#acbfd5' : '#52657e' } }],
@@ -98,9 +98,9 @@ onUnmounted(() => { version++ })
 
 <template>
   <section class="traffic-workspace" :class="[view, { presentation: view === 'screen' }]" data-testid="traffic-dashboard" :aria-busy="busy">
-    <div class="analysis-header"><div><p class="analysis-kicker">TRAFFIC OBSERVATIONS</p><h2>{{ cityName }}<span>交通态势</span></h2></div><span class="live-pill">{{ availability.sourceType === 'synthetic_test' ? '合成演示数据' : '登记观测数据' }}</span></div>
+    <div v-if="view !== 'screen'" class="analysis-header"><div><p class="analysis-kicker">TRAFFIC OBSERVATIONS</p><h2>{{ cityName }}<span>交通态势</span></h2></div><span class="live-pill">{{ availability.sourceType === 'synthetic_test' ? '合成演示数据' : '登记观测数据' }}</span></div>
     <div v-if="!windowAvailable" class="state-box" data-testid="traffic-empty">此城市及数据集暂无交通观测。城市目录登记不代表已有统计数据。</div>
-    <details v-if="windowAvailable" class="traffic-filter-disclosure" :open="view !== 'screen'"><summary v-if="view === 'screen'">调整统计时段</summary><form class="traffic-filters" @submit.prevent="load">
+    <details v-if="windowAvailable && view !== 'screen'" class="traffic-filter-disclosure" ><summary>趋势粒度与日期查询</summary><form class="traffic-filters" @submit.prevent="load">
       <label>开始日期 · UTC<input v-model="from" aria-label="开始日期 UTC" @change="datesChanged" type="date" min="2000-01-01" max="2099-12-31" required></label>
       <label>结束日期 · 不含当日<input v-model="to" aria-label="结束日期 UTC" @change="datesChanged" type="date" min="2000-01-01" max="2099-12-31" required></label>
       <label>趋势粒度<select v-model="granularity" aria-label="趋势粒度"><option value="day">按天</option><option value="hour">按小时 · 最长 31 天</option></select></label>
@@ -111,7 +111,7 @@ onUnmounted(() => { version++ })
     <div v-if="busy" class="traffic-state" role="status">正在读取 MySQL 交通统计…</div>
     <div v-else-if="error" class="traffic-state traffic-error" role="alert"><strong>分析暂不可用</strong><p>{{ error }}</p><button @click="load">重试分析</button></div>
     <template v-else-if="summary && series && regions && roads">
-      <div class="traffic-provenance"><span>观测截至 {{ provenance?.dataAsOf ?? '当前窗口无 CITY 观测' }}</span></div>
+      <div class="traffic-provenance"><span>所选历史观测截至 {{ provenance?.dataAsOf ?? '当前窗口无 CITY 观测' }}</span></div>
       <p v-if="empty" class="traffic-state" data-testid="traffic-empty">当前时段无 CITY 观测，指标以 — 表示；区域、道路按各自层级独立展示。</p>
       <p v-else-if="sparse" class="sparse-notice">样本稀疏：均值仅描述当前观测；缺失时段不补零、不连线，不推断车辆或通勤人数。</p>
       <div class="kpi-grid">
@@ -126,18 +126,18 @@ onUnmounted(() => { version++ })
           <div v-if="empty" class="chart-empty">当前时段没有城市观测，可选择最近有效时段。</div>
           <details v-if="view === 'analysis'" class="chart-data"><summary>查看趋势数据表</summary><div class="table-scroll"><table><thead><tr><th>UTC 时段</th><th>样本</th><th>km/h</th><th>指数</th></tr></thead><tbody><tr v-for="item in series.data.items" :key="item.bucket"><td>{{ item.bucket }}</td><td>{{ item.metrics.sampleCount }}</td><td>{{ number(item.metrics.avgSpeedKmh) }}</td><td>{{ number(item.metrics.congestionIndex) }}</td></tr></tbody></table></div></details>
         </article>
-        <article class="analysis-panel region-panel"><div class="analysis-panel-title"><h3><i></i>区域拥堵对比</h3><span>REGION / 0–10</span></div>
+        <article v-if="view !== 'screen'" class="analysis-panel region-panel" :class="{ 'no-observations': !observedRegions.length }"><div class="analysis-panel-title"><h3><i></i>区域拥堵对比</h3><span>REGION / 0–10</span></div>
           <TrafficChart v-if="observedRegions.length" :option="regionOption" label="区域拥堵对比；点击区域筛选路段" @select="selectRegion" />
           <div class="region-buttons"><button v-for="item in observedRegions" :key="item.id" :aria-pressed="region === item.id" @click="selectRegion(item.id)">{{ item.name }} · {{ number(item.metrics.congestionIndex) }}</button></div>
-          <div v-if="!observedRegions.length" class="chart-empty">暂无区域观测<p>城市汇总不能替代 REGION 层级数据。</p><p v-if="view === 'screen' && !observedRoads.length">当前时段也无 ROAD 观测，未生成道路排名。</p></div>
+          <div v-if="!observedRegions.length" class="chart-empty">暂无区域观测<p>城市汇总不能替代 REGION 层级数据。</p></div>
         </article>
-        <article v-if="view !== 'overview' && points.length" class="analysis-panel map-panel"><div class="analysis-panel-title"><h3><i></i>区域点位地图</h3><span>WGS84 / 无外部底图</span></div>
+        <article v-if="view === 'analysis' && points.length" class="analysis-panel map-panel"><div class="analysis-panel-title"><h3><i></i>区域点位地图</h3><span>WGS84 / 无外部底图</span></div>
           <TrafficChart v-if="points.length" :option="mapOption" label="WGS84 经纬度区域点位地图；可缩放，点击点位联动路段" @select="selectRegion" />
           <div v-else class="traffic-state">当前城市无可用 WGS84 坐标，未绘制地图点位。</div>
           <div class="map-controls"><button v-for="point in points" :key="point.id" :aria-pressed="region === point.id" :data-map-point="point.id" @click="selectRegion(point.id)">⌖ {{ point.name }} <span>{{ point.longitude }}, {{ point.latitude }}</span></button></div>
-          <p v-if="view === 'screen'" class="chart-caption">WGS84 登记点位{{ provenance?.sourceType === 'synthetic_test' ? ' · 合成演示' : '' }}，非道路底图。</p><p v-else class="chart-caption">经纬度点位视图，非道路底图；{{ missing }} 个区域缺少坐标已省略。无道路几何，不绘制道路。{{ provenance?.sourceType === 'synthetic_test' ? '点位为合成绘图测试值。' : '' }}</p>
+          <p class="chart-caption">经纬度点位视图，非道路底图；{{ missing }} 个区域缺少坐标已省略。无道路几何，不绘制道路。{{ provenance?.sourceType === 'synthetic_test' ? '点位为合成绘图测试值。' : '' }}</p>
         </article>
-        <article v-if="view === 'analysis' || (view === 'screen' && observedRoads.length)" class="analysis-panel roads-panel"><div class="analysis-panel-title"><h3><i></i>路段拥堵排名{{ view === 'screen' ? ' · 前 5' : '' }}</h3><span>ROAD / 指数降序</span></div>
+        <article v-if="view === 'analysis'" class="analysis-panel roads-panel" :class="{ 'no-observations': !observedRoads.length }"><div class="analysis-panel-title"><h3><i></i>路段拥堵排名</h3><span>ROAD / 指数降序</span></div>
           <div v-if="view === 'analysis'" class="road-filters"><label>区域<select v-model="region" aria-label="路段区域"><option value="">全部区域</option><option v-for="item in observedRegions" :key="item.id" :value="item.id">{{ item.name }}</option></select></label><label>路段名称<input v-model.lazy="search" aria-label="路段关键词" placeholder="输入后回车或移开焦点" maxlength="100"></label><label>每页<select v-model.number="pageSize" aria-label="每页路段数"><option :value="1">1</option><option :value="10">10</option><option :value="20">20</option></select></label></div>
           <p v-if="selectedRegion" class="filter-caption">当前联动：{{ selectedRegion.name }} <button @click="region = ''">清除</button></p>
           <div class="table-scroll"><table data-testid="roads-table"><thead><tr><th>排名 / 路段</th><th>速度 km/h</th><th>指数</th><th>样本</th></tr></thead><tbody><tr v-for="(road, index) in observedRoads" :key="road.id"><td :title="road.name"><span class="rank">{{ (page - 1) * pageSize + index + 1 }}</span>{{ road.name }}<small>{{ road.id }}</small></td><td>{{ number(road.metrics.avgSpeedKmh) }}</td><td><span class="index-pill">{{ number(road.metrics.congestionIndex) }}</span></td><td>{{ road.metrics.sampleCount }}</td></tr></tbody></table></div>

@@ -42,7 +42,7 @@ async function locationChanged() {
     if (!disposed && generation === urlGeneration) writeUrl(false)
   }
 }
-function navigate(id:string) { active.value=id; writeUrl(); window.scrollTo({top:0,behavior:'instant'}) }
+function navigate(id:string) { if(active.value==='screen' && id!=='screen' && document.fullscreenElement) void document.exitFullscreen().catch(()=>{}); active.value=id; writeUrl(); window.scrollTo({top:0,behavior:'instant'}) }
 async function imported(value:{cityId:string;datasetId:string; target?:string}) {
   await state.refresh(); state.chooseCity(value.cityId); datasetId.value=value.datasetId; state.chooseDataset()
   active.value=value.target === 'prediction' ? 'prediction' : 'traffic'; writeUrl()
@@ -80,7 +80,7 @@ onUnmounted(()=>{ disposed=true; window.removeEventListener('hashchange',locatio
 </template>
 </div>
 </header>
-      <section class="shared-context" aria-label="分析条件">
+      <section v-show="active!=='screen'" class="shared-context" aria-label="分析条件">
         <label>当前城市<select :value="cityId" aria-label="城市选择" :disabled="catalogBusy || !cities.length" @change="change('city',($event.target as HTMLSelectElement).value)">
 <option v-if="!cities.length" value="">暂无可选城市</option>
 <option v-for="c in cities" :value="c.id" :key="c.id">{{c.name}}</option>
@@ -98,6 +98,7 @@ onUnmounted(()=>{ disposed=true; window.removeEventListener('hashchange',locatio
 </template>
         <button class="primary-action" :disabled="catalogBusy || busy" @click="change('refresh')">{{catalogBusy || busy?'读取中…':'刷新数据'}}</button>
       </section>
+      <div v-if="active==='screen' && dataset" class="screen-context"><strong>{{ city?.name }}</strong><span>{{ datasetId }} · {{ source }}</span><span>分析时段 {{ from }} 至 {{ to }}（不含）UTC</span><button @click="navigate('traffic')">调整分析条件</button></div>
       <p v-if="notice" class="context-notice" role="status">{{notice}}</p>
 <p v-if="fullscreenError" role="status">{{fullscreenError}}</p>
       <template v-if="active!=='management'">
@@ -110,8 +111,8 @@ onUnmounted(()=>{ disposed=true; window.removeEventListener('hashchange',locatio
         <p v-else-if="!dataset" class="shared-state" role="status">暂无可分析数据，请刷新城市目录。</p>
         <template v-else-if="city && supportsAnalysis(dataset)">
           <OverviewC v-if="active==='overview'" embedded />
-          <TrafficDashboard v-if="['traffic','screen'].includes(active)" :key="cityId+'/'+datasetId" :city-id="cityId" :city-name="city.name" :availability="dataset" :view="active==='screen'?'screen':'analysis'" :date-window="{from,to}" @window-changed="from=$event.from;to=$event.to;change('dates')" />
-<PredictionPanel v-if="active==='screen'" :key="'screen/'+cityId+'/'+datasetId" :city-id="cityId" :dataset-id="datasetId" compact />
+          <div :class="{ 'presentation-stage': active==='screen' }"><TrafficDashboard v-if="['traffic','screen'].includes(active)" :key="cityId+'/'+datasetId" :city-id="cityId" :city-name="city.name" :availability="dataset" :view="active==='screen'?'screen':'analysis'" :date-window="{from,to}" @window-changed="from=$event.from;to=$event.to;change('dates')" />
+<PredictionPanel v-if="active==='screen'" :key="'screen/'+cityId+'/'+datasetId" :city-id="cityId" :dataset-id="datasetId" compact /></div>
           <template v-if="active==='prediction'">
 <p class="prediction-window-note">当前城市与数据集沿用分析选择。预测窗口由已发布模型的数据截止日决定，不采用统计页的日期筛选。</p>
 <PredictionPanel :key="cityId+'/'+datasetId" :city-id="cityId" :dataset-id="datasetId" />

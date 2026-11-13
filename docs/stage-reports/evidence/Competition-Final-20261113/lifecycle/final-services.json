@@ -1,0 +1,14 @@
+{
+  "listeners": {
+    "5173": false,
+    "8080": false,
+    "49780": false,
+    "49781": false,
+    "52042": false,
+    "52043": false,
+    "54251": false,
+    "54252": false,
+    "54521": false
+  },
+  "runningFileExists": false
+}

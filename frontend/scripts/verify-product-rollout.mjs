@@ -30,7 +30,8 @@ async function screenshot(name,viewport={width:1366,height:768},fullPage=false){
 async function captureMatrix(prefix,focusSelector) {
   for(const v of [{width:1920,height:1080},{width:1366,height:768},{width:390,height:844}]) {
     await page.setViewportSize(v)
-    if(focusSelector) await page.locator(focusSelector).scrollIntoViewIfNeeded()
+    if(prefix.endsWith('-final')) await page.evaluate(()=>window.scrollTo(0,0))
+    else if(focusSelector) await page.locator(focusSelector).scrollIntoViewIfNeeded()
     await screenshot(`${prefix}-${v.width}x${v.height}`,v,v.width===390 || prefix.includes('fields'))
   }
   await page.setViewportSize({width:1366,height:768})
@@ -65,6 +66,8 @@ async function verifyStats(variant='alpha') {
 }
 try {
   await page.goto(base+'/#management');await login()
+  await page.locator('.sample-downloads summary').count().then(async count=>{if(count)await page.locator('.sample-downloads summary').click()})
+  const downloadEvent=page.waitForEvent('download');await page.getByRole('link',{name:'ALPHA 城演示数据',exact:true}).click();const download=await downloadEvent;expect(download.suggestedFilename()).toBe('alpha-synthetic.csv');expect(readFileSync(await download.path(),'utf8')).toBe(content('alpha-synthetic.csv'));step('browser downloads original ALPHA sample with correct filename and bytes',{filename:download.suggestedFilename()})
   await chooseFile('alpha-synthetic (1).csv')
   await captureMatrix('management-file','.action-feedback')
   await page.getByRole('button',{name:'上传并分析',exact:true}).click();await expect(page.getByLabel('统计层级确认')).toBeVisible()
@@ -76,6 +79,7 @@ try {
   await page.getByRole('button',{name:'查看分析',exact:true}).click();await expect(page.getByTestId('kpi-speed')).toBeVisible()
   expect(new URL(page.url()).searchParams.get('city')).toBe('demo-alpha')
   const api=await verifyStats();await expect(page.getByTestId('kpi-speed')).toContainText(api.data.metrics.avgSpeedKmh.toFixed(2));step('CSV/API/analysis agree after View analysis updates actual imported context')
+  await captureMatrix('traffic-final','.traffic-workspace')
   await nav('总览首页');await expect(page.getByTestId('metric-speed')).toHaveText('46.92');await expect(page.getByRole('heading',{name:'七日交通运行趋势'})).toBeVisible()
   for(const viewport of [{width:1920,height:1080},{width:1366,height:768},{width:390,height:844}]) await screenshot(`overview-${viewport.width}x${viewport.height}`,viewport,viewport.width===390)
   await page.setViewportSize({width:1366,height:768})
@@ -85,6 +89,7 @@ try {
   await page.getByLabel('起始日期',{exact:true}).fill('2026-10-11');await page.getByLabel('起始日期',{exact:true}).dispatchEvent('change')
   await expect(page.getByTestId('metric-speed')).toBeVisible();await nav('交通分析');await expect(page.getByLabel('开始日期 UTC')).toHaveValue('2026-10-11')
   await nav('智能预测');await expect(page.locator('.prediction-window-note')).toContainText('不采用统计页');await expect(page.getByLabel('城市选择')).toHaveValue('demo-beta')
+  await expect(page.getByTestId('prediction-points')).toHaveCount(0);await expect(page.locator('.prediction-panel')).toContainText('暂无已发布模型');await screenshot('prediction-empty-beta')
   await nav('数据管理');await expect(page.getByLabel('城市选择')).toHaveValue('demo-beta');await expect(page.getByTestId('import-result')).toContainText('demo-alpha-v1')
   await page.getByTestId('import-result').getByRole('button',{name:'查看分析',exact:true}).click();await expect(page.getByLabel('城市选择')).toHaveValue('demo-alpha');await expect(page.getByLabel('起始日期',{exact:true})).toHaveValue('2026-10-12')
   await nav('总览首页');await page.getByLabel('城市选择').selectOption('demo-beta');await expect(page.getByTestId('metric-speed')).toBeVisible();await page.goBack();await expect(page.getByLabel('城市选择')).toHaveValue('demo-alpha');await page.goForward();await expect(page.getByLabel('城市选择')).toHaveValue('demo-beta');await page.reload();await expect(page.getByLabel('城市选择')).toHaveValue('demo-beta');await expect(page.getByTestId('metric-speed')).toBeVisible()
@@ -98,8 +103,23 @@ try {
   await screenshot('management-dedup-1920x1080',{width:1920,height:1080})
   await page.getByRole('button',{name:'前往预测',exact:true}).click();await expect(page.getByLabel('城市选择')).toHaveValue('demo-alpha')
   const accepted=page.waitForResponse(r=>r.url().endsWith('/operations/forecasts')&&r.request().method()==='POST');await page.getByRole('button',{name:'生成七日预测',exact:true}).click();const task=(await(await accepted).json());step('explicit actual forecast started from this imported dataset',{taskId:task.id})
+  await expect(page.getByTestId('forecast-task-status')).toBeVisible();await screenshot('prediction-training')
   await expect.poll(async()=>{const tasks=await get('/api/v1/operations/forecasts?cityId=demo-alpha&datasetId=demo-alpha-v1');if(tasks[0]?.status==='FAILED')throw Error('Actual forecast failed: '+tasks[0].error_code);return tasks[0]?.status},{timeout:900000,intervals:[2000]}).toBe('SUCCEEDED')
   await expect(page.getByTestId('prediction-points').locator('tbody tr')).toHaveCount(7);const prediction=await get('/api/v1/predictions?cityId=demo-alpha&datasetId=demo-alpha-v1');expect(prediction.data.release.dataCutoff).toContain('2026-10-19');writeFileSync(path.join(out,'actual-prediction.json'),JSON.stringify(prediction,null,2));step('actual train/evaluate/publish succeeds and seven prediction rows are visible',{model:prediction.data.release.modelName,dataCutoff:prediction.data.release.dataCutoff})
+  await expect(page.locator('.model-comparison tbody tr')).toHaveCount(prediction.data.evaluations.length)
+  for(const [index,point] of prediction.data.predictions.entries())await expect(page.getByTestId('prediction-points').locator('tbody tr').nth(index)).toHaveText(point.date+point.value.toFixed(6))
+  for(const evaluation of prediction.data.evaluations){const row=page.locator('.model-comparison tbody tr').filter({hasText:evaluation.split==='validation'?'验证集':'测试集'}).filter({hasText:evaluation.modelName});await expect(row).toContainText(evaluation.mae.toFixed(4));await expect(row).toContainText(evaluation.rmse.toFixed(4))}
+  expect(await page.locator('.model-details').getAttribute('open')).toBeNull()
+  await captureMatrix('prediction-final','.prediction-panel')
+  await page.locator('.model-comparison').scrollIntoViewIfNeeded();await screenshot('prediction-model-comparison');await page.locator('.model-details summary').click();await screenshot('prediction-trace');await page.locator('.model-details summary').click()
+  await nav('全屏大屏');await expect(page.getByTestId('prediction-points').locator('tbody tr')).toHaveCount(7)
+  for(const viewport of [{width:1920,height:1080},{width:1366,height:768}]){await page.evaluate(()=>window.scrollTo(0,0));await screenshot(`screen-final-${viewport.width}x${viewport.height}`,viewport);expect(await page.getByTestId('prediction-points').evaluate(el=>el.getBoundingClientRect().bottom)).toBeLessThanOrEqual(viewport.height)}
+  await page.getByRole('button',{name:'全屏 / 退出',exact:true}).click();await expect.poll(()=>page.evaluate(()=>!!document.fullscreenElement)).toBe(true)
+  await page.getByRole('button',{name:'全屏 / 退出',exact:true}).click();await expect.poll(()=>page.evaluate(()=>!!document.fullscreenElement)).toBe(false)
+  await page.evaluate(()=>{document.documentElement.requestFullscreen=()=>Promise.reject(new Error('Disabled for fallback check'))})
+  await page.getByRole('button',{name:'全屏 / 退出',exact:true}).click();await expect(page.getByText('浏览器未允许全屏，仍可使用当前大屏视图。')).toBeVisible()
+  await page.route('**/traffic/summary?*',r=>r.abort('connectionfailed'));await page.reload();await expect(page.locator('.traffic-error')).toBeVisible();await expect(page.getByTestId('kpi-speed')).toHaveCount(0);await screenshot('screen-request-failure');await page.unroute('**/traffic/summary?*');await page.getByRole('button',{name:'重试分析',exact:true}).click();await expect(page.getByTestId('kpi-speed')).toBeVisible()
+  await page.getByRole('button',{name:'返回总览',exact:true}).click();await page.getByLabel('城市选择').selectOption('demo-beta');await nav('智能预测');await expect(page.getByTestId('prediction-points')).toHaveCount(0);await expect(page.locator('.prediction-panel')).not.toContainText(prediction.data.release.modelVersion);step('three-page viewport matrix, actual fullscreen enter/exit, API fallback, failure clears metrics and BETA has no ALPHA prediction')
   // Blocked quality never enables import.
   await chooseFile('problem.csv',content('problem-synthetic.csv'));await confirmUi();await expect(page.getByTestId('quality-report')).toContainText('REJECTED');await expect(page.getByRole('button',{name:'确认导入数据库',exact:true})).toBeDisabled();await screenshot('management-quality-rejected-1366x768');step('real problem sample is rejected at quality step')
   await chooseFile('normal-again.csv');await expect(page.getByRole('button',{name:'确认映射并检查质量',exact:true})).toHaveCount(0);step('new file removes previous proposal, immutable confirmation, quality and result')

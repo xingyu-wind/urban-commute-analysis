@@ -1,0 +1,2 @@
+Using configured project MySQL runtime: D:\WindXingyu\Code\urban-commute-analysis\dist\ui-workbench-install-03
+Configuration, commands and ports checked. No services started; database connection not tested.

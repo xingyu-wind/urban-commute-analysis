@@ -1,0 +1,50 @@
+NOTE: Picked up JDK_JAVA_OPTIONS: -Djdk.net.unixdomain.tmpdir=D:\WindXingyu\Temp\java-unixdomain
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::               (v3.5.16)
+
+2026-11-13T16:19:52.607+08:00  INFO 33016 --- [urban-commute-backend] [           main] c.urbancommute.UrbanCommuteApplication   : Starting UrbanCommuteApplication v0.1.0-SNAPSHOT using Java 21.0.12.1 with PID 33016 (D:\WindXingyu\Code\urban-commute-analysis\backend\target\urban-commute-backend-0.1.0-SNAPSHOT.jar started by WindXingyu in D:\WindXingyu\Code\urban-commute-analysis)
+2026-11-13T16:19:52.614+08:00  INFO 33016 --- [urban-commute-backend] [           main] c.urbancommute.UrbanCommuteApplication   : No active profile set, falling back to 1 default profile: "default"
+2026-11-13T16:19:54.981+08:00  INFO 33016 --- [urban-commute-backend] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 54251 (http)
+2026-11-13T16:19:55.015+08:00  INFO 33016 --- [urban-commute-backend] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-11-13T16:19:55.015+08:00  INFO 33016 --- [urban-commute-backend] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.55]
+2026-11-13T16:19:55.124+08:00  INFO 33016 --- [urban-commute-backend] [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-11-13T16:19:55.126+08:00  INFO 33016 --- [urban-commute-backend] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 2417 ms
+2026-11-13T16:19:55.837+08:00  INFO 33016 --- [urban-commute-backend] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-11-13T16:19:56.644+08:00  INFO 33016 --- [urban-commute-backend] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@1b46392c
+2026-11-13T16:19:56.651+08:00  INFO 33016 --- [urban-commute-backend] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-11-13T16:19:56.734+08:00  INFO 33016 --- [urban-commute-backend] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:mysql://127.0.0.1:54521/s3test_142171d4531d4fe1bcec01422ee31f6b?connectionTimeZone=UTC (MySQL 8.4)
+2026-11-13T16:19:57.097+08:00  INFO 33016 --- [urban-commute-backend] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 7 migrations (execution time 00:00.076s)
+2026-11-13T16:19:57.126+08:00  INFO 33016 --- [urban-commute-backend] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema `s3test_142171d4531d4fe1bcec01422ee31f6b`: 7
+2026-11-13T16:19:57.133+08:00  INFO 33016 --- [urban-commute-backend] [           main] o.f.core.internal.command.DbMigrate      : Schema `s3test_142171d4531d4fe1bcec01422ee31f6b` is up to date. No migration necessary.
+2026-11-13T16:19:57.629+08:00  INFO 33016 --- [urban-commute-backend] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name users
+2026-11-13T16:19:58.821+08:00  INFO 33016 --- [urban-commute-backend] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 54251 (http) with context path '/'
+2026-11-13T16:19:58.866+08:00  INFO 33016 --- [urban-commute-backend] [           main] c.urbancommute.UrbanCommuteApplication   : Started UrbanCommuteApplication in 7.056 seconds (process running for 7.849)
+2026-11-13T16:19:59.056+08:00  INFO 33016 --- [urban-commute-backend] [.1-54251-exec-6] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-11-13T16:19:59.057+08:00  INFO 33016 --- [urban-commute-backend] [.1-54251-exec-6] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-11-13T16:19:59.059+08:00  INFO 33016 --- [urban-commute-backend] [.1-54251-exec-6] o.s.web.servlet.DispatcherServlet        : Completed initialization in 2 ms
+2026-11-13T16:19:59.201+08:00  INFO 33016 --- [urban-commute-backend] [.1-54251-exec-6] com.urbancommute.web.RequestIdFilter     : requestId=7719a8e1-08d1-47a1-ba09-2fb3cb8cda82 method=GET path=/health status=200
+2026-11-13T16:20:01.454+08:00  INFO 33016 --- [urban-commute-backend] [.1-54251-exec-3] com.urbancommute.web.RequestIdFilter     : requestId=4758d8e3-2be8-4daf-abc9-4e6de82e2215 method=GET path=/api/v1/predictions status=200
+2026-11-13T16:20:01.507+08:00  INFO 33016 --- [urban-commute-backend] [.1-54251-exec-1] com.urbancommute.web.RequestIdFilter     : requestId=7d3b8881-dbb4-40f6-b00f-517bef7a0c59 method=GET path=/api/v1/traffic/summary status=200
+2026-11-13T16:20:03.325+08:00  INFO 33016 --- [urban-commute-backend] [.1-54251-exec-5] com.urbancommute.web.RequestIdFilter     : requestId=859916ad-e53d-4b80-8c8b-788868f9583f method=GET path=/api/v1/cities status=200
+2026-11-13T16:20:03.420+08:00  INFO 33016 --- [urban-commute-backend] [.1-54251-exec-4] com.urbancommute.web.RequestIdFilter     : requestId=e5f55c08-7ca6-438f-8e3c-6b8ee7382b03 method=GET path=/api/v1/traffic/availability status=200
+2026-11-13T16:20:03.420+08:00  INFO 33016 --- [urban-commute-backend] [.1-54251-exec-2] com.urbancommute.web.RequestIdFilter     : requestId=eb8c79a7-fca7-45c8-a3d3-9adcd316f398 method=GET path=/api/v1/traffic/availability status=200
+2026-11-13T16:20:03.457+08:00  INFO 33016 --- [urban-commute-backend] [.1-54251-exec-7] com.urbancommute.web.RequestIdFilter     : requestId=2645a93a-4ae7-4b41-a65c-75d154fae86b method=GET path=/api/v1/traffic/summary status=200
+2026-11-13T16:20:03.476+08:00  INFO 33016 --- [urban-commute-backend] [.1-54251-exec-8] com.urbancommute.web.RequestIdFilter     : requestId=45fe2936-b420-4b01-8ad3-e0ce99945fc6 method=GET path=/api/v1/traffic/series status=200
+2026-11-13T16:20:03.513+08:00  INFO 33016 --- [urban-commute-backend] [.1-54251-exec-9] com.urbancommute.web.RequestIdFilter     : requestId=e5c72ee1-b71f-4ae2-bc11-c90ea4d33d9d method=GET path=/api/v1/traffic/summary status=200
+2026-11-13T16:20:03.521+08:00  INFO 33016 --- [urban-commute-backend] [1-54251-exec-10] com.urbancommute.web.RequestIdFilter     : requestId=0c7019d2-e054-45d9-99da-db85fa4a69af method=GET path=/api/v1/traffic/series status=200
+2026-11-13T16:20:03.541+08:00  INFO 33016 --- [urban-commute-backend] [.1-54251-exec-6] com.urbancommute.web.RequestIdFilter     : requestId=9bea738e-c16a-40d1-94a5-d93435d3b7db method=GET path=/api/v1/traffic/regions status=200
+2026-11-13T16:20:03.548+08:00  INFO 33016 --- [urban-commute-backend] [.1-54251-exec-3] com.urbancommute.web.RequestIdFilter     : requestId=86c80c0a-6804-4c20-91f8-1c10af263d9e method=GET path=/api/v1/traffic/roads status=200
+2026-11-13T16:20:03.912+08:00  INFO 33016 --- [urban-commute-backend] [.1-54251-exec-1] com.urbancommute.web.RequestIdFilter     : requestId=c1c35fe2-23c0-4df9-be07-1e2d67119ebc method=GET path=/api/v1/predictions status=200
+2026-11-13T16:20:03.961+08:00  INFO 33016 --- [urban-commute-backend] [.1-54251-exec-5] com.urbancommute.web.RequestIdFilter     : requestId=e89fde49-828a-4b96-87d3-af677aa41d3e method=GET path=/api/v1/auth/me status=401
+2026-11-13T16:20:04.202+08:00  INFO 33016 --- [urban-commute-backend] [.1-54251-exec-2] com.urbancommute.web.RequestIdFilter     : requestId=acc6b5d0-6c4d-4681-a446-707e52f58857 method=GET path=/api/v1/traffic/summary status=200
+2026-11-13T16:20:04.210+08:00  INFO 33016 --- [urban-commute-backend] [.1-54251-exec-4] com.urbancommute.web.RequestIdFilter     : requestId=bc1f9292-0e83-42d0-a24d-c38c3836022c method=GET path=/api/v1/traffic/series status=200
+2026-11-13T16:20:04.210+08:00  INFO 33016 --- [urban-commute-backend] [.1-54251-exec-7] com.urbancommute.web.RequestIdFilter     : requestId=516a74cd-9a3b-409d-9bf5-5820282585d2 method=GET path=/api/v1/traffic/regions status=200
+2026-11-13T16:20:04.213+08:00  INFO 33016 --- [urban-commute-backend] [.1-54251-exec-8] com.urbancommute.web.RequestIdFilter     : requestId=7cf9fa9c-ed07-4096-b48e-fe91cb7b6236 method=GET path=/api/v1/traffic/roads status=200
+2026-11-13T16:20:04.217+08:00  INFO 33016 --- [urban-commute-backend] [.1-54251-exec-9] com.urbancommute.web.RequestIdFilter     : requestId=1e19d36d-63f8-491c-ad75-17864b73a0c1 method=GET path=/api/v1/predictions status=200

@@ -1,0 +1,81 @@
+{
+  "base": "http://127.0.0.1:5173",
+  "passed": true,
+  "errors": [
+    {
+      "message": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "url": "http://127.0.0.1:5173/favicon.ico"
+    },
+    {
+      "message": "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "url": "http://127.0.0.1:5173/api/v1/auth/me"
+    },
+    {
+      "message": "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "url": "http://127.0.0.1:5173/api/v1/auth/me"
+    }
+  ],
+  "writes": [],
+  "layouts": [
+    {
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "width": 1920,
+      "chartWidth": 1520,
+      "svgWidth": 1520,
+      "descriptionFont": "16px"
+    },
+    {
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "width": 1366,
+      "chartWidth": 1090,
+      "svgWidth": 1090,
+      "descriptionFont": "16px"
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "width": 390,
+      "chartWidth": 650,
+      "svgWidth": 650,
+      "descriptionFont": "15px"
+    }
+  ],
+  "checks": [
+    "交通分析 preserves BETA context",
+    "智能预测 preserves BETA context",
+    "数据管理 preserves BETA context",
+    "全屏大屏 preserves BETA context",
+    "bare / opens the formal C overview without preview hash"
+  ],
+  "expectedErrors": [
+    {
+      "message": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "url": "http://127.0.0.1:5173/favicon.ico"
+    },
+    {
+      "message": "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "url": "http://127.0.0.1:5173/api/v1/auth/me"
+    },
+    {
+      "message": "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "url": "http://127.0.0.1:5173/api/v1/auth/me"
+    }
+  ],
+  "newErrors": [],
+  "sourceHashes": {
+    "App.vue": "e606457546eff1ff9c5a49f62cf1abfef5d5d05f2a14597d82f48863dc5fe90e",
+    "workbench.css": "e0baf7c2c06d221795b641bab918d990277d461f8aa7cc52f2bd5cdcd91a8a5e",
+    "preview/OverviewC.vue": "5e485778018843b8c28e9bc1cbfad5470036ecd9b320b20b467e51dfa0e0a94e",
+    "preview/useOverview.ts": "2f06850c4d5e6a4c6a1e22291f89d7e9f93c82dbcf9fb392c2a87a1b1df3e89d",
+    "components/OperationsPanel.vue": "035bb3b44761443c3e4b634745c4e17b6e04149fb353ce86681a0fb54c67a920",
+    "components/CityUploadWizard.vue": "4d9822566773e6b808b112701ae5de37fa02c3086709672e6ba6133390c7acf5"
+  }
+}

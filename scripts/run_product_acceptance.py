@@ -89,6 +89,27 @@ def main():
         browser = launch('browser', [shutil.which('node'), str(ROOT / 'frontend/scripts/verify-product-rollout.mjs'), str(out / 'browser')], ROOT)
         code = browser.wait(timeout=1800)
         if code: raise RuntimeError('Browser acceptance failed; inspect browser.log (credentials excluded)')
+        # Reuse this exact isolated database/private root across a controlled stop/restart.
+        def public(route):
+            with urllib.request.urlopen(f'http://127.0.0.1:{api_port}/api/v1/' + route, timeout=10) as response:
+                return json.load(response)
+        routes = {
+            'prediction': 'predictions?cityId=demo-alpha&datasetId=demo-alpha-v1',
+            'summary': 'traffic/summary?cityId=demo-alpha&datasetId=demo-alpha-v1&from=2026-10-12T00:00:00Z&to=2026-10-19T00:00:00Z'
+        }
+        before = {key: public(route) for key, route in routes.items()}
+        for service in (vite, java):
+            service.terminate(); service.wait(timeout=30)
+        java = launch('java-restarted', ['java', '-jar', str(ROOT / 'backend/target/urban-commute-backend-0.1.0-SNAPSHOT.jar'), '--server.address=127.0.0.1', f'--server.port={api_port}'], ROOT)
+        ready(f'http://127.0.0.1:{api_port}/health', java)
+        vite = launch('vite-restarted', [shutil.which('node'), str(ROOT / 'frontend/node_modules/vite/bin/vite.js'), '--host', '127.0.0.1', '--port', str(web_port), '--strictPort'], ROOT / 'frontend')
+        ready(env['PRODUCT_BASE'], vite)
+        after = {key: public(route) for key, route in routes.items()}
+        assert all(before[key]['data'] == after[key]['data'] for key in routes), 'Persisted public results changed after restart'
+        (out / 'restart.json').write_text(json.dumps(dict(passed=True, before=before, after=after), indent=2), encoding='utf-8')
+        restart_browser = launch('browser-restarted', [shutil.which('node'), str(ROOT / 'frontend/scripts/verify-demo-restart.mjs'), str(out / 'browser-restarted')], ROOT)
+        assert restart_browser.wait(timeout=180) == 0, 'Restart browser checks failed'
+        result['restartPersistenceVerified'] = True
         raws = list((private / 'imports').glob('*/input.*'))
         assert raws and all(re.fullmatch(r'[0-9a-f-]{36}', p.parent.name) and p.name in ('input.csv','input.json') for p in raws)
         assert not (private / 'escape.csv').exists() and not list((private / 'multipart').iterdir())

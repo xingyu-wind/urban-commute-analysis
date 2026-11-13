@@ -1,0 +1,24 @@
+{
+  "passed": true,
+  "readOnly": true,
+  "schema": "s3test_142171d4531d4fe1bcec01422ee31f6b",
+  "counts": [
+    [
+      "demo-alpha",
+      "demo-alpha-v1",
+      4368
+    ],
+    [
+      "demo-beta",
+      "demo-beta-v1",
+      4368
+    ]
+  ],
+  "published": [
+    [
+      "demo-alpha",
+      "demo-alpha-v1",
+      "bdf6cca0bbb3d14298333bc1371d72da"
+    ]
+  ]
+}

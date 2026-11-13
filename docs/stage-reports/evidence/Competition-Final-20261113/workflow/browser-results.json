@@ -1,0 +1,478 @@
+{
+  "passed": true,
+  "noSuccessMocks": true,
+  "steps": [
+    {
+      "name": "browser downloads original ALPHA sample with correct filename and bytes",
+      "filename": "alpha-synthetic.csv"
+    },
+    {
+      "name": "UI upload normal browser filename, immutable confirmation, quality and actual 4368-row import",
+      "batch": {
+        "batch_id": "web-00c30228-234f-40ec-9852-c198f00829b7",
+        "source_sha256": "3b45349be384f63c43be3ea73df8d24edea3681e5ee2a42ec6a6543486af7777",
+        "file_sha256": "de6e499b40e25168773f8c49b124c05ee7ec6e31c0a56b459b2d10cd14283957",
+        "file_name": "input.csv",
+        "status": "SUCCEEDED",
+        "attempts": 1,
+        "input_count": 4368,
+        "accepted_count": 4368,
+        "rejected_count": 0,
+        "duplicate_count": 0,
+        "written_count": 4368,
+        "existing_count": 0,
+        "conflict_count": 0,
+        "conflict_details": null,
+        "started_at": "2026-11-13T08:17:28.905000Z",
+        "finished_at": "2026-11-13T08:17:34.524000Z",
+        "error_code": null,
+        "reused": false
+      }
+    },
+    {
+      "name": "CSV/API/analysis agree after View analysis updates actual imported context"
+    },
+    {
+      "name": "cross-page dates/city/dataset, independent upload state, imported context, back/forward/reload and invalid URL recovery"
+    },
+    {
+      "name": "late old-city response cannot replace new selection"
+    },
+    {
+      "name": "Chinese display filename accepted and 0 new / 4368 existing is explicit normal deduplication",
+      "batch": {
+        "batch_id": "web-0d6a9650-d503-4b55-8c51-f0480549f912",
+        "source_sha256": "3b45349be384f63c43be3ea73df8d24edea3681e5ee2a42ec6a6543486af7777",
+        "file_sha256": "de6e499b40e25168773f8c49b124c05ee7ec6e31c0a56b459b2d10cd14283957",
+        "file_name": "input.csv",
+        "status": "SUCCEEDED",
+        "attempts": 1,
+        "input_count": 4368,
+        "accepted_count": 4368,
+        "rejected_count": 0,
+        "duplicate_count": 0,
+        "written_count": 0,
+        "existing_count": 4368,
+        "conflict_count": 0,
+        "conflict_details": null,
+        "started_at": "2026-11-13T08:18:16.315000Z",
+        "finished_at": "2026-11-13T08:18:19.719000Z",
+        "error_code": null,
+        "reused": false
+      }
+    },
+    {
+      "name": "explicit actual forecast started from this imported dataset",
+      "taskId": "a3e2ec31-2b2c-414f-a71a-25c5575e4518"
+    },
+    {
+      "name": "actual train/evaluate/publish succeeds and seven prediction rows are visible",
+      "model": "random_forest",
+      "dataCutoff": "2026-10-19T00:00:00.000Z"
+    },
+    {
+      "name": "three-page viewport matrix, actual fullscreen enter/exit, API fallback, failure clears metrics and BETA has no ALPHA prediction"
+    },
+    {
+      "name": "real problem sample is rejected at quality step"
+    },
+    {
+      "name": "new file removes previous proposal, immutable confirmation, quality and result"
+    },
+    {
+      "name": "network failure stays next to upload button and permits retry"
+    },
+    {
+      "name": "server rejects ../escape.csv",
+      "status": 400,
+      "code": "INVALID_FILENAME"
+    },
+    {
+      "name": "server rejects a..b.csv",
+      "status": 400,
+      "code": "INVALID_FILENAME"
+    },
+    {
+      "name": "server rejects bad.exe",
+      "status": 400,
+      "code": "INVALID_FILENAME"
+    },
+    {
+      "name": "server rejects 城城城城城城城城城城城城城城城城城城城城城城城城城城城城城城城城城城城城城城城城城城城城城城城城城城城城城城城城城城城城城城城城城城城城城城城城城城城城城城城城城城城城城城城城城城城城城城城城城.csv",
+      "status": 400,
+      "code": "INVALID_FILENAME"
+    },
+    {
+      "name": "server rejects large.csv",
+      "status": 413,
+      "code": "FILE_SIZE"
+    },
+    {
+      "name": "server rejects wrong.csv",
+      "status": 415,
+      "code": "FILE_TYPE"
+    },
+    {
+      "name": "server rejects broken.csv",
+      "status": 422,
+      "code": "ADAPTER_REJECTED"
+    },
+    {
+      "name": "historical conflict remains isolated from current upload and data unaffected"
+    },
+    {
+      "name": "advanced research JSON confirmation and real isolated import still work"
+    },
+    {
+      "name": "actual browser registration/login/logout"
+    },
+    {
+      "name": "anonymous and READER denied writes; forecast permissions update without page reload"
+    },
+    {
+      "name": "existing traffic/prediction/screen routes and desktop/mobile layouts remain usable"
+    }
+  ],
+  "screenshots": [
+    {
+      "name": "management-file-1920x1080",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "fullPage": false
+    },
+    {
+      "name": "management-file-1366x768",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "fullPage": false
+    },
+    {
+      "name": "management-file-390x844",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "fullPage": true
+    },
+    {
+      "name": "management-fields-1920x1080",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "fullPage": true
+    },
+    {
+      "name": "management-fields-1366x768",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "fullPage": true
+    },
+    {
+      "name": "management-fields-390x844",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "fullPage": true
+    },
+    {
+      "name": "management-quality-1920x1080",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "fullPage": false
+    },
+    {
+      "name": "management-quality-1366x768",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "fullPage": false
+    },
+    {
+      "name": "management-quality-390x844",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "fullPage": true
+    },
+    {
+      "name": "management-success-1920x1080",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "fullPage": false
+    },
+    {
+      "name": "management-success-1366x768",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "fullPage": false
+    },
+    {
+      "name": "management-success-390x844",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "fullPage": true
+    },
+    {
+      "name": "traffic-final-1920x1080",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "fullPage": false
+    },
+    {
+      "name": "traffic-final-1366x768",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "fullPage": false
+    },
+    {
+      "name": "traffic-final-390x844",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "fullPage": true
+    },
+    {
+      "name": "overview-1920x1080",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "fullPage": false
+    },
+    {
+      "name": "overview-1366x768",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "fullPage": false
+    },
+    {
+      "name": "overview-390x844",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "fullPage": true
+    },
+    {
+      "name": "prediction-empty-beta",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "fullPage": false
+    },
+    {
+      "name": "management-dedup-1920x1080",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "fullPage": false
+    },
+    {
+      "name": "prediction-training",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "fullPage": false
+    },
+    {
+      "name": "prediction-final-1920x1080",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "fullPage": false
+    },
+    {
+      "name": "prediction-final-1366x768",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "fullPage": false
+    },
+    {
+      "name": "prediction-final-390x844",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "fullPage": true
+    },
+    {
+      "name": "prediction-model-comparison",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "fullPage": false
+    },
+    {
+      "name": "prediction-trace",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "fullPage": false
+    },
+    {
+      "name": "screen-final-1920x1080",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "fullPage": false
+    },
+    {
+      "name": "screen-final-1366x768",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "fullPage": false
+    },
+    {
+      "name": "screen-request-failure",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "fullPage": false
+    },
+    {
+      "name": "management-quality-rejected-1366x768",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "fullPage": false
+    },
+    {
+      "name": "management-nearby-network-error-1920x1080",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "fullPage": false
+    },
+    {
+      "name": "management-nearby-network-error-1366x768",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "fullPage": false
+    },
+    {
+      "name": "management-nearby-network-error-390x844",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "fullPage": true
+    },
+    {
+      "name": "management-history-1920x1080",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "fullPage": false
+    },
+    {
+      "name": "management-history-1366x768",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "fullPage": false
+    },
+    {
+      "name": "management-history-390x844",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "fullPage": true
+    },
+    {
+      "name": "management-file-1920x1080",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "fullPage": true
+    },
+    {
+      "name": "management-file-390x844",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "fullPage": true
+    },
+    {
+      "name": "management-fields-quality-390x844",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "fullPage": true
+    },
+    {
+      "name": "overview-1920x1080",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "fullPage": false
+    },
+    {
+      "name": "overview-1366x768",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "fullPage": false
+    },
+    {
+      "name": "overview-390x844",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "fullPage": true
+    }
+  ],
+  "pageErrors": [],
+  "dataImpact": "new isolated schema only",
+  "startedAt": "2026-11-13T08:17:07.427Z",
+  "finishedAt": "2026-11-13T08:19:50.051Z"
+}

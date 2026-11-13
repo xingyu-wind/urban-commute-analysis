@@ -1,0 +1,31 @@
+{
+  "api": {
+    "code": "OK",
+    "message": "Success",
+    "data": {
+      "window": {
+        "cityId": "demo-alpha",
+        "from": "2026-10-12T00:00:00Z",
+        "to": "2026-10-19T00:00:00Z",
+        "level": "CITY"
+      },
+      "metrics": {
+        "sampleCount": 28,
+        "avgSpeedKmh": 46.922857,
+        "congestionIndex": 4.519286,
+        "dataAsOf": "2026-10-18T18:04:00Z"
+      }
+    },
+    "meta": {
+      "requestId": "86a75d0b-6e1e-4e28-8487-ca4f24edf1b1",
+      "dataAsOf": "2026-10-18T18:04:00Z",
+      "sourceType": "synthetic_test",
+      "datasetId": "demo-alpha-v1"
+    }
+  },
+  "csv": {
+    "count": 28,
+    "speed": 46.92285714285715,
+    "congestion": 4.519285714285714
+  }
+}

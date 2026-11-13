@@ -1,0 +1,12 @@
+{
+  "frontend/src/App.vue": "ea0576145b7c5c71f4e3c9165afe04581e9215e7d05f0f677376856df19f0a79",
+  "frontend/src/workbench.css": "baa1447d31125928fcf22b5ebe5c073c2af55670006d09d8c10c8bae30346575",
+  "frontend/src/components/PredictionPanel.vue": "7f3442ae32a29e69020f1742190ba60781da6896337756ef7656caa09ab82600",
+  "frontend/src/components/ForecastTask.vue": "b5029bf526b175210fd4918bd63099f47ccad39f062d92187b82cadd9a2de784",
+  "frontend/src/components/TrafficDashboard.vue": "7bbbe5a486a9154a60d7ebdda44f5cf1d6249e65e1b216cea7f12acab493b943",
+  "frontend/scripts/verify-product-rollout.mjs": "a84ebabbaea410e3b4d7142e1f45aa299a9af4ee2d82e189319a9f1851664aee",
+  "frontend/scripts/verify-demo-restart.mjs": "e4836a29c737a1e4295e582acbb64ff59b60940afc5d206083ff9eded46a7a1b",
+  "scripts/run_product_acceptance.py": "14e8984f2fad160cd78ed1c5a73e30b7c8fc85d6ea809018dfaac81facc0a637",
+  "frontend/src/preview/OverviewC.vue": "2a64ac2cae25f3a03d84c530512caa28ba36a7f9c027c1394ba3430c9a71419a",
+  "frontend/src/preview/useOverview.ts": "928ae084a11e86cc64ac93b46a98c101beda605f1f111624ebeffd8cf23df8ac"
+}

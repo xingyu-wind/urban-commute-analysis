@@ -1,0 +1,25 @@
+{
+  "newScopedSchema": true,
+  "demoDataModified": false,
+  "schema": "s3test_142171d4531d4fe1bcec01422ee31f6b",
+  "apiPort": 54251,
+  "webPort": 54252,
+  "passed": true,
+  "restartPersistenceVerified": true,
+  "fixedStorageNames": true,
+  "retainedUploadCount": 7,
+  "temporaryMultipartCount": 0,
+  "cityCounts": [
+    {
+      "city_id": "demo-alpha",
+      "dataset_id": "demo-alpha-v1",
+      "observations": 4368
+    },
+    {
+      "city_id": "demo-beta",
+      "dataset_id": "demo-beta-v1",
+      "observations": 4368
+    }
+  ],
+  "ownedProcessesStopped": true
+}

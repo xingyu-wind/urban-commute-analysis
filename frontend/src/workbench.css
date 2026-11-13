@@ -26,3 +26,120 @@
 @media(max-width:560px){.product-main{padding:22px 16px;}.product-heading{display:block;}.product-heading>div:last-child{margin-top:12px;}.product-shell h1{font-size:26px;}.shared-context{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));}.shared-context select,.shared-context .dataset-picker select,.shared-context input{width:100%;}.shared-context>button{grid-column:1/-1;}.product-shell.screen-mode .product-main{padding:22px 16px;}}
 
 .product-nav nav button[aria-current]:hover {background:#125858;color:#fff;}
+/* Competition closing: C typography, result-led analysis and dedicated projection view. */
+.product-shell .prediction-panel {padding:22px 24px;margin:0;border-radius:8px;box-shadow:none;}
+.product-shell .prediction-heading {margin-bottom:12px;}
+.product-shell .prediction-heading h2 {font-size:23px;}
+.product-shell .forecast-context-line {display:flex;gap:12px 24px;flex-wrap:wrap;color:var(--muted);margin-bottom:12px;font-size:14px;overflow-wrap:anywhere;}
+.product-shell .prediction-window-note {padding-bottom:12px;font-size:14px;color:var(--muted);}
+.product-shell .forecast-task {padding:14px 18px;background:var(--surface);border-left:3px solid #176b6b;margin-bottom:18px;display:flex;align-items:center;gap:10px 20px;flex-wrap:wrap;}
+.product-shell .forecast-task p {font-size:14px;}
+.product-shell .forecast-task>p:not(.forecast-requirement) {flex-basis:100%;}
+.product-shell .forecast-task>div {flex-basis:100%;display:flex;flex-wrap:wrap;gap:4px 20px;align-items:center;}
+.product-shell .forecast-task>div>details {margin-left:auto;}
+.product-shell .forecast-task details {font-size:13px;margin-top:6px;overflow-wrap:anywhere;}
+.product-shell .forecast-task details[open] {max-height:280px;overflow:auto;}
+.product-shell .retained-release {background:#f4ead5;color:#805323;padding:8px 12px;}
+.product-shell .prediction-context {font-size:14px;gap:18px;margin:10px 0;}
+.product-shell .model-summary {padding:6px 0;gap:12px 24px;font-size:14px;background:transparent;border:0;margin:8px 0 12px;}
+.product-shell .model-summary strong {font-size:15px;}
+.product-shell .prediction-content {display:grid;grid-template-columns:minmax(0,1fr) 235px;gap:24px;align-items:start;}
+.product-shell .forecast-chart .traffic-chart {height:330px;}
+.product-shell .prediction-points {font-size:15px;}
+.product-shell .prediction-points td,.product-shell .prediction-points th {padding:9px 12px;}
+.product-shell .prediction-limitation {font-size:14px;padding:12px 0;color:var(--muted);}
+.product-shell .model-comparison {border-top:1px solid var(--line);padding:18px 0;}
+.product-shell .model-comparison p {font-size:14px;color:var(--muted);margin:8px 0;max-width:100ch;}
+.product-shell .model-comparison table {font-size:14px;min-width:520px;}
+.product-shell .model-comparison :is(th,td) {white-space:nowrap;}
+.product-shell .selected-model {background:#edf4f1;}
+.product-shell .model-details {border-top:1px solid var(--line);padding-top:14px;font-size:14px;}
+.product-shell .model-details dl {font-size:14px;}
+.product-shell .analysis-header {margin-bottom:12px;}
+.product-shell .analysis-header .live-pill {display:none;}
+.product-shell .traffic-filter-disclosure {font-size:14px;color:var(--muted);margin:0 0 12px;}
+.product-shell .traffic-filters {margin-top:10px;border-radius:5px;}
+.product-shell .traffic-filters label,.product-shell .road-filters label {font-size:14px;}
+.product-shell .window-caption,.product-shell .traffic-provenance,.product-shell .chart-caption,.product-shell .analysis-footnote {font-size:14px;}
+.product-shell .analysis-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;}
+.product-shell .trend-panel {grid-column:1/-1;}
+.product-shell .analysis-panel {padding:20px;border-radius:8px;}
+.product-shell .analysis-panel-title>span {font-size:13px;}
+.product-shell .analysis-panel-title i,.product-shell .kpi-accent {display:none;}
+.product-shell .analysis-panel .traffic-chart {height:300px;}
+.product-shell .no-observations .chart-empty {min-height:0;text-align:left;padding:14px 0;}
+.product-shell .no-observations .chart-empty p {font-size:14px;}
+.product-shell .roads-panel table {font-size:14px;}
+.product-shell .roads-panel small {font-size:12px;}
+.product-shell .kpi-card {padding:18px 22px;border-radius:6px;}
+.product-shell .kpi-card>span {font-size:15px;}
+.product-shell .kpi-card strong {font-size:40px;color:#176b6b;margin:8px 0;}
+.product-shell .kpi-card.amber strong {color:#996423;}
+.product-shell .kpi-card p,.product-shell .kpi-card small {font-size:13px;}
+.product-shell.screen-mode {display:block;background:#102d33;--surface:#153940;--panel:#153940;--line:#37565d;--ink:#edf6f3;--muted:#bbcfcd;--hover:#214c52;}
+.product-shell.screen-mode .product-nav {display:none;}
+.product-shell.screen-mode .product-main {padding:24px 36px;}
+.product-shell.screen-mode .product-heading h1 {font-size:30px;}
+.product-shell.screen-mode .product-heading p {display:none;}
+.product-shell.screen-mode .product-heading {color:var(--ink);}
+.product-shell.screen-mode .product-source {background:#4c402a;color:#ffe1a7;}
+.product-shell.screen-mode button:hover:not(:disabled) {background:#27535a;color:#fff;}
+.product-shell .screen-context {display:flex;align-items:center;gap:16px 28px;flex-wrap:wrap;margin:14px 0 20px;font-size:17px;color:var(--muted);}
+.product-shell .screen-context strong {font-size:24px;color:var(--ink);}
+.product-shell .screen-context button {margin-left:auto;}
+.product-shell.screen-mode .window-caption {display:none;}
+.product-shell.screen-mode .traffic-provenance {display:block;width:auto;text-align:left;font-size:16px;margin:0 0 12px;}
+.product-shell.screen-mode .kpi-grid {margin:0 0 18px;gap:18px;}
+.product-shell.screen-mode .kpi-card {padding:18px 24px;}
+.product-shell.screen-mode .kpi-card strong {font-size:48px;color:#80d8c3;margin:8px 0;}
+.product-shell.screen-mode .kpi-card.amber strong {color:#f0c17e;}
+.product-shell.screen-mode .kpi-card p,.product-shell.screen-mode .kpi-card small {font-size:15px;}
+.product-shell.screen-mode .kpi-card>span {font-size:18px;}
+.product-shell.screen-mode .analysis-grid {display:block;}
+.product-shell.screen-mode .analysis-panel-title h3 {font-size:21px;}
+.product-shell.screen-mode .analysis-panel-title>span {font-size:16px;}
+.product-shell.screen-mode .analysis-panel .traffic-chart {height:300px;}
+.product-shell.screen-mode .prediction-panel {margin-top:18px;padding:18px 24px;}
+.product-shell.screen-mode .prediction-heading h2 {font-size:22px;}
+.product-shell.screen-mode .prediction-heading button {font-size:15px;min-height:38px;}
+.product-shell.screen-mode .prediction-context {font-size:15px;margin:4px 0;}
+.product-shell.screen-mode .model-summary {display:none;}
+.product-shell.screen-mode .prediction-content {display:block;}
+.product-shell.screen-mode .compact .prediction-points tbody {grid-template-columns:repeat(7,minmax(0,1fr));gap:14px;}
+.product-shell.screen-mode .compact .prediction-points tr {padding:8px;background:#102d33;}
+.product-shell.screen-mode .compact .prediction-points td {font-size:16px;padding:4px;}
+.product-shell.screen-mode .compact .prediction-points td:last-child {font-size:28px;color:#f0c17e;}
+.product-shell.screen-mode .forecast-context-line {margin:4px 0;font-size:15px;}
+@media(min-width:901px) and (max-height:850px) {
+ .product-shell.screen-mode .product-main {padding:16px 26px;}
+ .product-shell.screen-mode .screen-context {margin:8px 0 12px;font-size:15px;}
+ .product-shell.screen-mode .kpi-card {padding:8px 18px;}
+ .product-shell.screen-mode .kpi-card strong {font-size:36px;margin:4px 0;}
+ .product-shell.screen-mode .analysis-panel {padding:14px 18px;}
+ .product-shell.screen-mode .analysis-panel .traffic-chart {height:170px;}
+ .product-shell.screen-mode .prediction-panel {margin-top:12px;padding:12px 18px;}
+ .product-shell.screen-mode .prediction-heading {margin-bottom:4px;}
+ .product-shell.screen-mode .compact .prediction-points td:last-child {font-size:23px;}
+ .product-shell.screen-mode .prediction-context {display:none;}
+}
+@media(max-width:900px) {
+ .product-shell .prediction-content {grid-template-columns:minmax(0,1fr);}
+ .product-shell .prediction-panel {padding:18px;}
+ .product-shell .kpi-grid {grid-template-columns:repeat(2,minmax(0,1fr));}
+ .product-shell .analysis-grid {display:flex;flex-direction:column;}
+ .product-shell .analysis-panel-title {flex-wrap:wrap;gap:8px;}
+ .product-shell.screen-mode .compact .prediction-points tbody {grid-template-columns:repeat(2,minmax(0,1fr));}
+}
+@media(max-width:560px) {
+ .product-shell .forecast-task {padding:12px;}
+ .product-shell .kpi-card {padding:14px 12px;}
+ .product-shell .kpi-card strong {font-size:28px;}
+ .product-shell .analysis-panel {padding:16px 12px;}
+ .product-shell .prediction-heading {align-items:start;gap:10px;}
+ .product-shell .prediction-heading h2 {font-size:20px;}
+ .product-shell .model-summary {display:flex;}
+ .product-shell .forecast-chart .traffic-chart {height:280px;}
+ .product-shell.screen-mode .product-main {padding:20px 16px;}
+ .product-shell .forecast-context-line {display:block;}
+ .product-shell .forecast-context-line span {display:block;}
+}

@@ -1,0 +1,76 @@
+[
+  {
+    "folder": "outputs/final-demo/product-01",
+    "note": "真实训练成功；1366大屏底部818.97px超过768，验收失败并修复。",
+    "summary": {
+      "newScopedSchema": true,
+      "demoDataModified": false,
+      "schema": "s3test_7e4a5e81c23b440499df6597341780ad",
+      "apiPort": 52042,
+      "webPort": 52043,
+      "passed": false,
+      "ownedProcessesStopped": true
+    }
+  },
+  {
+    "folder": "outputs/final-demo/product-02",
+    "note": "完整浏览器、全屏及重启验收通过。",
+    "summary": {
+      "newScopedSchema": true,
+      "demoDataModified": false,
+      "schema": "s3test_b1102b8f7bbe4a3a9efb15b857643c97",
+      "apiPort": 49780,
+      "webPort": 49781,
+      "passed": true,
+      "restartPersistenceVerified": true,
+      "fixedStorageNames": true,
+      "retainedUploadCount": 7,
+      "temporaryMultipartCount": 0,
+      "cityCounts": [
+        {
+          "city_id": "demo-alpha",
+          "dataset_id": "demo-alpha-v1",
+          "observations": 4368
+        },
+        {
+          "city_id": "demo-beta",
+          "dataset_id": "demo-beta-v1",
+          "observations": 4368
+        }
+      ],
+      "ownedProcessesStopped": true
+    }
+  },
+  {
+    "folder": "outputs/final-demo/product-final",
+    "note": "最终闭环及逐数值对账通过；此后仅修正手机模型表本地横向滚动，并由正式源码只读浏览器再次验证。",
+    "summary": {
+      "newScopedSchema": true,
+      "demoDataModified": false,
+      "schema": "s3test_142171d4531d4fe1bcec01422ee31f6b",
+      "apiPort": 54251,
+      "webPort": 54252,
+      "passed": true,
+      "restartPersistenceVerified": true,
+      "fixedStorageNames": true,
+      "retainedUploadCount": 7,
+      "temporaryMultipartCount": 0,
+      "cityCounts": [
+        {
+          "city_id": "demo-alpha",
+          "dataset_id": "demo-alpha-v1",
+          "observations": 4368
+        },
+        {
+          "city_id": "demo-beta",
+          "dataset_id": "demo-beta-v1",
+          "observations": 4368
+        }
+      ],
+      "ownedProcessesStopped": true
+    }
+  },
+  {
+    "note": "补充SQL持久性脚本首轮默认GBK读取中文JSON失败，改为UTF-8后重跑；无数据库写入。"
+  }
+]
