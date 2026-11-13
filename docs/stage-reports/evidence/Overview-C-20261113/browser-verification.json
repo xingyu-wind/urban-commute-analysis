@@ -1,0 +1,190 @@
+{
+  "browser": "157.0.8103.52",
+  "assertions": [
+    "actual API metrics, computed observation and UTC weekend/day-value labels agree",
+    "1920: page fits, chart resizes, main plot visible on desktop",
+    "1366: page fits, chart resizes, main plot visible on desktop",
+    "390: page fits, chart resizes, main plot visible on desktop",
+    "compact city/dataset picker opens and changes the real association",
+    "real empty window removes plot and uses unknown metrics",
+    "series transport failure clears old metrics/observation and retry recovers",
+    "details reveal real source/table; keyboard input focus is visible",
+    "preview-a preserved without C styles",
+    "preview-b preserved without C styles",
+    "overview preserved without C styles",
+    "traffic preserved without C styles",
+    "prediction preserved without C styles",
+    "management preserved without C styles",
+    "screen preserved without C styles",
+    "no new console/page errors or write requests"
+  ],
+  "screenshots": [
+    {
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "filename": "c-1920x1080.png",
+      "layout": {
+        "pageWidth": 1920,
+        "chart": {
+          "x": 298,
+          "y": 479.359375,
+          "width": 1520,
+          "bottom": 839.359375
+        },
+        "svg": {
+          "x": 298,
+          "y": 479.359375,
+          "width": 1520,
+          "bottom": 839.359375
+        },
+        "metrics": {
+          "x": 272,
+          "y": 230.1875,
+          "width": 1060,
+          "bottom": 358.375
+        },
+        "plot": {
+          "x": 298,
+          "y": 479.359375,
+          "width": 1520,
+          "bottom": 839.359375
+        },
+        "heading": "38px",
+        "description": "16px",
+        "input": "15px"
+      }
+    },
+    {
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "filename": "c-1366x768.png",
+      "layout": {
+        "pageWidth": 1366,
+        "chart": {
+          "x": 226,
+          "y": 402.546875,
+          "width": 1090,
+          "bottom": 682.546875
+        },
+        "svg": {
+          "x": 226,
+          "y": 402.546875,
+          "width": 1090,
+          "bottom": 682.546875
+        },
+        "metrics": {
+          "x": 206,
+          "y": 180.1875,
+          "width": 1060,
+          "bottom": 294.5625
+        },
+        "plot": {
+          "x": 226,
+          "y": 402.546875,
+          "width": 1090,
+          "bottom": 682.546875
+        },
+        "heading": "32px",
+        "description": "16px",
+        "input": "15px"
+      }
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "filename": "c-390x844.png",
+      "layout": {
+        "pageWidth": 390,
+        "chart": {
+          "x": 30,
+          "y": 1022.984375,
+          "width": 650,
+          "bottom": 1362.984375
+        },
+        "svg": {
+          "x": 30,
+          "y": 1022.984375,
+          "width": 650,
+          "bottom": 1362.984375
+        },
+        "metrics": {
+          "x": 16,
+          "y": 605.34375,
+          "width": 358,
+          "bottom": 851.8125
+        },
+        "plot": {
+          "x": 30,
+          "y": 1022.984375,
+          "width": 330,
+          "bottom": 1362.984375
+        },
+        "heading": "26px",
+        "description": "15px",
+        "input": "14px"
+      }
+    }
+  ],
+  "errors": [
+    {
+      "type": "console",
+      "message": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "url": "http://127.0.0.1:5173/favicon.ico"
+    },
+    {
+      "type": "console",
+      "message": "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "url": "http://127.0.0.1:5173/api/v1/auth/me"
+    },
+    {
+      "type": "console",
+      "message": "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "url": "http://127.0.0.1:5173/api/v1/auth/me"
+    }
+  ],
+  "writes": [],
+  "expectedFailures": [
+    {
+      "type": "console",
+      "message": "Failed to load resource: net::ERR_CONNECTION_FAILED",
+      "url": "http://127.0.0.1:5173/api/v1/traffic/series?cityId=demo-alpha&datasetId=demo-alpha-v1&from=2026-10-12T00%3A00%3A00Z&to=2026-10-19T00%3A00%3A00Z&granularity=day"
+    }
+  ],
+  "source": "synthetic_test",
+  "city": "demo-alpha",
+  "dataset": "demo-alpha-v1",
+  "from": "2026-10-12",
+  "toExclusive": "2026-10-19",
+  "mobileScrollLeft": 320,
+  "existingErrors": [
+    {
+      "type": "console",
+      "message": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "url": "http://127.0.0.1:5173/favicon.ico"
+    },
+    {
+      "type": "console",
+      "message": "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "url": "http://127.0.0.1:5173/api/v1/auth/me"
+    },
+    {
+      "type": "console",
+      "message": "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "url": "http://127.0.0.1:5173/api/v1/auth/me"
+    }
+  ],
+  "newErrors": [],
+  "passed": true,
+  "finishedAt": "2026-11-13T00:51:03.546Z",
+  "sourceHashes": {
+    "../src/preview/OverviewC.vue": "08184ec4992a6d5d13505ee5513659d0dec0b5460031080ecc19fad23816f3de",
+    "../src/preview/commuteProfile.ts": "b797f9fec15a1e54bbdf324990f155047d51c5a60829aebf4ec3013af762dade",
+    "../src/preview/useOverview.ts": "df9ced924280890ad152d3b3f5aa523872d5ec000c01822c1ace37406e34d9e9"
+  }
+}

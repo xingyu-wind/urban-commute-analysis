@@ -1,0 +1,84 @@
+{
+  "code": "OK",
+  "message": "Success",
+  "data": {
+    "window": {
+      "cityId": "demo-alpha",
+      "from": "2026-10-12T00:00:00Z",
+      "to": "2026-10-19T00:00:00Z",
+      "level": "CITY"
+    },
+    "granularity": "day",
+    "items": [
+      {
+        "bucket": "2026-10-12T00:00:00Z",
+        "metrics": {
+          "sampleCount": 4,
+          "avgSpeedKmh": 44.56,
+          "congestionIndex": 5.11,
+          "dataAsOf": "2026-10-12T18:01:00Z"
+        }
+      },
+      {
+        "bucket": "2026-10-13T00:00:00Z",
+        "metrics": {
+          "sampleCount": 4,
+          "avgSpeedKmh": 44.5,
+          "congestionIndex": 5.125,
+          "dataAsOf": "2026-10-13T18:01:00Z"
+        }
+      },
+      {
+        "bucket": "2026-10-14T00:00:00Z",
+        "metrics": {
+          "sampleCount": 4,
+          "avgSpeedKmh": 44.79,
+          "congestionIndex": 5.0525,
+          "dataAsOf": "2026-10-14T18:01:00Z"
+        }
+      },
+      {
+        "bucket": "2026-10-15T00:00:00Z",
+        "metrics": {
+          "sampleCount": 4,
+          "avgSpeedKmh": 45.58,
+          "congestionIndex": 4.855,
+          "dataAsOf": "2026-10-15T18:30:00Z"
+        }
+      },
+      {
+        "bucket": "2026-10-16T00:00:00Z",
+        "metrics": {
+          "sampleCount": 4,
+          "avgSpeedKmh": 44.51,
+          "congestionIndex": 5.1225,
+          "dataAsOf": "2026-10-16T18:13:00Z"
+        }
+      },
+      {
+        "bucket": "2026-10-17T00:00:00Z",
+        "metrics": {
+          "sampleCount": 4,
+          "avgSpeedKmh": 52.11,
+          "congestionIndex": 3.2225,
+          "dataAsOf": "2026-10-17T18:13:00Z"
+        }
+      },
+      {
+        "bucket": "2026-10-18T00:00:00Z",
+        "metrics": {
+          "sampleCount": 4,
+          "avgSpeedKmh": 52.41,
+          "congestionIndex": 3.1475,
+          "dataAsOf": "2026-10-18T18:04:00Z"
+        }
+      }
+    ]
+  },
+  "meta": {
+    "requestId": "6f97f26a-7af6-4ccd-aa9d-2a110c3a22a2",
+    "dataAsOf": "2026-10-18T18:04:00Z",
+    "sourceType": "synthetic_test",
+    "datasetId": "demo-alpha-v1"
+  }
+}
