@@ -1,0 +1,226 @@
+{
+  "attempts.json": {
+    "bytes": 1590,
+    "sha256": "7fbfa7cec5eaf3d404e85246d404159135af18efb79096b3dd0a26a274eb5b31"
+  },
+  "cleanup.json": {
+    "bytes": 354,
+    "sha256": "974294ed758645879de001bd1926b4996920cb806b829b9f9bf71422ad4b32ea"
+  },
+  "isolated-database.json": {
+    "bytes": 291,
+    "sha256": "f6470c8c35139a53ede9e8e80458bfd5a281399b9d6b533367ae9b47ba5054f3"
+  },
+  "isolated-summary.json": {
+    "bytes": 552,
+    "sha256": "c695d2638ba03ff6def9c03faadfd08f153f817346c8eef8ce09cf09fa948e93"
+  },
+  "provenance.json": {
+    "bytes": 1623,
+    "sha256": "cef4d9e7864e2012f27c71d615fbcfd17dafed5150797175e6729bdb7295396c"
+  },
+  "formal/formal-browser.json": {
+    "bytes": 2567,
+    "sha256": "4b5df44f59cd90e6ec03ebfb416726839e965f34a450df0122a2e4ce9de8cc40"
+  },
+  "formal/formal-overview-1366x768.png": {
+    "bytes": 75939,
+    "sha256": "e8ed0fb4facf4e6ea46042af84c162d35f6d386fc1363e2f4f360c925699e38e"
+  },
+  "formal/formal-overview-1920x1080.png": {
+    "bytes": 100050,
+    "sha256": "ae3474d2aaf247a57ba6c45c68072167ca0356c5edb6a1587770499c53339876"
+  },
+  "formal/formal-overview-390x844.png": {
+    "bytes": 81415,
+    "sha256": "f9b20ee084f301c24861e5e8d9c7328b64bc5b75a2ae358e2ab17263b4070a8c"
+  },
+  "security/browser-summary.json": {
+    "bytes": 609,
+    "sha256": "198ad5be8db558ea7c47b991fc31c610628313c78ab9d4bc0f7d90308acd3986"
+  },
+  "security/database.json": {
+    "bytes": 7148,
+    "sha256": "48e923e842503e95da018aa6900205f290405e3b81f8b381c4a3651f86678f46"
+  },
+  "security/filesystem.json": {
+    "bytes": 1908,
+    "sha256": "0fd42a5ce134f8cf9c1a51fb246ce25017303886758c3da9b688abb5b42715df"
+  },
+  "security/http.json": {
+    "bytes": 241331,
+    "sha256": "882a65386d1d9b1b62abd191925afb0b7d3b02694f343514a535e963cf900f1f"
+  },
+  "security/isolation.json": {
+    "bytes": 291,
+    "sha256": "4b849093fd21e06904805e3bdd3d600525985d0b01b640911d5d1bdc5797e8b7"
+  },
+  "security/s9-denied-writes.json": {
+    "bytes": 425,
+    "sha256": "2a4f4f7351a9e72cc5889460c17d015ef895e5f1d58598b0d1e4d3d0a023f7c2"
+  },
+  "security/summary.json": {
+    "bytes": 247,
+    "sha256": "8b2e02a2df1bbb20a9b753c1adbcf465778e907c8fc82e6864da736a0d911817"
+  },
+  "transcripts/managed-start.txt": {
+    "bytes": 2680,
+    "sha256": "52b154f6e352896a50f04f0ff3940d5396b9632b8358efa57e2ed43b37a7bce4"
+  },
+  "transcripts/security-browser.txt": {
+    "bytes": 17,
+    "sha256": "c85fd6b543c2ff755ced1f1be9a3d787f927c981100082bdbf4a96c8cd3ebd05"
+  },
+  "transcripts/security-java.txt": {
+    "bytes": 129771,
+    "sha256": "0728dbc9383942ea7c54b9e36aa7a3ad9637c1afdae708fa8c4d196cf147319a"
+  },
+  "transcripts/workflow-browser.txt": {
+    "bytes": 1690,
+    "sha256": "71845d872e3396d172a30d60afd5198727572f770c6c990ba2e25502fd5a73d0"
+  },
+  "transcripts/workflow-java.txt": {
+    "bytes": 56944,
+    "sha256": "1940922f2c62b223bf2f95709a125f6b66b8509f2f0fe36f65a0b219d3cfe85c"
+  },
+  "transcripts/workflow-vite.txt": {
+    "bytes": 73,
+    "sha256": "bfe682b89c04b1cf5f410725eb8375eeac40af735f5c09de953d6f8bdc3c4571"
+  },
+  "validation/contracts.txt": {
+    "bytes": 1973,
+    "sha256": "35de867392d79a5ad2df4a6522bf1ff3aec6a538bb1cd91f44741a0ef72a929f"
+  },
+  "validation/filename-tests.json": {
+    "bytes": 157,
+    "sha256": "af0e6a3396ba0ab8571419acb4c73a09667bfe6814408975af750ce5bc1aac9a"
+  },
+  "validation/frontend-build.txt": {
+    "bytes": 872,
+    "sha256": "8e8583bf9b89ddea7e452ce5b153712d8cf169eb4bf844a5bfe445addb3be2ed"
+  },
+  "validation/frontend-tests.json": {
+    "bytes": 41001,
+    "sha256": "141d4b4a93c5e6d7588918684ccb7a53b0a5bf2bb540b804b30f8f1e50eed66d"
+  },
+  "validation/frontend-tests.txt": {
+    "bytes": 275,
+    "sha256": "0c290465b7ef1bc358936021ecc04952517fe8fc541b6fc163cd8bc299e36b25"
+  },
+  "validation/openapi.txt": {
+    "bytes": 28,
+    "sha256": "48329e711d9ca5b4fc58d167cad15ba5b586bbf86fe7b8747437c2137fe5bc4b"
+  },
+  "workflow/actual-prediction.json": {
+    "bytes": 12863,
+    "sha256": "088fdc7fbc56c2ba08f8ad7d7d19cc5baf01f92d5b6e2b9fa0d2e2a8f9715ff2"
+  },
+  "workflow/alpha-reconciliation.json": {
+    "bytes": 707,
+    "sha256": "14188d9be8f613018285894f9e32d92299d06435eb5f575c158e5fbeadb16276"
+  },
+  "workflow/beta-reconciliation.json": {
+    "bytes": 689,
+    "sha256": "cf624a2bcfc058408ed71d3f96407d1b59b6a46ce5db9ade38b4ba89ce6c9cc3"
+  },
+  "workflow/browser-results.json": {
+    "bytes": 8976,
+    "sha256": "18b6bc44a54d4219d730b5864184521ae3828d20edd424b3756435e1a9048c6f"
+  },
+  "workflow/management-dedup-1920x1080.png": {
+    "bytes": 71696,
+    "sha256": "6be3059e7af028d64b0a307060c420ff5be03de0613820922b1b066ab88f88cd"
+  },
+  "workflow/management-fields-1366x768.png": {
+    "bytes": 129996,
+    "sha256": "aad249cee0e6e2ac5a8352eae9527845ee63d1de23a2515235401a5c9abbeb70"
+  },
+  "workflow/management-fields-1920x1080.png": {
+    "bytes": 136857,
+    "sha256": "2b5f8b1699f414e7efd81c1322e5d31d7899f69743e7e6960cb8c6b19ef2605a"
+  },
+  "workflow/management-fields-390x844.png": {
+    "bytes": 120805,
+    "sha256": "bf6c7e7c11d788ff644ebad2f747e662246dc1388e3e72c79ef86793d8e5a1d2"
+  },
+  "workflow/management-fields-quality-390x844.png": {
+    "bytes": 89630,
+    "sha256": "ae39a9a230e4e1a820d80533346cb3adae4dcc8116fb49fb42b134d498f79ced"
+  },
+  "workflow/management-file-1366x768.png": {
+    "bytes": 64933,
+    "sha256": "57a9fc5781be6a5ffdbac9aae73f82757b17f4bb6ba10c1050ffb78f432e6174"
+  },
+  "workflow/management-file-1920x1080.png": {
+    "bytes": 72461,
+    "sha256": "e8ada8bb57a14ac55a9d25c9f4c906d8d7745fa85c046a176937bce711084168"
+  },
+  "workflow/management-file-390x844.png": {
+    "bytes": 59918,
+    "sha256": "b160bb00edecef1b241907e4fc02aca0415afe9caca117397dde7ed77a94f316"
+  },
+  "workflow/management-history-1366x768.png": {
+    "bytes": 46434,
+    "sha256": "73df205250c9e8a009783f5fbf2f612737498e57fe50bfece6e8f210c76c1b0e"
+  },
+  "workflow/management-history-1920x1080.png": {
+    "bytes": 65572,
+    "sha256": "ba941bd5c1b63fb6fb5932f84d5ecb656f3254402eff81e7e40814c22f47ef97"
+  },
+  "workflow/management-history-390x844.png": {
+    "bytes": 77086,
+    "sha256": "f14b0a75eb73792f64040b99914a6e085874a15a12c95ec02dd39802f384afd4"
+  },
+  "workflow/management-nearby-network-error-1366x768.png": {
+    "bytes": 68957,
+    "sha256": "cecdcad1a5032531e319a7b01f60971648d84acf1ff6b3d8ba61701503b8b362"
+  },
+  "workflow/management-nearby-network-error-1920x1080.png": {
+    "bytes": 74458,
+    "sha256": "1eb2a595bfa5de20c19e8057e773006794e38ec97532e3e574932d1b413d6c65"
+  },
+  "workflow/management-nearby-network-error-390x844.png": {
+    "bytes": 61852,
+    "sha256": "53a2b44bbeaea6698eeebc1b0ee12afe598e72cd38cf5af13348f1ca3948fdf9"
+  },
+  "workflow/management-quality-1366x768.png": {
+    "bytes": 54328,
+    "sha256": "0a1d5913817a3ff809334b7300383792e8c7bb93057786af7d65028184731fc1"
+  },
+  "workflow/management-quality-1920x1080.png": {
+    "bytes": 72784,
+    "sha256": "87d695505bc15eea71c9a8a57b5ec4f9e81edfd162609b6175ebee04574edaf6"
+  },
+  "workflow/management-quality-390x844.png": {
+    "bytes": 87260,
+    "sha256": "c1ebcab3d86f2cf5a633acdf702dcf36df81d76ccce9e336b0bc7884e4345862"
+  },
+  "workflow/management-quality-rejected-1366x768.png": {
+    "bytes": 50746,
+    "sha256": "fc50f527fd730ace9c7c0ea49f6a0feb5237c7246ca02b4c9d3bd436dd18d7a2"
+  },
+  "workflow/management-success-1366x768.png": {
+    "bytes": 44258,
+    "sha256": "2819085b25588905b69b62736b2c6d323d3ccd9cadf53996858124156f2e5f59"
+  },
+  "workflow/management-success-1920x1080.png": {
+    "bytes": 68376,
+    "sha256": "679aaf5bf3784f8d27d3d95cbd483259c9e22afdfe40a0430390367ddb12cc9c"
+  },
+  "workflow/management-success-390x844.png": {
+    "bytes": 73495,
+    "sha256": "cdabcad4268de91c9354f318a2c693e0496cfaa315e9eaff25eb844ac92e5d2d"
+  },
+  "workflow/overview-1366x768.png": {
+    "bytes": 75939,
+    "sha256": "e8ed0fb4facf4e6ea46042af84c162d35f6d386fc1363e2f4f360c925699e38e"
+  },
+  "workflow/overview-1920x1080.png": {
+    "bytes": 96494,
+    "sha256": "564076c6c336551dff01990beb164ed118a5818939d596de86ffd72621c306a1"
+  },
+  "workflow/overview-390x844.png": {
+    "bytes": 77827,
+    "sha256": "c8588e7958bf54a1d8af626d1ce2d5ee2bf39d7bed78de9bcfb4ef450acd7e35"
+  }
+}

@@ -1,4 +1,4 @@
-import { computed, onMounted, onUnmounted, ref } from 'vue'
+import { computed, inject, onMounted, onUnmounted, ref, type InjectionKey } from 'vue'
 import { getCities } from '../api/client'
 import { getAvailability, recentWindow, supportsAnalysis, type Availability } from '../api/availability'
 import { getTraffic } from '../api/traffic'
@@ -6,7 +6,10 @@ import type { CitiesResponse } from '../types/api'
 import type { TrafficResponse } from '../types/traffic'
 
 /** Both directions own one read-only query state. No upload, auth or prediction job calls. */
-export function useOverview() {
+export type OverviewState = ReturnType<typeof createOverview>
+export const overviewKey: InjectionKey<OverviewState> = Symbol('analysis-context')
+export function useOverview(): OverviewState { return inject(overviewKey, null) ?? createOverview() }
+export function createOverview(options: { syncUrl?: boolean; autoLoad?: boolean } = {}) {
   const params = new URLSearchParams(location.search)
   const cities = ref<CitiesResponse['data']>([]), catalog = ref<Record<string, Availability>>({})
   const cityId = ref(params.get('city') ?? ''), datasetId = ref(params.get('dataset') ?? '')
@@ -14,6 +17,7 @@ export function useOverview() {
   const summary = ref<TrafficResponse<'summary'> | null>(null), series = ref<TrafficResponse<'series'> | null>(null)
   const catalogBusy = ref(false), busy = ref(false), error = ref(''), catalogError = ref('')
   const metadataErrors = ref<Record<string, string>>({})
+  const notice = ref('')
   const city = computed(() => cities.value.find(c => c.id === cityId.value))
   const datasets = computed(() => catalog.value[cityId.value]?.datasets ?? [])
   const dataset = computed(() => datasets.value.find(d => d.datasetId === datasetId.value))
@@ -23,6 +27,7 @@ export function useOverview() {
   let queryVersion = 0, catalogVersion = 0
   function clear() { queryVersion++; summary.value = null; series.value = null; busy.value = false; error.value = '' }
   function remember() {
+    if (options.syncUrl === false) return
     const url = new URL(location.href)
     for (const [k, v] of Object.entries({ city: cityId.value, dataset: datasetId.value, from: from.value, to: to.value })) {
       if (v) url.searchParams.set(k, v); else url.searchParams.delete(k)
@@ -75,20 +80,37 @@ export function useOverview() {
         else metadataErrors.value[id] = r.reason instanceof Error ? r.reason.message : '数据范围读取失败'
       })
       const previous = cityId.value + '/' + datasetId.value
+      const requested = { city: cityId.value, dataset: datasetId.value, from: from.value, to: to.value }
       if (!response.data.some(c => c.id === cityId.value)) cityId.value = response.data.find(c => catalog.value[c.id]?.datasets.some(d => supportsAnalysis(d) && d.levels.CITY.sampleCount > 0))?.id ?? response.data[0]?.id ?? ''
       if (!datasets.value.some(d => d.datasetId === datasetId.value)) datasetId.value = catalog.value[cityId.value]?.defaultDatasetId ?? ''
       if (previous !== cityId.value + '/' + datasetId.value || !from.value || !to.value) {
         const window = dataset.value && recentWindow(dataset.value); from.value = window?.from ?? ''; to.value = window?.to ?? ''
       }
+      if (!validDates(from.value, to.value)) {
+        const window = dataset.value && recentWindow(dataset.value); from.value = window?.from ?? ''; to.value = window?.to ?? ''
+      }
+      if ((requested.city && requested.city !== cityId.value) || (requested.dataset && requested.dataset !== datasetId.value)
+        || ((requested.from || requested.to) && (requested.from !== from.value || requested.to !== to.value))) notice.value = '链接或原筛选条件已不可用，已恢复为有效城市、所属数据集及最近观测日期。'
       await load()
     } catch (e) {
       if (version !== catalogVersion) return
       cities.value = []; catalog.value = {}; catalogError.value = e instanceof Error ? e.message : '城市目录读取失败'
     } finally { if (version === catalogVersion) catalogBusy.value = false }
   }
-  const problem = computed(() => catalogError.value || metadataErrors.value[cityId.value] || error.value)
-  onMounted(() => { void refresh() })
+  const catalogProblem = computed(() => catalogError.value || metadataErrors.value[cityId.value] || '')
+  const problem = computed(() => catalogProblem.value || error.value)
+  async function restore(params: URLSearchParams) {
+    clear(); notice.value = ''
+    cityId.value = params.get('city') ?? ''; datasetId.value = params.get('dataset') ?? ''
+    from.value = params.get('from') ?? ''; to.value = params.get('to') ?? ''
+    await refresh()
+  }
+  onMounted(() => { if (options.autoLoad !== false) void refresh() })
   onUnmounted(() => { queryVersion++; catalogVersion++ })
   return { cities, cityId, datasetId, from, to, city, datasets, dataset, metrics, items, observed, summary,
-    catalogBusy, busy, problem, chooseCity, chooseDataset, load, refresh }
+    catalogBusy, busy, problem, catalogProblem, notice, chooseCity, chooseDataset, load, refresh, restore }
+}
+export function validDates(from: string, to: string) {
+  const valid = (v: string) => /^20\d\d-\d\d-\d\d$/.test(v) && Number.isFinite(Date.parse(v)) && new Date(v).toISOString().slice(0, 10) === v
+  return valid(from) && valid(to) && from < to && Date.parse(to) - Date.parse(from) <= 366 * 86400000
 }

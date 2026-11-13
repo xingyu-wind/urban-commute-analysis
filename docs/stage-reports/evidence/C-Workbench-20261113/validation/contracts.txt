@@ -1,0 +1,44 @@
+PASS OpenAPI 3.1 specification and component JSON Schemas
+TOOLS openapi-spec-validator==0.9.0, jsonschema==4.26.0, PyYAML==6.0.3, referencing==0.37.0, rfc3339-validator==0.1.4
+PASS ACCEPT traffic-availability
+PASS ACCEPT health-success
+PASS ACCEPT health-offset
+PASS ACCEPT cities-success
+PASS ACCEPT cities-empty
+PASS ACCEPT health-error-400
+PASS ACCEPT health-error-404
+PASS ACCEPT health-error-405
+PASS ACCEPT health-error-406
+PASS ACCEPT health-error-500
+PASS ACCEPT health-error-503
+PASS ACCEPT cities-error-400
+PASS ACCEPT cities-error-404
+PASS ACCEPT cities-error-405
+PASS ACCEPT cities-error-406
+PASS ACCEPT cities-error-500
+PASS ACCEPT cities-error-503
+PASS REJECT city-id-number [type@/data/0/id]
+PASS REJECT timestamp-without-zone [format@/timestamp; pattern@/timestamp]
+PASS REJECT timestamp-impossible-date [format@/timestamp]
+PASS REJECT false-real-source [enum@/meta/sourceType]
+PASS REJECT false-data-as-of [type@/meta/dataAsOf]
+PASS REJECT cities-null-list [type@/data]
+PASS REJECT missing-dataset-id [required@/meta]
+PASS REJECT undeclared-traffic-field [additionalProperties@/]
+PASS REJECT http500-with-bad-request-code [const@/code]
+PASS ACCEPT traffic-summary
+PASS ACCEPT traffic-series
+PASS ACCEPT traffic-regions
+PASS ACCEPT traffic-roads
+PASS ACCEPT traffic-empty
+PASS REJECT traffic-zero-as-missing [type@/data/metrics/avgSpeedKmh]
+PASS REJECT traffic-negative-count [minimum@/data/metrics/sampleCount]
+PASS REJECT traffic-index-range [maximum@/data/metrics/congestionIndex]
+PASS REJECT traffic-invalid-coordinate [enum@/data/items/0/coordinateSystem; oneOf@/data/items/0]
+PASS ACCEPT predictions-success
+PASS ACCEPT predictions-empty
+PASS REJECT predictions-missing-day [oneOf@/data]
+PASS REJECT predictions-range [oneOf@/data]
+PASS REJECT predictions-extra [oneOf@/data]
+PASS fixtures: 24 accepted, 16 rejected; OpenAPI examples: 63 accepted
+STATIC CONTRACT VALIDATION ONLY; no HTTP integration tested

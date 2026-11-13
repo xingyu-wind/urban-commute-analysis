@@ -1,0 +1,51 @@
+[
+  {
+    "run": "full-01",
+    "exitCode": 1,
+    "schema": "s3test_d94ecced5ded4aef9381e951ff55f2f5",
+    "existingDataDeleted": false,
+    "reason": "harness route-release race; fixed wait for held routes"
+  },
+  {
+    "run": "full-02",
+    "exitCode": 1,
+    "schema": "s3test_8902f212daa04378811c9797b380a9bb",
+    "existingDataDeleted": false,
+    "reason": "harness submitted permission probe before logout completed; fixed wait for login UI and auth/me=401"
+  },
+  {
+    "run": "security-01",
+    "exitCode": 1,
+    "schema": "s3test_9d0fc6ccc84f447392b11df15a072ffa",
+    "existingDataDeleted": false,
+    "reason": "legacy UI locator names updated without dropping assertions"
+  },
+  {
+    "run": "security-02",
+    "exitCode": 1,
+    "schema": "s3test_33af1bb6ca574e01954bd4465f0b365c",
+    "existingDataDeleted": false,
+    "reason": "real narrow-screen overflow from confirmation hash; fixed text wrapping"
+  },
+  {
+    "run": "full-03",
+    "exitCode": 0,
+    "schema": "s3test_65bda54364e644c4be9f46c7b67d3bfb",
+    "existingDataDeleted": false,
+    "reason": "passed; final capture pass adds all requested viewport states"
+  },
+  {
+    "run": "security-03",
+    "exitCode": 0,
+    "schema": "s3test_bae34ebd3bf9436b9617004ffbb92150",
+    "existingDataDeleted": false,
+    "reason": "passed 495 HTTP cases and Chromium"
+  },
+  {
+    "run": "full-final",
+    "exitCode": 0,
+    "schema": "s3test_c42a694bd6bd47dcbb1d70bf8b953721",
+    "existingDataDeleted": false,
+    "reason": "passed full closure and viewport matrix"
+  }
+]

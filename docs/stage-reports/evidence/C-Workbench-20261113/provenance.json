@@ -1,0 +1,19 @@
+{
+  "baseline": "21bb8960a5ee70c7499069d8f5d7f012c6ace281",
+  "hashKind": "SHA-256 of working-tree files used by running Vite / backend build (Windows line endings may differ from Git blobs)",
+  "sourceHashes": {
+    "frontend/src/App.vue": "0ff94399c02c7a8f953c4cfc9271441e2a47fa5021c1c81a214b1df28377f9e7",
+    "frontend/src/PreviewRoot.vue": "f7ce3dcf38acab778dc1ca9dec4af3963cef4c170bd641c60a0ecd6608649c06",
+    "frontend/src/preview/OverviewC.vue": "5e485778018843b8c28e9bc1cbfad5470036ecd9b320b20b467e51dfa0e0a94e",
+    "frontend/src/preview/useOverview.ts": "2f06850c4d5e6a4c6a1e22291f89d7e9f93c82dbcf9fb392c2a87a1b1df3e89d",
+    "frontend/src/workbench.css": "49a574645233b5e840efcbc07af5031708773b9f75d4a570bda374dc7911e103",
+    "frontend/src/components/TrafficDashboard.vue": "dc1f9fd8b492d915649a6fbe5ab97892aba9e401132191c995ae835eb899be6a",
+    "frontend/src/components/OperationsPanel.vue": "035bb3b44761443c3e4b634745c4e17b6e04149fb353ce86681a0fb54c67a920",
+    "frontend/src/components/CityUploadWizard.vue": "4d9822566773e6b808b112701ae5de37fa02c3086709672e6ba6133390c7acf5",
+    "backend/src/main/java/com/urbancommute/security/Operations.java": "3c7e0e413b41f1b795de0aa1df00746aea15357d81772385761e3c0c292d6a7c",
+    "backend/src/main/java/com/urbancommute/security/UploadFilename.java": "51f90ce45f744f82913b2c60110d5dcc8a72847725717ab8439c942d93d32977",
+    "contracts/openapi.yaml": "aefdd8de6434aa27c5420454fb83fba3c62da8006a1d1b5b2de304909668910a"
+  },
+  "backendJarSha256": "386b1dda4fd668b82ed988e9927520f84f91812656bca6b682b5d40937c4192d",
+  "noMigrationSourceChanges": true
+}

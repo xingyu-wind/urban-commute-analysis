@@ -1,6 +1,13 @@
 # 城市通勤数据分析及智能预测系统
 
-本轮新增城市级上传到实际预测的源码闭环：原创 CSV/JSON → 表单确认与质量报告 → S5 入库 → 统计分析 → 网页后台训练 → S7 校验发布 → 重启查询。操作和依赖见 [城市闭环演示说明](docs/guides/city-workflow.md)，验收证据见 [本轮交付报告](docs/releases/city-workflow-delivery.md)。合成输入与计算结果明确区分，不宣称真实交通准确率。
+正式工作台已采用 C 设计：首页直接访问 `http://127.0.0.1:5173/`。总览、分析、预测、数据管理共用城市与数据集，统计日期跨适用页面保留。数据管理按“上传预览→字段/来源确认→质量→入库”执行，入库不会自动训练；预测需用户明确发起。常见中文及 `alpha-synthetic (1).csv` 下载文件名已由后端支持，原始文件仍使用服务端 UUID 与固定存储名。
+
+本轮C改版仅交付当前源码，旧安装包未更新，不能用于当前界面验收。
+
+使用及复核：[C 工作台使用说明](docs/guides/c-workbench.md)、[设计与上下文](docs/design/workbench-c-integration.md)、[实施验收报告](docs/stage-reports/C-Workbench-20261113.md)。
+
+
+既有城市级上传到实际预测的源码闭环：原创 CSV/JSON → 表单确认与质量报告 → S5 入库 → 统计分析 → 网页后台训练 → S7 校验发布 → 重启查询。操作和依赖见 [城市闭环演示说明](docs/guides/city-workflow.md)，验收证据见 [本轮交付报告](docs/releases/city-workflow-delivery.md)。合成输入与计算结果明确区分，不宣称真实交通准确率。
 
 当前桌面交付目标为 **Windows 1.0.0 单机演示候选版（待独立验收，未正式发布）**。安装程序 `UrbanCommute-Setup-1.0.0.exe` 提供桌面快捷方式和独立应用窗口，内置 Java/Python/MySQL/Chromium 与合成演示数据，首次运行自动初始化。安装、数据保留与验收状态见 [Windows 桌面版说明](docs/guides/windows-desktop.md) 和 [交付报告](docs/releases/windows-1.0.0-delivery.md)。
 

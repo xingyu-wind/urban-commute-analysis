@@ -1,0 +1,22 @@
+PASS UI upload normal browser filename, immutable confirmation, quality and actual 4368-row import
+PASS CSV/API/analysis agree after View analysis updates actual imported context
+PASS cross-page dates/city/dataset, independent upload state, imported context, back/forward/reload and invalid URL recovery
+PASS late old-city response cannot replace new selection
+PASS Chinese display filename accepted and 0 new / 4368 existing is explicit normal deduplication
+PASS explicit actual forecast started from this imported dataset
+PASS actual train/evaluate/publish succeeds and seven prediction rows are visible
+PASS real problem sample is rejected at quality step
+PASS new file removes previous proposal, immutable confirmation, quality and result
+PASS network failure stays next to upload button and permits retry
+PASS server rejects ../escape.csv
+PASS server rejects a..b.csv
+PASS server rejects bad.exe
+PASS server rejects 城城城城城城城城城城城城城城城城城城城城城城城城城城城城城城城城城城城城城城城城城城城城城城城城城城城城城城城城城城城城城城城城城城城城城城城城城城城城城城城城城城城城城城城城城城城城城城城城城.csv
+PASS server rejects large.csv
+PASS server rejects wrong.csv
+PASS server rejects broken.csv
+PASS historical conflict remains isolated from current upload and data unaffected
+PASS advanced research JSON confirmation and real isolated import still work
+PASS actual browser registration/login/logout
+PASS anonymous and READER denied writes; forecast permissions update without page reload
+PASS existing traffic/prediction/screen routes and desktop/mobile layouts remain usable

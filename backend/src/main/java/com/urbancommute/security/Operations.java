@@ -52,8 +52,7 @@ public class Operations {
         String ext="";
         try {
             String name=file.getOriginalFilename();
-            if (name==null || !name.matches("[a-zA-Z0-9_][a-zA-Z0-9_.-]{0,99}\\.(csv|json)")) throw new OperationFailure(400,"INVALID_FILENAME");
-            ext=name.substring(name.lastIndexOf('.')+1);
+            ext=UploadFilename.extension(name);
             if (file.isEmpty() || file.getSize()>2*1024*1024) throw new OperationFailure(413,"FILE_SIZE");
             String type=file.getContentType();
             if (type==null || !(ext.equals("csv") ? Set.of("text/csv","application/csv","text/plain") : Set.of("application/json")).contains(type))
@@ -72,7 +71,7 @@ public class Operations {
                 audit.record(req.getRemoteUser(),"UPLOAD",id,"SUCCESS",req);
             });
             retained=true;
-            return Map.of("id",id,"proposal",proposal);
+            return Map.of("id",id,"displayName",name,"proposal",proposal);
         } catch(OperationFailure e) { audit.record(req.getRemoteUser(),"UPLOAD",id,e.code,req); throw e; }
         catch(Exception e) { audit.record(req.getRemoteUser(),"UPLOAD",id,"UPLOAD_FAILED",req); throw new OperationFailure(503,"UPLOAD_FAILED"); }
         finally {
@@ -148,7 +147,7 @@ public class Operations {
     }
     public Object tasks() {
         // Explicit projections: never expose raw file names, documents, rejected records or paths.
-        return Map.of("imports",jdbc.queryForList("SELECT id,import_id,status,attempts,operated_by,input_sha256,mapping_sha256,output_sha256,quality,error_code,updated_at FROM managed_job ORDER BY updated_at DESC LIMIT 100"),
+        return Map.of("imports",jdbc.queryForList("SELECT j.id,j.import_id,j.status,j.attempts,j.operated_by,j.input_sha256,j.mapping_sha256,j.output_sha256,j.quality,j.error_code,j.updated_at,JSON_UNQUOTE(JSON_EXTRACT(i.configuration,'$.review.city_id')) AS city_id,JSON_UNQUOTE(JSON_EXTRACT(i.configuration,'$.review.dataset_id')) AS dataset_id FROM managed_job j JOIN managed_import i ON i.id=j.import_id ORDER BY j.updated_at DESC LIMIT 100"),
             "etl",jdbc.queryForList("SELECT batch_id,status,attempts,source_sha256,file_sha256,input_count,written_count,error_code,started_at,finished_at FROM etl_batch ORDER BY started_at DESC LIMIT 100"),
             "hive",jdbc.queryForList("SELECT release_id,status,content_sha256,ads_sha256,row_count,error_code,published_at FROM warehouse_release ORDER BY captured_at DESC LIMIT 100"),
             "ml",jdbc.queryForList("SELECT job_id,status,model_version,dataset_id,city_id,content_sha256,data_cutoff,attempts,published_at FROM prediction_job ORDER BY generated_at DESC LIMIT 100"));

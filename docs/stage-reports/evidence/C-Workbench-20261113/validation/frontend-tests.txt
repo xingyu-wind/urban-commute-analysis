@@ -1,0 +1,5 @@
+
+> urban-commute-frontend@0.1.0 test
+> vitest run --reporter=json --outputFile=../outputs/product-rollout/final-validation/frontend-tests.json
+
+JSON report written to D:/WindXingyu/Code/urban-commute-analysis/outputs/product-rollout/final-validation/frontend-tests.json

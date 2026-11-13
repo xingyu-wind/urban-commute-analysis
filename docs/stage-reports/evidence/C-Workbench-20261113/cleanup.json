@@ -1,0 +1,22 @@
+{
+  "isolatedPorts": [
+    {
+      "port": 56683,
+      "listening": false
+    },
+    {
+      "port": 56684,
+      "listening": false
+    },
+    {
+      "port": 62741,
+      "listening": false
+    },
+    {
+      "port": 63205,
+      "listening": false
+    }
+  ],
+  "managedServiceHealth": "UP",
+  "managedServiceStillRunning": true
+}

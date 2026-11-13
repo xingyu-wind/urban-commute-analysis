@@ -1047,7 +1047,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/S8Error'
       description: Requires session-bound X-CSRF-TOKEN from GET /api/v1/auth/csrf. Refresh
-        after login/logout. Operations mutations require ADMIN.
+        after login/logout. Operations mutations require ADMIN. Display filenames accept Unicode letters/numbers, combining marks, underscores, ASCII spaces, parentheses, dots and hyphens; start with a letter/number/underscore; at most 100 Unicode code points including extension. CSV/JSON extensions are case-insensitive. Path separators, consecutive dots, control/format characters and other punctuation are rejected. Storage always uses a generated UUID directory and fixed input.csv or input.json, never the display filename. Size, MIME and parser limits remain enforced.
       requestBody:
         required: true
         content:
@@ -2428,10 +2428,16 @@ components:
       required:
       - id
       - proposal
+      - displayName
       properties:
         id:
           type: string
           format: uuid
+        displayName:
+          type: string
+          minLength: 1
+          maxLength: 100
+          description: Validated display-only filename; never used as a filesystem path.
         proposal:
           type: object
           required:

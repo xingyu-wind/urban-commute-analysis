@@ -1,6 +1,11 @@
 # 前端模块
 
-当前包含健康状态、城市目录、MySQL统计、区域点位地图/比赛大屏、Hive离线比较、七日预测，以及登录/受保护导入/运行管理。包含空状态、错误与请求竞争保护，没有默认Mock。当前[部署](../docs/guides/s9-deployment.md)、[比赛演示](../docs/guides/s9-demo.md)；原统计操作见[S4指南](../docs/guides/s4-dashboard.md)。
+正式首页现使用 C，五个业务入口共用 App 框架。`PreviewRoot` 仅保留开发用 `#preview-a/b/c`，正式导航不展示预览。App 提供共享城市、数据集、UTC 日期；`OverviewC embedded` 仅渲染分析内容，不再单独创建数据状态或导航。详见 [正式 C 使用说明](../docs/guides/c-workbench.md)。
+
+当前验收入口：`scripts/run_product_acceptance.py` 在原有 s3_database 隔离机制下启动独立 Java/Vite 并执行真实上传/预测；`frontend/scripts/verify-formal-shell.mjs` 仅对既有演示服务做只读验证。旧界面阶段的文档与截图保留为历史记录，不代表当前 DOM。
+
+
+既有模块包含城市目录、MySQL统计、区域点位地图/比赛大屏、Hive离线比较、七日预测，以及登录/受保护导入/运行管理。包含空状态、错误与请求竞争保护，没有默认Mock。当前[部署](../docs/guides/s9-deployment.md)、[比赛演示](../docs/guides/s9-demo.md)；原统计操作见[S4指南](../docs/guides/s4-dashboard.md)。
 
 ## 依赖与命令
 
@@ -34,7 +39,7 @@ App.vue / TrafficDashboard / WarehousePanel / PredictionPanel / OperationsPanel
 
 | 文件 | 职责 |
 |---|---|
-| `src/App.vue` | 页面、两接口独立结果、15 秒自动检查、重试与清除过期状态 |
+| `src/App.vue` | 正式 C 框架、共享筛选、URL历史、导入上下文转移；请求状态由共享查询及各面板的版本保护处理 |
 | `src/components/CitySelector.vue` | 有标签的原生下拉选择，v-model 传回字符串城市 ID |
 | `src/api/client.ts` | 同源 fetch、5 秒超时、HTTP/网络/格式错误，安全解析业务错误标识 |
 | `src/types/api.ts` | 对照 OpenAPI 的健康、城市成功与错误类型 |
@@ -46,6 +51,8 @@ App.vue / TrafficDashboard / WarehousePanel / PredictionPanel / OperationsPanel
 | `scripts/validate-captures.py` | 使用 WP2 的实际 OpenAPI Schema 检查浏览器真实响应并关联 Java 日志 |
 
 健康 JSON 是 `status/timestamp`，不套业务封套。城市成功是 `code/message/data/meta`；空数组是成功，错误 data 为 null。ID 始终为 String，开发样例来源固定 `dev_seed`、数据集 `dev-seed-cities-v1`、dataAsOf=null。页面明确说明没有真实交通观测或预测结果。
+
+下述S2–S9接口约定和验收脚本说明保留为历史阶段参考；当前正式框架的上下文与验收以文首指南为准。
 
 客户端先判断 HTTP 状态；只有匹配契约 HTTP/code 映射的合法错误封套才保留 businessCode/requestId，绝不向用户展示原始错误正文或堆栈。Vite 代理断开时产生的非 JSON 502 是基础设施错误，不伪称 Java 的 OpenAPI 业务错误。网络失败、超时和成功响应格式异常另行区分。
 

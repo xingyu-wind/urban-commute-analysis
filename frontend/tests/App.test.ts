@@ -1,112 +1,36 @@
 import { mount, flushPromises } from '@vue/test-utils'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import App from '../src/App.vue'
-import health from '../../contracts/examples/health-success.json'
 import cities from '../../contracts/examples/cities-success.json'
 import availability from '../../contracts/examples/traffic-availability.json'
-vi.mock('../src/components/TrafficDashboard.vue', () => ({ default: { props: ['cityId', 'availability', 'view'], template: '<div data-testid="traffic-view">{{ cityId }} / {{ availability.datasetId }}</div>' } }))
-vi.mock('../src/components/PredictionPanel.vue', () => ({ default: { props: ['cityId', 'datasetId'], template: '<div data-testid="prediction-view">{{ cityId }} / {{ datasetId }}</div>' } }))
-vi.mock('../src/components/OperationsPanel.vue', () => ({ default: { template: '<div data-testid="management-view">管理登录</div>' } }))
-const wrappers: ReturnType<typeof mount>[] = []
-const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } })
-const metadata = (id: string, populated = true) => {
-  const v = structuredClone(availability); v.data.cityId = id
-  if (!populated) Object.values(v.data.datasets[0]!.levels).forEach(r => Object.assign(r, { sampleCount: 0, firstObservedAt: null, lastObservedAt: null }))
-  return v
-}
-function responses() { return vi.fn(async (path: string) => json(path === '/health' ? health : path === '/api/v1/cities' ? cities : metadata(new URL(path, 'http://localhost').searchParams.get('cityId')!, path.includes('shanghai')))) }
-const start = () => { vi.stubGlobal('scrollTo', vi.fn()); const w = mount(App); wrappers.push(w); return w }
-vi.stubGlobal('scrollTo', vi.fn())
-afterEach(() => { wrappers.splice(0).forEach(w => w.unmount()); vi.unstubAllGlobals(); vi.useRealTimers(); location.hash = '' })
-describe('workbench navigation and real metadata association', () => {
-  it('has five visible entries and defaults to populated city without requiring login', async () => {
-    const fetch = responses(); vi.stubGlobal('fetch', fetch)
-    const w = start(); await flushPromises()
-    expect(w.findAll('nav button')).toHaveLength(5)
-    expect(w.get('h1').text()).toBe('总览首页')
-    expect(w.get('[aria-label="城市选择"]').element).toHaveProperty('value', 'sample-shanghai')
-    expect(w.get('[data-testid="traffic-view"]').text()).toContain('sample-shanghai / s4-synthetic-v1')
-    expect(w.find('[data-testid="management-view"]').exists()).toBe(false)
-    expect(fetch.mock.calls.some(([path]) => path.includes('/auth/'))).toBe(false)
-    expect(w.text()).not.toContain('本地开发环境')
-  })
-  it('labels directory-only cities and dataset states, with full provenance in details', async () => {
-    vi.stubGlobal('fetch', responses()); const w = start(); await flushPromises()
-    const labels = w.findAll('[aria-label="城市选择"] option').map(o => o.text())
-    expect(labels[0]).toContain('仅目录登记 · 暂无数据')
-    expect(labels[1]).toContain('有统计数据')
-    expect(w.get('.source-badge').text()).toBe('合成演示数据')
-    expect(w.get('.data-details').text()).toContain('不表示外部授权真实性已经核实')
-    expect(w.get('.data-details').attributes('open')).toBeUndefined()
-  })
-  it('switches city and clears previous dataset association', async () => {
-    vi.stubGlobal('fetch', responses()); const w = start(); await flushPromises()
-    await w.get('[aria-label="城市选择"]').setValue('sample-beijing')
-    expect(w.get('[data-testid="selected-city"]').text()).toBe('北京')
-    expect(w.get('[data-testid="traffic-view"]').text()).toContain('sample-beijing')
-    expect(w.get('[data-testid="traffic-view"]').text()).not.toContain('sample-shanghai')
-  })
-  it('changes datasets centrally for both statistics and predictions', async () => {
-    const fetch = responses(); fetch.mockImplementation(async path => {
-      if (path.includes('availability')) {
-        const v = metadata(new URL(path, 'http://localhost').searchParams.get('cityId')!)
-        v.data.datasets.push({ ...structuredClone(v.data.datasets[0]!), datasetId: 'second-dataset' }); return json(v)
-      }
-      return json(path === '/health' ? health : cities)
-    }); vi.stubGlobal('fetch', fetch); const w = start(); await flushPromises()
-    await w.get('[aria-label="数据集选择"]').setValue('second-dataset')
-    expect(w.get('[data-testid="traffic-view"]').text()).toContain('second-dataset')
-    expect(w.get('[data-testid="prediction-view"]').text()).toContain('second-dataset')
-  })
-  it('uses hash navigation, provides management only on entry, supports deep links', async () => {
-    location.hash = '#prediction'; vi.stubGlobal('fetch', responses()); const w = start(); await flushPromises()
-    expect(w.get('h1').text()).toBe('智能预测')
-    await w.findAll('nav button')[3]!.trigger('click')
-    expect(w.find('[data-testid="management-view"]').exists()).toBe(true)
-    expect(location.hash).toBe('#management')
-  })
-  it('shows loading without claiming a healthy backend', () => {
-    vi.stubGlobal('fetch', vi.fn(() => new Promise(() => {}))); const w = start()
-    expect(w.text()).toContain('正在检查服务'); expect(w.text()).toContain('正在读取城市')
-    expect(w.find('[data-testid="traffic-view"]').exists()).toBe(false)
-  })
-  it('retains a failed metadata city as retryable rather than claiming no data', async () => {
-    const fetch = responses(); fetch.mockImplementation(async path => path.includes('availability') ? json({}, 503) : json(path === '/health' ? health : cities))
-    vi.stubGlobal('fetch', fetch); const w = start(); await flushPromises()
-    expect(w.get('[role="alert"]').text()).toContain('HTTP 503')
-    expect(w.findAll('[aria-label="城市选择"] option')[0]!.text()).toContain('范围读取失败')
-    fetch.mockImplementation(responses()); await w.get('[role="alert"] button').trigger('click'); await flushPromises()
-    expect(w.find('[role="alert"]').exists()).toBe(false)
-    expect(w.find('[data-testid="traffic-view"]').exists()).toBe(true)
-  })
-  it('removes stale analysis on failed catalog refresh and recovers', async () => {
-    const fetch = responses(); vi.stubGlobal('fetch', fetch); const w = start(); await flushPromises()
-    fetch.mockRejectedValue(new TypeError('offline')); await w.get('.topbar button').trigger('click'); await flushPromises()
-    expect(w.get('[role="alert"]').text()).toContain('无法连接服务')
-    expect(w.find('[data-testid="traffic-view"]').exists()).toBe(false)
-    fetch.mockImplementation(responses()); await w.get('[role="alert"] button').trigger('click'); await flushPromises()
-    expect(w.find('[data-testid="traffic-view"]').exists()).toBe(true)
-  })
-  it('does not equate an empty catalog with available observations', async () => {
-    vi.stubGlobal('fetch', vi.fn(async path => json(path === '/health' ? health : { ...cities, data: [] })))
-    const w = start(); await flushPromises(); expect(w.text()).toContain('暂无可选城市')
-    expect(w.find('[data-testid="traffic-view"]').exists()).toBe(false)
-  })
-  it('checks service every fifteen seconds without resetting a manual selection', async () => {
-    vi.useFakeTimers(); const fetch = responses(); vi.stubGlobal('fetch', fetch); const w = start(); await flushPromises()
-    await w.get('[aria-label="城市选择"]').setValue('sample-beijing')
-    fetch.mockRejectedValue(new TypeError('offline')); await vi.advanceTimersByTimeAsync(15000); await flushPromises()
-    expect(w.text()).toContain('服务暂不可用')
-    expect(w.get('[aria-label="城市选择"]').element).toHaveProperty('value', 'sample-beijing')
-  })
-})
+import summary from '../../contracts/examples/traffic-summary.json'
+import series from '../../contracts/examples/traffic-series.json'
+vi.mock('../src/components/TrafficChart.vue', () => ({ default:{template:'<div class="test-chart" />'} }))
+vi.mock('../src/components/TrafficDashboard.vue', () => ({ default:{props:['cityId','availability','dateWindow'],template:'<div data-testid="traffic-view">{{cityId}} / {{availability.datasetId}} / {{dateWindow.from}}</div>'} }))
+vi.mock('../src/components/PredictionPanel.vue', () => ({ default:{props:['cityId','datasetId'],template:'<div data-testid="prediction-view">{{cityId}} / {{datasetId}}</div>'} }))
+vi.mock('../src/components/OperationsPanel.vue', () => ({ default:{template:'<button data-testid="management-view" @click="$emit(\'imported\',{cityId:\'sample-shanghai\',datasetId:\'s4-synthetic-v1\'})">查看分析</button>'} }))
+const wrappers:ReturnType<typeof mount>[]=[]
+const json=(body:unknown,status=200)=>new Response(JSON.stringify(body),{status,headers:{'Content-Type':'application/json'}})
+function responses() { return vi.fn(async(path:string)=>{
+ if(path==='/api/v1/cities') return json(cities)
+ const query=new URL(path,'http://localhost').searchParams
+ if(path.includes('/availability?')) { const a=structuredClone(availability);a.data.cityId=query.get('cityId')!; if(a.data.cityId==='sample-beijing') Object.values(a.data.datasets[0]!.levels).forEach(r=>Object.assign(r,{sampleCount:0,firstObservedAt:null,lastObservedAt:null}));return json(a) }
+ const data=structuredClone(path.includes('/summary?')?summary:series);Object.assign(data.data.window,{cityId:query.get('cityId'),from:query.get('from'),to:query.get('to')});data.meta.datasetId=query.get('datasetId')!;return json(data)
+}) }
+const start=()=>{vi.stubGlobal('scrollTo',vi.fn());const w=mount(App);wrappers.push(w);return w}
+afterEach(()=>{wrappers.splice(0).forEach(w=>w.unmount());vi.unstubAllGlobals();history.replaceState(null,'','/')})
+describe('formal C shell and shared context',()=>{
+ it('has five entries and populated city as the C heading without auth or preview tools',async()=>{const fetch=responses();vi.stubGlobal('fetch',fetch);const w=start();await flushPromises();expect(w.findAll('nav button')).toHaveLength(5);expect(w.get('h1').text()).toBe('上海');expect(w.get('[data-testid="metric-speed"]').text()).toBe('36.00');expect(w.text()).toContain('交通运行趋势');expect(w.find('.c-navigation').exists()).toBe(false);expect(w.text()).not.toContain('设计预览');expect(fetch.mock.calls.some(([p])=>p.includes('/auth/'))).toBe(false)})
+ it('keeps source visible and long metadata folded, distinguishes zero-observation registration',async()=>{vi.stubGlobal('fetch',responses());const w=start();await flushPromises();expect(w.get('.product-source').text()).toBe('合成演示数据');expect(w.get('.c-provenance details').attributes('open')).toBeUndefined();await w.get('[aria-label="城市选择"]').setValue('sample-beijing');await flushPromises();expect(w.text()).toContain('暂无可分析的观测范围');expect(w.find('[data-testid="metric-speed"]').exists()).toBe(false)})
+ it('shares selected dates and city across analysis, prediction and management',async()=>{vi.stubGlobal('fetch',responses());const w=start();await flushPromises();await w.get('[aria-label="起始日期"]').setValue('2026-10-14');await flushPromises();await w.findAll('nav button')[1]!.trigger('click');expect(w.get('[data-testid="traffic-view"]').text()).toContain('sample-shanghai / s4-synthetic-v1 / 2026-10-14');await w.findAll('nav button')[2]!.trigger('click');expect(w.get('[data-testid="prediction-view"]').text()).toContain('sample-shanghai / s4-synthetic-v1');expect(w.text()).toContain('不采用统计页的日期筛选');await w.findAll('nav button')[3]!.trigger('click');expect(w.get('[aria-label="城市选择"]').element).toHaveProperty('value','sample-shanghai')})
+ it('validates dataset ownership on city changes',async()=>{const fetch=responses();const base=fetch.getMockImplementation()!;fetch.mockImplementation(async p=>{const r=await base(p);if(p.includes('availability')){const a=await r.json();a.data.defaultDatasetId=a.data.cityId+'-data';a.data.datasets[0].datasetId=a.data.defaultDatasetId;return json(a)}return r});vi.stubGlobal('fetch',fetch);const w=start();await flushPromises();await w.get('[aria-label="城市选择"]').setValue('sample-beijing');await flushPromises();expect(w.get('[aria-label="数据集选择"]').element).toHaveProperty('value','sample-beijing-data');expect(location.search).toContain('dataset=sample-beijing-data')})
+ it('switches datasets for both statistics and prediction',async()=>{const fetch=responses(),base=fetch.getMockImplementation()!;fetch.mockImplementation(async p=>{const r=await base(p);if(p.includes('availability')){const a=await r.json();a.data.datasets.push({...a.data.datasets[0],datasetId:'second-dataset'});return json(a)}return r});vi.stubGlobal('fetch',fetch);const w=start();await flushPromises();await w.get('[aria-label="数据集选择"]').setValue('second-dataset');await flushPromises();expect(location.search).toContain('second-dataset');await w.findAll('nav button')[2]!.trigger('click');expect(w.get('[data-testid="prediction-view"]').text()).toContain('second-dataset')})
+ it('clears stale success when catalog refresh fails and recovers',async()=>{const fetch=responses();vi.stubGlobal('fetch',fetch);const w=start();await flushPromises();fetch.mockRejectedValue(new TypeError('offline'));await w.get('.shared-context button').trigger('click');await flushPromises();expect(w.get('[role="alert"]').text()).toContain('无法连接服务');expect(w.find('[data-testid="metric-speed"]').exists()).toBe(false);fetch.mockImplementation(responses());await w.get('[role="alert"] button').trigger('click');await flushPromises();expect(w.find('[role="alert"]').exists()).toBe(false);expect(w.find('[data-testid="metric-speed"]').exists()).toBe(true)})
+ it('keeps metadata failure retryable instead of calling it zero data',async()=>{const fetch=responses();fetch.mockImplementation(async p=>p.includes('availability')?json({},503):json(cities));vi.stubGlobal('fetch',fetch);const w=start();await flushPromises();expect(w.get('[role="alert"]').text()).toContain('HTTP 503');expect(w.text()).not.toContain('区域观测 0 条')})
+ it('shows actual loading and distinguishes an empty catalog',async()=>{vi.stubGlobal('fetch',vi.fn(()=>new Promise(()=>{})));const w=start();await flushPromises();expect(w.text()).toContain('正在读取城市');expect(w.text()).not.toContain('服务正常');w.unmount();vi.stubGlobal('fetch',vi.fn(async()=>json({...cities,data:[]})));const empty=start();await flushPromises();expect(empty.text()).toContain('暂无可选城市');expect(empty.find('[data-testid="metric-speed"]').exists()).toBe(false)})
+ it('recovers invalid URL conditions with an explanation and canonical URL',async()=>{history.replaceState(null,'','/?city=missing&dataset=wrong&from=2026-02-30&to=garbage#traffic');vi.stubGlobal('fetch',responses());const w=start();await flushPromises();expect(w.get('.context-notice').text()).toContain('已恢复');expect(location.search).not.toContain('missing');expect(w.get('[data-testid="traffic-view"]').text()).toContain('sample-shanghai')})
+ it('restores URL filters on history navigation without resetting them to latest',async()=>{vi.stubGlobal('fetch',responses());const w=start();await flushPromises();history.replaceState(null,'','/?city=sample-shanghai&dataset=s4-synthetic-v1&from=2026-10-13&to=2026-10-17#traffic');window.dispatchEvent(new PopStateEvent('popstate'));await flushPromises();expect(w.get('[data-testid="traffic-view"]').text()).toContain('2026-10-13')})
+ it('updates imported context and actual range only when View analysis is clicked',async()=>{location.hash='#management';vi.stubGlobal('fetch',responses());const w=start();await flushPromises();await w.get('[data-testid="management-view"]').trigger('click');await flushPromises();expect(location.hash).toBe('#traffic');expect(w.get('[data-testid="traffic-view"]').text()).toContain('sample-shanghai / s4-synthetic-v1 / 2026-10-15')})
+ it('keeps the original compact prediction alongside traffic in screen mode',async()=>{vi.stubGlobal('fetch',responses());const w=start();await flushPromises();await w.findAll('nav button')[4]!.trigger('click');expect(w.find('[data-testid="traffic-view"]').exists()).toBe(true);expect(w.find('[data-testid="prediction-view"]').exists()).toBe(true);expect(w.classes()).toContain('screen-mode');expect(w.text()).toContain('返回总览')})
 
-it('does not query analysis for directory source types even when raw metadata has rows', async () => {
-  const fetch = responses(); fetch.mockImplementation(async path => {
-    if (path.includes('availability')) { const a = metadata(new URL(path, 'http://localhost').searchParams.get('cityId')!); a.data.datasets[0]!.sourceType = 'forecast'; return json(a) }
-    return json(path === '/health' ? health : cities)
-  }); vi.stubGlobal('fetch', fetch); const w = start(); await flushPromises()
-  expect(w.text()).toContain('仅作目录登记')
-  expect(w.find('[data-testid="traffic-view"]').exists()).toBe(false)
-  expect(w.find('[data-testid="prediction-view"]').exists()).toBe(false)
 })

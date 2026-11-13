@@ -6,7 +6,9 @@ import type { TrafficFilter, TrafficResponse } from '../types/traffic'
 import TrafficChart from './TrafficChart.vue'
 import { recentWindow, type DatasetAvailability } from '../api/availability'
 
-const props = defineProps<{ cityId: string; cityName: string; availability: DatasetAvailability; view: 'overview' | 'analysis' | 'screen' }>()
+const props = defineProps<{ cityId: string; cityName: string; availability: DatasetAvailability; view: 'overview' | 'analysis' | 'screen'; dateWindow?: { from:string; to:string } }>()
+const emit = defineEmits<{ windowChanged: [value: {from:string;to:string}] }>()
+function datesChanged() { emit('windowChanged', {from:from.value,to:to.value}) }
 const from = ref(''), to = ref(''), granularity = ref('day')
 const windowAvailable = computed(() => recentWindow(props.availability))
 const region = ref(''), search = ref(''), page = ref(1), pageSize = ref(10)
@@ -82,11 +84,13 @@ async function load() {
   } finally { if (current === version) busy.value = false }
 }
 function selectRegion(id: string) { region.value = region.value === id ? '' : id; page.value = 1 }
-function latestWindow() {
+function latestWindow(notify = false) {
   const w = recentWindow(props.availability)
   from.value = w?.from ?? ''; to.value = w?.to ?? ''; page.value = 1
+  if(notify) datesChanged()
 }
-watch(() => [props.cityId, props.availability.datasetId], () => { region.value = ''; search.value = ''; latestWindow() }, { immediate: true })
+watch(() => [props.cityId, props.availability.datasetId], () => { region.value = ''; search.value = ''; latestWindow(); if(props.dateWindow) { from.value=props.dateWindow.from; to.value=props.dateWindow.to } }, { immediate: true })
+watch(() => props.dateWindow, value => { if(value) { from.value=value.from; to.value=value.to } }, {deep:true})
 watch([from, to, granularity, region, search, pageSize], () => { page.value = 1 })
 watch([() => props.cityId, () => props.availability.datasetId, from, to, granularity, region, search, page, pageSize], () => { void load() }, { immediate: true })
 onUnmounted(() => { version++ })
@@ -97,11 +101,11 @@ onUnmounted(() => { version++ })
     <div class="analysis-header"><div><p class="analysis-kicker">TRAFFIC OBSERVATIONS</p><h2>{{ cityName }}<span>交通态势</span></h2></div><span class="live-pill">{{ availability.sourceType === 'synthetic_test' ? '合成演示数据' : '登记观测数据' }}</span></div>
     <div v-if="!windowAvailable" class="state-box" data-testid="traffic-empty">此城市及数据集暂无交通观测。城市目录登记不代表已有统计数据。</div>
     <details v-if="windowAvailable" class="traffic-filter-disclosure" :open="view !== 'screen'"><summary v-if="view === 'screen'">调整统计时段</summary><form class="traffic-filters" @submit.prevent="load">
-      <label>开始日期 · UTC<input v-model="from" aria-label="开始日期 UTC" type="date" min="2000-01-01" max="2099-12-31" required></label>
-      <label>结束日期 · 不含当日<input v-model="to" aria-label="结束日期 UTC" type="date" min="2000-01-01" max="2099-12-31" required></label>
+      <label>开始日期 · UTC<input v-model="from" aria-label="开始日期 UTC" @change="datesChanged" type="date" min="2000-01-01" max="2099-12-31" required></label>
+      <label>结束日期 · 不含当日<input v-model="to" aria-label="结束日期 UTC" @change="datesChanged" type="date" min="2000-01-01" max="2099-12-31" required></label>
       <label>趋势粒度<select v-model="granularity" aria-label="趋势粒度"><option value="day">按天</option><option value="hour">按小时 · 最长 31 天</option></select></label>
       <button type="submit" class="primary-action" :disabled="busy">{{ busy ? '读取中…' : '刷新分析' }}</button>
-      <button type="button" class="fixture-action" @click="latestWindow">最近有效时段</button>
+      <button type="button" class="fixture-action" @click="latestWindow(true)">最近有效时段</button>
     </form></details>
     <p v-if="windowAvailable" class="window-caption">{{ from }} → {{ to }}（结束当日不含，UTC）· 调整日期自动刷新<span v-if="view === 'analysis'"> · 区域选择仅筛选道路排名</span></p>
     <div v-if="busy" class="traffic-state" role="status">正在读取 MySQL 交通统计…</div>
