@@ -48,6 +48,7 @@ public class Operations {
         try { Files.deleteIfExists(path); } catch(Exception e) { throw new OperationFailure(503,"CLEANUP_FAILED"); }
     }
     public Object upload(MultipartFile file, HttpServletRequest req) {
+        final String actor=ManagementActorFilter.require(req);
         String id=UUID.randomUUID().toString(); Path directory=dir(id); boolean retained=false;
         String ext="";
         try {
@@ -67,13 +68,13 @@ public class Operations {
             final String extension=ext;
             tx.executeWithoutResult(s -> {
                 jdbc.update("INSERT INTO managed_import(id,extension,input_sha256,proposal,created_by) VALUES(?,?,?,?,?)",
-                    id,extension,proposal.path("file").path("sha256").asText(),proposal.toString(),req.getRemoteUser());
-                audit.record(req.getRemoteUser(),"UPLOAD",id,"SUCCESS",req);
+                    id,extension,proposal.path("file").path("sha256").asText(),proposal.toString(),actor);
+                audit.record(actor,"UPLOAD",id,"SUCCESS",req);
             });
             retained=true;
             return Map.of("id",id,"displayName",name,"proposal",proposal);
-        } catch(OperationFailure e) { audit.record(req.getRemoteUser(),"UPLOAD",id,e.code,req); throw e; }
-        catch(Exception e) { audit.record(req.getRemoteUser(),"UPLOAD",id,"UPLOAD_FAILED",req); throw new OperationFailure(503,"UPLOAD_FAILED"); }
+        } catch(OperationFailure e) { audit.record(actor,"UPLOAD",id,e.code,req); throw e; }
+        catch(Exception e) { audit.record(actor,"UPLOAD",id,"UPLOAD_FAILED",req); throw new OperationFailure(503,"UPLOAD_FAILED"); }
         finally {
             if (!retained && Files.exists(directory,LinkOption.NOFOLLOW_LINKS)) {
                 erase(directory.resolve("input."+ext)); erase(directory);
@@ -81,24 +82,26 @@ public class Operations {
         }
     }
     public Object confirm(String id, JsonNode body, HttpServletRequest req) {
+        final String actor=ManagementActorFilter.require(req);
         Map<String,Object> record=row(id);
         if (body==null || body.size()!=2 || !body.has("review") || !body.has("acknowledgement")) throw new OperationFailure(400,"INVALID_CONFIRMATION");
         try {
             JsonNode config=worker.run(Map.of("action","confirm","file",dir(id).resolve("input."+record.get("extension")).toString(),
-                "proposal",json(record.get("proposal")),"review",body.get("review"),"actor",req.getRemoteUser(),
+                "proposal",json(record.get("proposal")),"review",body.get("review"),"actor",actor,
                 "acknowledgement",body.path("acknowledgement").asText()),dir(id));
             tx.executeWithoutResult(s -> {
                 int changed=jdbc.update("UPDATE managed_import SET configuration=?,configuration_sha256=?,confirmed_by=?,confirmed_at=UTC_TIMESTAMP(3) WHERE id=? AND configuration IS NULL",
-                    config.toString(),config.path("configurationSha256").asText(),req.getRemoteUser(),id);
+                    config.toString(),config.path("configurationSha256").asText(),actor,id);
                 if(changed!=1) throw new OperationFailure(409,"ALREADY_CONFIRMED");
-                audit.record(req.getRemoteUser(),"CONFIRM",id,"SUCCESS",req);
+                audit.record(actor,"CONFIRM",id,"SUCCESS",req);
             });
-            return Map.of("id",id,"configurationSha256",config.path("configurationSha256").asText(),"confirmedBy",req.getRemoteUser(),"quality",config.path("quality"));
-        } catch(OperationFailure e) { audit.record(req.getRemoteUser(),"CONFIRM",id,e.code,req); throw e; }
+            return Map.of("id",id,"configurationSha256",config.path("configurationSha256").asText(),"confirmedBy",actor,"quality",config.path("quality"));
+        } catch(OperationFailure e) { audit.record(actor,"CONFIRM",id,e.code,req); throw e; }
     }
     public Object execute(String id, boolean retry, HttpServletRequest req) {
+        final String actor=ManagementActorFilter.require(req);
         Map<String,Object> record=row(id);
-        if(record.get("configuration")==null) { audit.record(req.getRemoteUser(),"IMPORT",id,"UNCONFIRMED",req); throw new OperationFailure(409,"UNCONFIRMED"); }
+        if(record.get("configuration")==null) { audit.record(actor,"IMPORT",id,"UNCONFIRMED",req); throw new OperationFailure(409,"UNCONFIRMED"); }
         boolean cityMode=json(record.get("configuration")).path("mode").asText().equals("city-upload-v1");
         if (cityMode && json(record.get("configuration")).path("quality").path("status").asText().equals("REJECTED")) throw new OperationFailure(422,"QUALITY_REJECTED");
         String job=UUID.randomUUID().toString();
@@ -112,14 +115,14 @@ public class Operations {
         try {
             tx.executeWithoutResult(s -> {
                 if(retry) {
-                    if(jdbc.update("UPDATE managed_job SET status='RUNNING',attempts=attempts+1,operated_by=?,error_code=NULL,updated_at=UTC_TIMESTAMP(3) WHERE id=? AND status='FAILED' AND attempts<3",req.getRemoteUser(),jobId)!=1)
+                    if(jdbc.update("UPDATE managed_job SET status='RUNNING',attempts=attempts+1,operated_by=?,error_code=NULL,updated_at=UTC_TIMESTAMP(3) WHERE id=? AND status='FAILED' AND attempts<3",actor,jobId)!=1)
                         throw new OperationFailure(409,"NOT_RETRYABLE");
                 } else jdbc.update("INSERT INTO managed_job(id,import_id,status,operated_by,input_sha256,mapping_sha256) VALUES(?,?,'RUNNING',?,?,?)",
-                        jobId,id,req.getRemoteUser(),record.get("input_sha256"),record.get("configuration_sha256"));
-                audit.record(req.getRemoteUser(),retry?"RETRY":"IMPORT",jobId,"RUNNING",req);
+                        jobId,id,actor,record.get("input_sha256"),record.get("configuration_sha256"));
+                audit.record(actor,retry?"RETRY":"IMPORT",jobId,"RUNNING",req);
             });
-        } catch(org.springframework.dao.DuplicateKeyException e) { audit.record(req.getRemoteUser(),"IMPORT",id,"DUPLICATE",req); throw new OperationFailure(409,"ALREADY_STARTED"); }
-        catch(OperationFailure e) { audit.record(req.getRemoteUser(),"RETRY",jobId,e.code,req); throw e; }
+        } catch(org.springframework.dao.DuplicateKeyException e) { audit.record(actor,"IMPORT",id,"DUPLICATE",req); throw new OperationFailure(409,"ALREADY_STARTED"); }
+        catch(OperationFailure e) { audit.record(actor,"RETRY",jobId,e.code,req); throw e; }
         Path output=dir(id).resolve("normalized.json");
         try {
             erase(output);
@@ -129,7 +132,7 @@ public class Operations {
             tx.executeWithoutResult(s -> {
                 jdbc.update("UPDATE managed_job SET status='SUCCEEDED',output_sha256=?,quality=?,updated_at=UTC_TIMESTAMP(3) WHERE id=? AND status='RUNNING'",
                     result.path("outputSha256").asText(),result.path("quality").toString(),jobId);
-                audit.record(req.getRemoteUser(),"IMPORT_FINISHED",jobId,"SUCCEEDED",req);
+                audit.record(actor,"IMPORT_FINISHED",jobId,"SUCCEEDED",req);
             });
             var response=new LinkedHashMap<String,Object>();
             response.put("jobId",jobId); response.put("status","SUCCEEDED"); response.put("outputSha256",result.path("outputSha256").asText()); response.put("quality",result.path("quality"));
@@ -140,7 +143,7 @@ public class Operations {
             String code=e instanceof OperationFailure f ? f.code : "IMPORT_FAILED";
             tx.executeWithoutResult(s -> {
                 jdbc.update("UPDATE managed_job SET status='FAILED',error_code=?,updated_at=UTC_TIMESTAMP(3) WHERE id=?",code,jobId);
-                audit.record(req.getRemoteUser(),"IMPORT_FINISHED",jobId,code,req);
+                audit.record(actor,"IMPORT_FINISHED",jobId,code,req);
             });
             throw e instanceof OperationFailure f ? f : new OperationFailure(503,"IMPORT_FAILED");
         }

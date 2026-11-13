@@ -82,6 +82,7 @@ public class CityForecasts implements ApplicationRunner {
         return worker.run(input("city_check",city,dataset,ids),root,true);
     }
     public Object start(JsonNode body,HttpServletRequest req) {
+        final String actor=ManagementActorFilter.require(req);
         recover();
         if(body==null || body.size()!=2 || !body.has("cityId") || !body.has("datasetId")) throw new OperationFailure(400,"INVALID_TARGET");
         String city=body.path("cityId").asText(), dataset=body.path("datasetId").asText();
@@ -95,8 +96,8 @@ public class CityForecasts implements ApplicationRunner {
         try {
             tx.executeWithoutResult(s -> {
                 jdbc.update("INSERT INTO city_forecast_task(id,city_id,dataset_id,request_sha256,active_scope,status,operated_by,import_ids) VALUES(?,?,?,?,?,'WAITING',?,?)",
-                    id,city,dataset,fingerprint,scope,req.getRemoteUser(),mapper.valueToTree(ids).toString());
-                audit.record(req.getRemoteUser(),"FORECAST",id,"WAITING",req);
+                    id,city,dataset,fingerprint,scope,actor,mapper.valueToTree(ids).toString());
+                audit.record(actor,"FORECAST",id,"WAITING",req);
             });
         } catch(org.springframework.dao.DuplicateKeyException e) {
             var winner=jdbc.queryForList("SELECT id FROM city_forecast_task WHERE request_sha256=? OR active_scope=?",fingerprint,scope);
@@ -132,13 +133,14 @@ public class CityForecasts implements ApplicationRunner {
         });
     }
     public Object retry(String id,HttpServletRequest req) {
+        final String actor=ManagementActorFilter.require(req);
         recover();
         var row=task(id); String city=row.get("city_id").toString(),dataset=row.get("dataset_id").toString();
         List<String> ids=new ArrayList<>(); json(row.get("import_ids")).forEach(n->ids.add(n.asText()));
         try {
             tx.executeWithoutResult(s -> {
-                if(jdbc.update("UPDATE city_forecast_task SET status='WAITING',active_scope=?,operated_by=?,error_code=NULL,updated_at=UTC_TIMESTAMP(3) WHERE id=? AND status='FAILED'",hash(city+"/"+dataset),req.getRemoteUser(),id)!=1) throw new OperationFailure(409,"NOT_RETRYABLE");
-                audit.record(req.getRemoteUser(),"FORECAST_RETRY",id,"WAITING",req);
+                if(jdbc.update("UPDATE city_forecast_task SET status='WAITING',active_scope=?,operated_by=?,error_code=NULL,updated_at=UTC_TIMESTAMP(3) WHERE id=? AND status='FAILED'",hash(city+"/"+dataset),actor,id)!=1) throw new OperationFailure(409,"NOT_RETRYABLE");
+                audit.record(actor,"FORECAST_RETRY",id,"WAITING",req);
             });
         } catch(org.springframework.dao.DuplicateKeyException e) { throw new OperationFailure(409,"ALREADY_STARTED"); }
         enqueue(id,city,dataset,ids); return task(id);

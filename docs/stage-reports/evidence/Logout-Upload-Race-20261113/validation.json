@@ -1,0 +1,96 @@
+{
+  "finalBackendTests": {
+    "tests": 149,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "attempts": [
+    {
+      "attempt": "baseline",
+      "exitCode": 1,
+      "newSchema": "s3test_6fc1fb4ef76d4d338731cd6a5ec909b4",
+      "test": "LogoutUploadRaceIntegrationTest#inFlightUploadKeepsAuthorizedActorAcrossLogout",
+      "privateRoot": "D:\\WindXingyu\\Code\\urban-commute-analysis\\data\\private\\logout-race-61239e17fbaa40448cdff3c3582e1544"
+    },
+    {
+      "attempt": "fixed-01",
+      "exitCode": 1,
+      "newSchema": "s3test_bc927180609b43d280624919f55ec7bd",
+      "test": "LogoutUploadRaceIntegrationTest,ManagementActorFilterTest",
+      "privateRoot": "D:\\WindXingyu\\Code\\urban-commute-analysis\\data\\private\\logout-race-7978d47df35f4970ac6d996305c2c1e8"
+    },
+    {
+      "attempt": "fixed-02",
+      "exitCode": 0,
+      "newSchema": "s3test_db6a0b0b6b214571accbd3a932593c39",
+      "test": "*",
+      "privateRoot": "D:\\WindXingyu\\Code\\urban-commute-analysis\\data\\private\\logout-race-d04f6616b88f44df9ab0b83b6b7757e8"
+    },
+    {
+      "attempt": "final",
+      "exitCode": 0,
+      "newSchema": "s3test_64c9e7b1f5ed47dd96745dea5689a758",
+      "test": "*",
+      "privateRoot": "D:\\WindXingyu\\Code\\urban-commute-analysis\\data\\private\\logout-race-207ff559b5a14bf89cf3e1afa88b8d2b"
+    }
+  ],
+  "jarSha256": "4a2cc137c8fb0d1e70dccef72ad66fd9403ecc6bf72d8aecd6150b26bc7794cb",
+  "security": {
+    "passed": true,
+    "httpCases": 495,
+    "concurrentStatuses": [
+      200,
+      409
+    ],
+    "originalData": "synthetic_test",
+    "privateRawExcluded": true,
+    "filesystemChecks": true,
+    "databaseChecks": true,
+    "browserChecks": true
+  },
+  "product": {
+    "newScopedSchema": true,
+    "demoDataModified": false,
+    "schema": "s3test_945cd34fe6474d4b91c4d7850865512b",
+    "apiPort": 50322,
+    "webPort": 50323,
+    "passed": true,
+    "fixedStorageNames": true,
+    "retainedUploadCount": 7,
+    "temporaryMultipartCount": 0,
+    "cityCounts": [
+      {
+        "city_id": "demo-alpha",
+        "dataset_id": "demo-alpha-v1",
+        "observations": 4368
+      },
+      {
+        "city_id": "demo-beta",
+        "dataset_id": "demo-beta-v1",
+        "observations": 4368
+      }
+    ],
+    "ownedProcessesStopped": true
+  },
+  "sourceSha256": {
+    "backend/src/main/java/com/urbancommute/security/AdapterWorker.java": "5da65da0627dc30c03cec0141e01ff0dce951dd7ae15e018b68bc351d70f3816",
+    "backend/src/main/java/com/urbancommute/security/Audit.java": "44974fc3d0d77e4242b4c9a3892f341335bea20a3910b57a2e78126faf8cbb3a",
+    "backend/src/main/java/com/urbancommute/security/AuthController.java": "088e6c69950d733f98b1abff7aba2f4f15fd5223abc9cd3d5618ed29098e444f",
+    "backend/src/main/java/com/urbancommute/security/CityForecastController.java": "1b85d978777176bd2f4a87f108916832c0c08536573f3599ff635789c04a0e0c",
+    "backend/src/main/java/com/urbancommute/security/CityForecasts.java": "bc60df4066e7034bd5da3881fb783c2b8539fc85fa7d2cce422cd77f27b43cb4",
+    "backend/src/main/java/com/urbancommute/security/DemoRegistration.java": "c668cc86a2937ee2960155cb6242456e54b69e3fbfa683d0e1a7db028f07eb43",
+    "backend/src/main/java/com/urbancommute/security/ManagementActorFilter.java": "bdf85bcafcbd25bf80b28e6dca4e14243498774c8fe57790a7920b97847c7680",
+    "backend/src/main/java/com/urbancommute/security/OperationFailure.java": "784b77b00c2cca936bf62c726ec68e6c976b7fd3e09ebeb0b1305f715874a78b",
+    "backend/src/main/java/com/urbancommute/security/Operations.java": "6b0ae92d171d46f189dd303ecce85b2368a8c8f3422b75b64f64176b0e9b298b",
+    "backend/src/main/java/com/urbancommute/security/OperationsController.java": "c0feff8adb137d40dc1f9ce6070fc8eab1ec3e5788fe68096824c59a2136bbb3",
+    "backend/src/main/java/com/urbancommute/security/SecurityConfig.java": "32b2d826caf5b328739a46d0695b9f115c8df085aaee2230a524ab8dab18836d",
+    "backend/src/main/java/com/urbancommute/security/UploadFilename.java": "51f90ce45f744f82913b2c60110d5dcc8a72847725717ab8439c942d93d32977",
+    "backend/src/main/java/com/urbancommute/security/UserProvisioning.java": "322db23244efc6ade61a7d4a1d7bef25ad8dba3593173961991e20b53d494423",
+    "backend/src/main/java/com/urbancommute/web/ApiExceptionHandler.java": "eb70a1baf832843bfe1378870fe9e8f78bde6ee3649c870dfc3b816ef45c59d8",
+    "scripts/run_logout_upload_regression.py": "4c1f6f48528b99d5648f3a9474a4e9f1c6101405767e9d627216783fdf6130ed",
+    "backend/src/test/java/com/urbancommute/LogoutUploadRaceIntegrationTest.java": "f66e2a4058442e9dd205fec91259b0c71c1bd057ff41365e29e332e4192406e0",
+    "backend/src/test/java/com/urbancommute/security/ManagementActorFilterTest.java": "3a37a0a9e06a45b998d0e44035c6479b998ec928c27012ed0bb14cfc04c31f60"
+  },
+  "sourceHashNormalization": "LF line endings"
+}

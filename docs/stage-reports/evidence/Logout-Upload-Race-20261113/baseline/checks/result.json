@@ -1,0 +1,6 @@
+{
+  "exitCode": 1,
+  "newSchema": "s3test_6fc1fb4ef76d4d338731cd6a5ec909b4",
+  "test": "LogoutUploadRaceIntegrationTest#inFlightUploadKeepsAuthorizedActorAcrossLogout",
+  "privateRoot": "D:\\WindXingyu\\Code\\urban-commute-analysis\\data\\private\\logout-race-61239e17fbaa40448cdff3c3582e1544"
+}

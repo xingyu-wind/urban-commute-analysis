@@ -1,0 +1,555 @@
+NOTE: Picked up JDK_JAVA_OPTIONS: -Djdk.net.unixdomain.tmpdir=D:\WindXingyu\Temp\java-unixdomain
+[INFO] Scanning for projects...
+[INFO]
+[INFO] ---------------< com.urbancommute:urban-commute-backend >---------------
+[INFO] Building urban-commute-backend 0.1.0-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO]
+[INFO] --- resources:3.3.1:resources (default-resources) @ urban-commute-backend ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 7 resources from ..\database\migrations to target\classes\db\migration
+[INFO]
+[INFO] --- compiler:3.14.1:compile (default-compile) @ urban-commute-backend ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO]
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ urban-commute-backend ---
+[INFO] skip non existing resourceDirectory D:\WindXingyu\Code\urban-commute-analysis\backend\src\test\resources
+[INFO]
+[INFO] --- compiler:3.14.1:testCompile (default-testCompile) @ urban-commute-backend ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 11 source files with javac [debug parameters release 21] to target\test-classes
+[INFO] /D:/WindXingyu/Code/urban-commute-analysis/backend/src/test/java/com/urbancommute/ApiIntegrationTest.java: D:\WindXingyu\Code\urban-commute-analysis\backend\src\test\java\com\urbancommute\ApiIntegrationTest.java使用或覆盖了已过时的 API。
+[INFO] /D:/WindXingyu/Code/urban-commute-analysis/backend/src/test/java/com/urbancommute/ApiIntegrationTest.java: 有关详细信息, 请使用 -Xlint:deprecation 重新编译。
+[INFO]
+[INFO] --- surefire:3.5.6:test (default-test) @ urban-commute-backend ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO]
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+NOTE: Picked up JDK_JAVA_OPTIONS: -Djdk.net.unixdomain.tmpdir=D:\WindXingyu\Temp\java-unixdomain
+[INFO] Running com.urbancommute.ApiIntegrationTest
+15:47:26.690 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [com.urbancommute.ApiIntegrationTest]: ApiIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+15:47:26.953 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.urbancommute.UrbanCommuteApplication for test class com.urbancommute.ApiIntegrationTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::               (v3.5.16)
+
+2026-11-13T15:47:27.802+08:00  INFO 26292 --- [urban-commute-backend] [           main] com.urbancommute.ApiIntegrationTest      : Starting ApiIntegrationTest using Java 21.0.12.1 with PID 26292 (started by WindXingyu in D:\WindXingyu\Code\urban-commute-analysis\backend)
+2026-11-13T15:47:27.806+08:00  INFO 26292 --- [urban-commute-backend] [           main] com.urbancommute.ApiIntegrationTest      : No active profile set, falling back to 1 default profile: "default"
+2026-11-13T15:47:31.544+08:00  INFO 26292 --- [urban-commute-backend] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 0 (http)
+2026-11-13T15:47:31.590+08:00  INFO 26292 --- [urban-commute-backend] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-11-13T15:47:31.591+08:00  INFO 26292 --- [urban-commute-backend] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.55]
+2026-11-13T15:47:31.826+08:00  INFO 26292 --- [urban-commute-backend] [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-11-13T15:47:31.829+08:00  INFO 26292 --- [urban-commute-backend] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 3975 ms
+2026-11-13T15:47:32.662+08:00  INFO 26292 --- [urban-commute-backend] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-11-13T15:47:33.377+08:00  INFO 26292 --- [urban-commute-backend] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@36cfe107
+2026-11-13T15:47:33.381+08:00  INFO 26292 --- [urban-commute-backend] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-11-13T15:47:33.497+08:00  INFO 26292 --- [urban-commute-backend] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:mysql://127.0.0.1:54521/s3test_64c9e7b1f5ed47dd96745dea5689a758?connectionTimeZone=UTC (MySQL 8.4)
+2026-11-13T15:47:33.949+08:00  INFO 26292 --- [urban-commute-backend] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table `s3test_64c9e7b1f5ed47dd96745dea5689a758`.`flyway_schema_history` does not exist yet
+2026-11-13T15:47:33.962+08:00  INFO 26292 --- [urban-commute-backend] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 7 migrations (execution time 00:00.103s)
+2026-11-13T15:47:34.026+08:00  INFO 26292 --- [urban-commute-backend] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table `s3test_64c9e7b1f5ed47dd96745dea5689a758`.`flyway_schema_history` ...
+2026-11-13T15:47:34.237+08:00  INFO 26292 --- [urban-commute-backend] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema `s3test_64c9e7b1f5ed47dd96745dea5689a758`: << Empty Schema >>
+2026-11-13T15:47:34.287+08:00  INFO 26292 --- [urban-commute-backend] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `s3test_64c9e7b1f5ed47dd96745dea5689a758` to version "1 - commute core"
+2026-11-13T15:47:34.717+08:00  INFO 26292 --- [urban-commute-backend] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 1 migration to schema `s3test_64c9e7b1f5ed47dd96745dea5689a758`, now at version v1 (execution time 00:00.369s)
+2026-11-13T15:47:34.734+08:00  INFO 26292 --- [urban-commute-backend] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:mysql://127.0.0.1:54521/s3test_64c9e7b1f5ed47dd96745dea5689a758?connectionTimeZone=UTC (MySQL 8.4)
+2026-11-13T15:47:34.810+08:00  INFO 26292 --- [urban-commute-backend] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 7 migrations (execution time 00:00.033s)
+2026-11-13T15:47:34.830+08:00  INFO 26292 --- [urban-commute-backend] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema `s3test_64c9e7b1f5ed47dd96745dea5689a758`: 1
+2026-11-13T15:47:34.845+08:00  INFO 26292 --- [urban-commute-backend] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `s3test_64c9e7b1f5ed47dd96745dea5689a758` to version "2 - strengthen core constraints"
+2026-11-13T15:47:35.116+08:00  WARN 26292 --- [urban-commute-backend] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : DB: 'BINARY expr' is deprecated and will be removed in a future release. Please use CAST instead (SQL State: HY000 - Error Code: 1287)
+2026-11-13T15:47:35.117+08:00  WARN 26292 --- [urban-commute-backend] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : DB: 'BINARY expr' is deprecated and will be removed in a future release. Please use CAST instead (SQL State: HY000 - Error Code: 1287)
+2026-11-13T15:47:35.280+08:00  WARN 26292 --- [urban-commute-backend] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : DB: 'BINARY expr' is deprecated and will be removed in a future release. Please use CAST instead (SQL State: HY000 - Error Code: 1287)
+2026-11-13T15:47:35.380+08:00  WARN 26292 --- [urban-commute-backend] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : DB: 'BINARY expr' is deprecated and will be removed in a future release. Please use CAST instead (SQL State: HY000 - Error Code: 1287)
+2026-11-13T15:47:35.381+08:00  WARN 26292 --- [urban-commute-backend] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : DB: 'BINARY expr' is deprecated and will be removed in a future release. Please use CAST instead (SQL State: HY000 - Error Code: 1287)
+2026-11-13T15:47:35.428+08:00  INFO 26292 --- [urban-commute-backend] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `s3test_64c9e7b1f5ed47dd96745dea5689a758` to version "3 - etl audit"
+2026-11-13T15:47:35.763+08:00  INFO 26292 --- [urban-commute-backend] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `s3test_64c9e7b1f5ed47dd96745dea5689a758` to version "4 - warehouse publication"
+2026-11-13T15:47:36.027+08:00  INFO 26292 --- [urban-commute-backend] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `s3test_64c9e7b1f5ed47dd96745dea5689a758` to version "5 - prediction publication"
+2026-11-13T15:47:36.372+08:00  INFO 26292 --- [urban-commute-backend] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `s3test_64c9e7b1f5ed47dd96745dea5689a758` to version "6 - security operations"
+2026-11-13T15:47:36.554+08:00  INFO 26292 --- [urban-commute-backend] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `s3test_64c9e7b1f5ed47dd96745dea5689a758` to version "7 - city forecast tasks"
+2026-11-13T15:47:36.642+08:00  INFO 26292 --- [urban-commute-backend] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 6 migrations to schema `s3test_64c9e7b1f5ed47dd96745dea5689a758`, now at version v7 (execution time 00:01.542s)
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+WARNING: A Java agent has been loaded dynamically (C:\Users\WindXingyu\.m2\repository\net\bytebuddy\byte-buddy-agent\1.17.8\byte-buddy-agent-1.17.8.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+2026-11-13T15:47:39.683+08:00  INFO 26292 --- [urban-commute-backend] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name users
+2026-11-13T15:47:42.068+08:00  INFO 26292 --- [urban-commute-backend] [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring TestDispatcherServlet ''
+2026-11-13T15:47:42.069+08:00  INFO 26292 --- [urban-commute-backend] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-11-13T15:47:42.073+08:00  INFO 26292 --- [urban-commute-backend] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 3 ms
+2026-11-13T15:47:42.498+08:00  INFO 26292 --- [urban-commute-backend] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 63443 (http) with context path '/'
+2026-11-13T15:47:42.520+08:00  INFO 26292 --- [urban-commute-backend] [           main] com.urbancommute.ApiIntegrationTest      : Started ApiIntegrationTest in 15.336 seconds (process running for 17.687)
+2026-11-13T15:47:43.586+08:00  INFO 26292 --- [urban-commute-backend] [           main] com.urbancommute.web.RequestIdFilter     : requestId=7a64fc78-4058-4d7e-a5db-3514453a760c method=GET path=/not-a-route status=404
+2026-11-13T15:47:43.989+08:00  INFO 26292 --- [urban-commute-backend] [           main] com.urbancommute.web.RequestIdFilter     : requestId=d47db99d-a0ee-4efe-ba7b-bcc500c3e3c9 method=GET path=/api/v1/cities status=200
+2026-11-13T15:47:44.121+08:00  INFO 26292 --- [urban-commute-backend] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:mysql://127.0.0.1:54521/s3test_64c9e7b1f5ed47dd96745dea5689a758?connectionTimeZone=UTC (MySQL 8.4)
+2026-11-13T15:47:44.226+08:00  INFO 26292 --- [urban-commute-backend] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:mysql://127.0.0.1:54521/s3test_64c9e7b1f5ed47dd96745dea5689a758?connectionTimeZone=UTC (MySQL 8.4)
+2026-11-13T15:47:44.301+08:00  INFO 26292 --- [urban-commute-backend] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 7 migrations (execution time 00:00.033s)
+2026-11-13T15:47:44.602+08:00  INFO 26292 --- [urban-commute-backend] [1-auto-1-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-11-13T15:47:44.603+08:00  INFO 26292 --- [urban-commute-backend] [1-auto-1-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-11-13T15:47:44.605+08:00  INFO 26292 --- [urban-commute-backend] [1-auto-1-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+2026-11-13T15:47:44.641+08:00  INFO 26292 --- [urban-commute-backend] [1-auto-1-exec-1] com.urbancommute.web.RequestIdFilter     : requestId=e6bd4f0d-3636-49f6-93a3-37b1d26ffd06 method=GET path=/api/v1/cities status=200
+2026-11-13T15:47:44.738+08:00  INFO 26292 --- [urban-commute-backend] [           main] com.urbancommute.web.RequestIdFilter     : requestId=d2057136-9b76-49a2-80db-26d6025f226d method=POST path=/api/v1/cities status=405
+2026-11-13T15:47:44.786+08:00  INFO 26292 --- [urban-commute-backend] [           main] com.urbancommute.web.RequestIdFilter     : requestId=8fe664a7-6ce3-41ff-9c35-8d82e596bc1d method=GET path=/health status=200
+2026-11-13T15:47:44.799+08:00  INFO 26292 --- [urban-commute-backend] [           main] com.urbancommute.web.RequestIdFilter     : requestId=99b93020-b879-40de-9cc9-cb52926b5fc0 method=GET path=/health status=200
+2026-11-13T15:47:45.025+08:00  INFO 26292 --- [urban-commute-backend] [           main] com.urbancommute.web.RequestIdFilter     : requestId=7dbf29bd-36f3-4e8b-9d20-368baff70d73 method=GET path=/api/v1/cities status=400
+2026-11-13T15:47:45.035+08:00  INFO 26292 --- [urban-commute-backend] [           main] com.urbancommute.web.RequestIdFilter     : requestId=4664ccbb-cbfc-4262-883e-70a71780018c method=GET path=/health status=400
+2026-11-13T15:47:45.359+08:00  INFO 26292 --- [urban-commute-backend] [           main] com.urbancommute.web.RequestIdFilter     : requestId=fb580bd8-13de-45c1-ba41-3db8c11fe233 method=GET path=/health status=406
+2026-11-13T15:47:45.371+08:00  INFO 26292 --- [urban-commute-backend] [           main] com.urbancommute.web.RequestIdFilter     : requestId=d1fe984d-3f3b-400e-ae36-b2f11cbc259a method=GET path=/api/v1/cities status=406
+2026-11-13T15:47:45.442+08:00 ERROR 26292 --- [urban-commute-backend] [1-auto-1-exec-2] c.urbancommute.web.ApiExceptionHandler   : requestId=8bcc9c8d-abe8-42ec-897e-d3ac3871b1d1 unexpected server exception type=IllegalStateException
+2026-11-13T15:47:45.445+08:00  INFO 26292 --- [urban-commute-backend] [1-auto-1-exec-2] com.urbancommute.web.RequestIdFilter     : requestId=8bcc9c8d-abe8-42ec-897e-d3ac3871b1d1 method=GET path=/api/v1/cities status=500
+2026-11-13T15:47:45.680+08:00  INFO 26292 --- [urban-commute-backend] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:mysql://127.0.0.1:54521/s3test_64c9e7b1f5ed47dd96745dea5689a758?connectionTimeZone=UTC (MySQL 8.4)
+2026-11-13T15:47:45.744+08:00  INFO 26292 --- [urban-commute-backend] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 7 migrations (execution time 00:00.027s)
+2026-11-13T15:47:45.749+08:00  INFO 26292 --- [urban-commute-backend] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:mysql://127.0.0.1:54521/s3test_64c9e7b1f5ed47dd96745dea5689a758?connectionTimeZone=UTC (MySQL 8.4)
+2026-11-13T15:47:45.805+08:00  INFO 26292 --- [urban-commute-backend] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 7 migrations (execution time 00:00.025s)
+2026-11-13T15:47:45.819+08:00  INFO 26292 --- [urban-commute-backend] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema `s3test_64c9e7b1f5ed47dd96745dea5689a758`: 7
+2026-11-13T15:47:45.821+08:00  INFO 26292 --- [urban-commute-backend] [           main] o.f.core.internal.command.DbMigrate      : Schema `s3test_64c9e7b1f5ed47dd96745dea5689a758` is up to date. No migration necessary.
+2026-11-13T15:47:45.858+08:00  INFO 26292 --- [urban-commute-backend] [1-auto-1-exec-3] com.urbancommute.web.RequestIdFilter     : requestId=a68688d0-165f-4700-b450-332dab8d4bf0 method=GET path=/api/v1/cities status=503
+2026-11-13T15:47:46.063+08:00  INFO 26292 --- [urban-commute-backend] [1-auto-1-exec-4] com.urbancommute.web.RequestIdFilter     : requestId=99b99c69-e966-4161-bf77-ce0eb152cec3 method=GET path=/health status=200
+2026-11-13T15:47:46.087+08:00  INFO 26292 --- [urban-commute-backend] [1-auto-1-exec-5] com.urbancommute.web.RequestIdFilter     : requestId=589d70a7-f1a6-4547-89f9-1febfe890ffa method=GET path=/api/v1/cities status=200
+2026-11-13T15:47:46.138+08:00  INFO 26292 --- [urban-commute-backend] [           main] com.urbancommute.web.RequestIdFilter     : requestId=b6556eb7-5858-44f3-bb3e-638d90db69cf method=GET path=/api/v1/cities status=200
+[INFO] Tests run: 59, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 19.86 s -- in com.urbancommute.ApiIntegrationTest
+[INFO] Running com.urbancommute.AvailabilityControllerTest
+2026-11-13T15:47:46.342+08:00  INFO 26292 --- [urban-commute-backend] [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet ''
+2026-11-13T15:47:46.342+08:00  INFO 26292 --- [urban-commute-backend] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-11-13T15:47:46.343+08:00  INFO 26292 --- [urban-commute-backend] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-11-13T15:47:46.389+08:00  INFO 26292 --- [urban-commute-backend] [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet ''
+2026-11-13T15:47:46.390+08:00  INFO 26292 --- [urban-commute-backend] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-11-13T15:47:46.390+08:00  INFO 26292 --- [urban-commute-backend] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-11-13T15:47:46.422+08:00  INFO 26292 --- [urban-commute-backend] [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet ''
+2026-11-13T15:47:46.422+08:00  INFO 26292 --- [urban-commute-backend] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-11-13T15:47:46.423+08:00  INFO 26292 --- [urban-commute-backend] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-11-13T15:47:46.453+08:00  INFO 26292 --- [urban-commute-backend] [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet ''
+2026-11-13T15:47:46.454+08:00  INFO 26292 --- [urban-commute-backend] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-11-13T15:47:46.454+08:00  INFO 26292 --- [urban-commute-backend] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-11-13T15:47:46.482+08:00  INFO 26292 --- [urban-commute-backend] [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet ''
+2026-11-13T15:47:46.483+08:00  INFO 26292 --- [urban-commute-backend] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-11-13T15:47:46.483+08:00  INFO 26292 --- [urban-commute-backend] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-11-13T15:47:46.511+08:00  INFO 26292 --- [urban-commute-backend] [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet ''
+2026-11-13T15:47:46.511+08:00  INFO 26292 --- [urban-commute-backend] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-11-13T15:47:46.512+08:00  INFO 26292 --- [urban-commute-backend] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-11-13T15:47:46.540+08:00  INFO 26292 --- [urban-commute-backend] [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet ''
+2026-11-13T15:47:46.540+08:00  INFO 26292 --- [urban-commute-backend] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-11-13T15:47:46.541+08:00  INFO 26292 --- [urban-commute-backend] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-11-13T15:47:46.565+08:00  INFO 26292 --- [urban-commute-backend] [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet ''
+2026-11-13T15:47:46.565+08:00  INFO 26292 --- [urban-commute-backend] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-11-13T15:47:46.566+08:00  INFO 26292 --- [urban-commute-backend] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-11-13T15:47:46.820+08:00  INFO 26292 --- [urban-commute-backend] [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet ''
+2026-11-13T15:47:46.821+08:00  INFO 26292 --- [urban-commute-backend] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-11-13T15:47:46.822+08:00  INFO 26292 --- [urban-commute-backend] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-11-13T15:47:46.826+08:00  WARN 26292 --- [urban-commute-backend] [           main] c.urbancommute.web.ApiExceptionHandler   : requestId=null database unavailable
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.599 s -- in com.urbancommute.AvailabilityControllerTest
+[INFO] Running com.urbancommute.DatabaseOutageIntegrationTest
+2026-11-13T15:47:46.862+08:00  INFO 26292 --- [urban-commute-backend] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.urbancommute.DatabaseOutageIntegrationTest]: DatabaseOutageIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-11-13T15:47:46.870+08:00  INFO 26292 --- [urban-commute-backend] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.urbancommute.UrbanCommuteApplication for test class com.urbancommute.DatabaseOutageIntegrationTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::               (v3.5.16)
+
+2026-11-13T15:47:46.992+08:00  INFO 26292 --- [urban-commute-backend] [           main] c.u.DatabaseOutageIntegrationTest        : Starting DatabaseOutageIntegrationTest using Java 21.0.12.1 with PID 26292 (started by WindXingyu in D:\WindXingyu\Code\urban-commute-analysis\backend)
+2026-11-13T15:47:46.992+08:00  INFO 26292 --- [urban-commute-backend] [           main] c.u.DatabaseOutageIntegrationTest        : No active profile set, falling back to 1 default profile: "default"
+2026-11-13T15:47:47.857+08:00  INFO 26292 --- [urban-commute-backend] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 0 (http)
+2026-11-13T15:47:47.861+08:00  INFO 26292 --- [urban-commute-backend] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-11-13T15:47:47.861+08:00  INFO 26292 --- [urban-commute-backend] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.55]
+2026-11-13T15:47:47.990+08:00  INFO 26292 --- [urban-commute-backend] [           main] o.a.c.c.C.[Tomcat-1].[localhost].[/]     : Initializing Spring embedded WebApplicationContext
+2026-11-13T15:47:47.990+08:00  INFO 26292 --- [urban-commute-backend] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 989 ms
+2026-11-13T15:47:48.184+08:00  INFO 26292 --- [urban-commute-backend] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name users
+2026-11-13T15:47:48.393+08:00  INFO 26292 --- [urban-commute-backend] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 56142 (http) with context path '/'
+2026-11-13T15:47:48.399+08:00  INFO 26292 --- [urban-commute-backend] [           main] c.u.DatabaseOutageIntegrationTest        : Started DatabaseOutageIntegrationTest in 1.517 seconds (process running for 23.566)
+2026-11-13T15:47:48.401+08:00  INFO 26292 --- [urban-commute-backend] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Starting...
+2026-11-13T15:47:48.403+08:00  INFO 26292 --- [urban-commute-backend] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Start completed.
+2026-11-13T15:47:49.419+08:00  WARN 26292 --- [urban-commute-backend] [           main] c.urbancommute.security.CityForecasts    : Task recovery deferred until database is available
+2026-11-13T15:47:49.464+08:00  INFO 26292 --- [urban-commute-backend] [1-auto-2-exec-1] o.a.c.c.C.[Tomcat-1].[localhost].[/]     : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-11-13T15:47:49.464+08:00  INFO 26292 --- [urban-commute-backend] [1-auto-2-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-11-13T15:47:49.466+08:00  INFO 26292 --- [urban-commute-backend] [1-auto-2-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 2 ms
+2026-11-13T15:47:49.477+08:00  INFO 26292 --- [urban-commute-backend] [1-auto-2-exec-1] com.urbancommute.web.RequestIdFilter     : requestId=c23d54ce-d8ef-418b-ae37-c386d72665ad method=GET path=/health status=200
+2026-11-13T15:47:50.511+08:00  WARN 26292 --- [urban-commute-backend] [1-auto-2-exec-2] c.urbancommute.web.ApiExceptionHandler   : requestId=ec8bd0af-f7f5-4b88-bb7f-6f1c4f3ef19e database unavailable
+2026-11-13T15:47:50.517+08:00  INFO 26292 --- [urban-commute-backend] [1-auto-2-exec-2] com.urbancommute.web.RequestIdFilter     : requestId=ec8bd0af-f7f5-4b88-bb7f-6f1c4f3ef19e method=GET path=/api/v1/cities status=503
+2026-11-13T15:47:50.530+08:00  INFO 26292 --- [urban-commute-backend] [1-auto-2-exec-3] com.urbancommute.web.RequestIdFilter     : requestId=e9c21126-695f-40d0-a5d1-2ddbb239a31d method=GET path=/health status=200
+2026-11-13T15:47:51.566+08:00  WARN 26292 --- [urban-commute-backend] [1-auto-2-exec-4] c.urbancommute.web.ApiExceptionHandler   : requestId=b210e3a8-ce26-4d15-b461-8704454a7e8b database unavailable
+2026-11-13T15:47:51.569+08:00  INFO 26292 --- [urban-commute-backend] [1-auto-2-exec-4] com.urbancommute.web.RequestIdFilter     : requestId=b210e3a8-ce26-4d15-b461-8704454a7e8b method=GET path=/api/v1/traffic/summary status=503
+2026-11-13T15:47:51.585+08:00  INFO 26292 --- [urban-commute-backend] [1-auto-2-exec-5] com.urbancommute.web.RequestIdFilter     : requestId=7bac990a-9b7a-4fd8-8b05-52d3f347b4c1 method=GET path=/health status=200
+2026-11-13T15:47:52.605+08:00  WARN 26292 --- [urban-commute-backend] [1-auto-2-exec-6] c.urbancommute.web.ApiExceptionHandler   : requestId=da2844b8-b033-4f18-a4c1-4f3bfe1f9ec5 database unavailable
+2026-11-13T15:47:52.608+08:00  INFO 26292 --- [urban-commute-backend] [1-auto-2-exec-6] com.urbancommute.web.RequestIdFilter     : requestId=da2844b8-b033-4f18-a4c1-4f3bfe1f9ec5 method=GET path=/api/v1/traffic/series status=503
+2026-11-13T15:47:52.619+08:00  INFO 26292 --- [urban-commute-backend] [1-auto-2-exec-7] com.urbancommute.web.RequestIdFilter     : requestId=27438f83-6b85-4bc7-912f-24a2d68b15f9 method=GET path=/health status=200
+2026-11-13T15:47:53.646+08:00  WARN 26292 --- [urban-commute-backend] [1-auto-2-exec-8] c.urbancommute.web.ApiExceptionHandler   : requestId=7f3b3e11-64d9-4f9a-bca3-7173ad79e647 database unavailable
+2026-11-13T15:47:53.652+08:00  INFO 26292 --- [urban-commute-backend] [1-auto-2-exec-8] com.urbancommute.web.RequestIdFilter     : requestId=7f3b3e11-64d9-4f9a-bca3-7173ad79e647 method=GET path=/api/v1/traffic/regions status=503
+2026-11-13T15:47:53.672+08:00  INFO 26292 --- [urban-commute-backend] [1-auto-2-exec-9] com.urbancommute.web.RequestIdFilter     : requestId=1f13dc9a-8e8b-48da-a342-acf7c82b2389 method=GET path=/health status=200
+2026-11-13T15:47:54.698+08:00  WARN 26292 --- [urban-commute-backend] [-auto-2-exec-10] c.urbancommute.web.ApiExceptionHandler   : requestId=89927c7c-bf64-4c97-99b6-c68e24c40ac5 database unavailable
+2026-11-13T15:47:54.702+08:00  INFO 26292 --- [urban-commute-backend] [-auto-2-exec-10] com.urbancommute.web.RequestIdFilter     : requestId=89927c7c-bf64-4c97-99b6-c68e24c40ac5 method=GET path=/api/v1/traffic/roads status=503
+2026-11-13T15:47:54.714+08:00  INFO 26292 --- [urban-commute-backend] [1-auto-2-exec-1] com.urbancommute.web.RequestIdFilter     : requestId=62406907-a7cd-472f-b6cb-359c9da42a97 method=GET path=/health status=200
+2026-11-13T15:47:55.742+08:00  WARN 26292 --- [urban-commute-backend] [1-auto-2-exec-2] c.urbancommute.web.ApiExceptionHandler   : requestId=fd74742d-0ead-4216-9e5d-9882a425537e database unavailable
+2026-11-13T15:47:55.745+08:00  INFO 26292 --- [urban-commute-backend] [1-auto-2-exec-2] com.urbancommute.web.RequestIdFilter     : requestId=fd74742d-0ead-4216-9e5d-9882a425537e method=GET path=/api/v1/predictions status=503
+2026-11-13T15:47:55.757+08:00  INFO 26292 --- [urban-commute-backend] [1-auto-2-exec-3] com.urbancommute.web.RequestIdFilter     : requestId=9a473d6d-dd57-49ed-876b-1334d6c5b35b method=GET path=/health status=200
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 8.925 s -- in com.urbancommute.DatabaseOutageIntegrationTest
+[INFO] Running com.urbancommute.DefaultDenialIntegrationTest
+2026-11-13T15:47:55.779+08:00  INFO 26292 --- [urban-commute-backend] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.urbancommute.DefaultDenialIntegrationTest]: DefaultDenialIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-11-13T15:47:55.791+08:00  INFO 26292 --- [urban-commute-backend] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.urbancommute.UrbanCommuteApplication for test class com.urbancommute.DefaultDenialIntegrationTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::               (v3.5.16)
+
+2026-11-13T15:47:55.872+08:00  INFO 26292 --- [urban-commute-backend] [           main] c.u.DefaultDenialIntegrationTest         : Starting DefaultDenialIntegrationTest using Java 21.0.12.1 with PID 26292 (started by WindXingyu in D:\WindXingyu\Code\urban-commute-analysis\backend)
+2026-11-13T15:47:55.873+08:00  INFO 26292 --- [urban-commute-backend] [           main] c.u.DefaultDenialIntegrationTest         : No active profile set, falling back to 1 default profile: "default"
+2026-11-13T15:47:56.482+08:00  INFO 26292 --- [urban-commute-backend] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 0 (http)
+2026-11-13T15:47:56.485+08:00  INFO 26292 --- [urban-commute-backend] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-11-13T15:47:56.485+08:00  INFO 26292 --- [urban-commute-backend] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.55]
+2026-11-13T15:47:56.658+08:00  INFO 26292 --- [urban-commute-backend] [           main] o.a.c.c.C.[Tomcat-2].[localhost].[/]     : Initializing Spring embedded WebApplicationContext
+2026-11-13T15:47:56.659+08:00  INFO 26292 --- [urban-commute-backend] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 781 ms
+2026-11-13T15:47:56.743+08:00  INFO 26292 --- [urban-commute-backend] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-3 - Starting...
+2026-11-13T15:47:56.857+08:00  INFO 26292 --- [urban-commute-backend] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-3 - Added connection com.mysql.cj.jdbc.ConnectionImpl@3c2956a6
+2026-11-13T15:47:56.857+08:00  INFO 26292 --- [urban-commute-backend] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-3 - Start completed.
+2026-11-13T15:47:56.887+08:00  INFO 26292 --- [urban-commute-backend] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:mysql://127.0.0.1:54521/s3test_64c9e7b1f5ed47dd96745dea5689a758?connectionTimeZone=UTC (MySQL 8.4)
+2026-11-13T15:47:56.948+08:00  INFO 26292 --- [urban-commute-backend] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 7 migrations (execution time 00:00.022s)
+2026-11-13T15:47:56.957+08:00  INFO 26292 --- [urban-commute-backend] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema `s3test_64c9e7b1f5ed47dd96745dea5689a758`: 7
+2026-11-13T15:47:56.958+08:00  INFO 26292 --- [urban-commute-backend] [           main] o.f.core.internal.command.DbMigrate      : Schema `s3test_64c9e7b1f5ed47dd96745dea5689a758` is up to date. No migration necessary.
+2026-11-13T15:47:56.960+08:00  INFO 26292 --- [urban-commute-backend] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:mysql://127.0.0.1:54521/s3test_64c9e7b1f5ed47dd96745dea5689a758?connectionTimeZone=UTC (MySQL 8.4)
+2026-11-13T15:47:57.021+08:00  INFO 26292 --- [urban-commute-backend] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 7 migrations (execution time 00:00.032s)
+2026-11-13T15:47:57.034+08:00  INFO 26292 --- [urban-commute-backend] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema `s3test_64c9e7b1f5ed47dd96745dea5689a758`: 7
+2026-11-13T15:47:57.036+08:00  INFO 26292 --- [urban-commute-backend] [           main] o.f.core.internal.command.DbMigrate      : Schema `s3test_64c9e7b1f5ed47dd96745dea5689a758` is up to date. No migration necessary.
+2026-11-13T15:47:57.171+08:00  INFO 26292 --- [urban-commute-backend] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name users
+2026-11-13T15:47:57.415+08:00  INFO 26292 --- [urban-commute-backend] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 56173 (http) with context path '/'
+2026-11-13T15:47:57.421+08:00  INFO 26292 --- [urban-commute-backend] [           main] c.u.DefaultDenialIntegrationTest         : Started DefaultDenialIntegrationTest in 1.623 seconds (process running for 32.588)
+2026-11-13T15:47:57.456+08:00  INFO 26292 --- [urban-commute-backend] [1-auto-3-exec-2] o.a.c.c.C.[Tomcat-2].[localhost].[/]     : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-11-13T15:47:57.457+08:00  INFO 26292 --- [urban-commute-backend] [1-auto-3-exec-2] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-11-13T15:47:57.458+08:00  INFO 26292 --- [urban-commute-backend] [1-auto-3-exec-2] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+2026-11-13T15:47:57.474+08:00  INFO 26292 --- [urban-commute-backend] [1-auto-3-exec-2] com.urbancommute.web.RequestIdFilter     : requestId=ce57caff-d9c0-4ee4-97a7-c5fa673ba5ac method=GET path=/api/v1/traffic/future-write status=404
+2026-11-13T15:47:57.509+08:00  INFO 26292 --- [urban-commute-backend] [1-auto-3-exec-1] com.urbancommute.web.RequestIdFilter     : requestId=e9c522b1-cd3f-439f-8206-611bd2f454b2 method=POST path=/api/v1/traffic/future-write status=404
+2026-11-13T15:47:57.522+08:00  INFO 26292 --- [urban-commute-backend] [1-auto-3-exec-3] com.urbancommute.web.RequestIdFilter     : requestId=e34094fc-0d2e-433a-8774-cdd5b561cfca method=PUT path=/api/v1/traffic/future-write status=404
+2026-11-13T15:47:57.539+08:00  INFO 26292 --- [urban-commute-backend] [1-auto-3-exec-4] com.urbancommute.web.RequestIdFilter     : requestId=dd92471c-336a-4c64-8d43-8f3890eed0fc method=PATCH path=/api/v1/traffic/future-write status=404
+2026-11-13T15:47:57.554+08:00  INFO 26292 --- [urban-commute-backend] [1-auto-3-exec-5] com.urbancommute.web.RequestIdFilter     : requestId=940d078c-b20c-4019-86b1-6640470d954a method=DELETE path=/api/v1/traffic/future-write status=404
+2026-11-13T15:47:57.571+08:00  INFO 26292 --- [urban-commute-backend] [1-auto-3-exec-6] com.urbancommute.web.RequestIdFilter     : requestId=92bb1646-3343-4049-b4a9-b5367977547e method=OPTIONS path=/api/v1/traffic/future-write status=404
+2026-11-13T15:47:57.585+08:00  INFO 26292 --- [urban-commute-backend] [1-auto-3-exec-7] com.urbancommute.web.RequestIdFilter     : requestId=bac21181-b110-47e3-8218-7fc10dd86820 method=GET path=/api/v1/warehouse/future-write status=404
+2026-11-13T15:47:57.599+08:00  INFO 26292 --- [urban-commute-backend] [1-auto-3-exec-8] com.urbancommute.web.RequestIdFilter     : requestId=bdf7d55c-b17e-4210-8cbb-ede0af25d31c method=POST path=/api/v1/warehouse/future-write status=404
+2026-11-13T15:47:57.615+08:00  INFO 26292 --- [urban-commute-backend] [1-auto-3-exec-9] com.urbancommute.web.RequestIdFilter     : requestId=e3a71f83-cb3b-4087-92e3-caf07417f263 method=PUT path=/api/v1/warehouse/future-write status=404
+2026-11-13T15:47:57.627+08:00  INFO 26292 --- [urban-commute-backend] [-auto-3-exec-10] com.urbancommute.web.RequestIdFilter     : requestId=facedc28-33be-485b-8187-0acfaa6fe374 method=PATCH path=/api/v1/warehouse/future-write status=404
+2026-11-13T15:47:57.640+08:00  INFO 26292 --- [urban-commute-backend] [1-auto-3-exec-2] com.urbancommute.web.RequestIdFilter     : requestId=9b99295c-c39b-4f80-8681-e0acf8e39fa5 method=DELETE path=/api/v1/warehouse/future-write status=404
+2026-11-13T15:47:57.654+08:00  INFO 26292 --- [urban-commute-backend] [1-auto-3-exec-1] com.urbancommute.web.RequestIdFilter     : requestId=8167c1f7-a98d-4204-94c8-57cb6fe3f89a method=OPTIONS path=/api/v1/warehouse/future-write status=404
+2026-11-13T15:47:57.669+08:00  INFO 26292 --- [urban-commute-backend] [1-auto-3-exec-3] com.urbancommute.web.RequestIdFilter     : requestId=53453d2d-39c0-41c1-b058-03fcc63f56c5 method=GET path=/future-write status=404
+2026-11-13T15:47:57.687+08:00  INFO 26292 --- [urban-commute-backend] [1-auto-3-exec-4] com.urbancommute.web.RequestIdFilter     : requestId=98304eaf-0a53-4387-b38b-c91f431d204f method=POST path=/future-write status=404
+2026-11-13T15:47:57.700+08:00  INFO 26292 --- [urban-commute-backend] [1-auto-3-exec-5] com.urbancommute.web.RequestIdFilter     : requestId=804766d8-dd51-4f2b-80de-eadc17edd020 method=PUT path=/future-write status=404
+2026-11-13T15:47:57.714+08:00  INFO 26292 --- [urban-commute-backend] [1-auto-3-exec-6] com.urbancommute.web.RequestIdFilter     : requestId=cd2233f4-b4ec-44fe-8c1d-89a659af4050 method=PATCH path=/future-write status=404
+2026-11-13T15:47:57.729+08:00  INFO 26292 --- [urban-commute-backend] [1-auto-3-exec-7] com.urbancommute.web.RequestIdFilter     : requestId=75c53ee3-b00a-4b7b-b68b-b150cfe57393 method=DELETE path=/future-write status=404
+2026-11-13T15:47:57.744+08:00  INFO 26292 --- [urban-commute-backend] [1-auto-3-exec-8] com.urbancommute.web.RequestIdFilter     : requestId=c9494f59-226f-42aa-b846-c150ae691697 method=OPTIONS path=/future-write status=404
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.976 s -- in com.urbancommute.DefaultDenialIntegrationTest
+[INFO] Running com.urbancommute.LogoutUploadRaceIntegrationTest
+2026-11-13T15:47:57.767+08:00  INFO 26292 --- [urban-commute-backend] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.urbancommute.LogoutUploadRaceIntegrationTest]: LogoutUploadRaceIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-11-13T15:47:57.775+08:00  INFO 26292 --- [urban-commute-backend] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.urbancommute.UrbanCommuteApplication for test class com.urbancommute.LogoutUploadRaceIntegrationTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::               (v3.5.16)
+
+2026-11-13T15:47:57.898+08:00  INFO 26292 --- [urban-commute-backend] [           main] c.u.LogoutUploadRaceIntegrationTest      : Starting LogoutUploadRaceIntegrationTest using Java 21.0.12.1 with PID 26292 (started by WindXingyu in D:\WindXingyu\Code\urban-commute-analysis\backend)
+2026-11-13T15:47:57.898+08:00  INFO 26292 --- [urban-commute-backend] [           main] c.u.LogoutUploadRaceIntegrationTest      : No active profile set, falling back to 1 default profile: "default"
+2026-11-13T15:47:58.681+08:00  INFO 26292 --- [urban-commute-backend] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 0 (http)
+2026-11-13T15:47:58.686+08:00  INFO 26292 --- [urban-commute-backend] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-11-13T15:47:58.688+08:00  INFO 26292 --- [urban-commute-backend] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.55]
+2026-11-13T15:47:58.875+08:00  INFO 26292 --- [urban-commute-backend] [           main] o.a.c.c.C.[Tomcat-3].[localhost].[/]     : Initializing Spring embedded WebApplicationContext
+2026-11-13T15:47:58.875+08:00  INFO 26292 --- [urban-commute-backend] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 971 ms
+2026-11-13T15:47:58.959+08:00  INFO 26292 --- [urban-commute-backend] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-4 - Starting...
+2026-11-13T15:47:58.985+08:00  INFO 26292 --- [urban-commute-backend] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-4 - Added connection com.mysql.cj.jdbc.ConnectionImpl@6fa84885
+2026-11-13T15:47:58.986+08:00  INFO 26292 --- [urban-commute-backend] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-4 - Start completed.
+2026-11-13T15:47:59.015+08:00  INFO 26292 --- [urban-commute-backend] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:mysql://127.0.0.1:54521/s3test_64c9e7b1f5ed47dd96745dea5689a758?connectionTimeZone=UTC (MySQL 8.4)
+2026-11-13T15:47:59.072+08:00  INFO 26292 --- [urban-commute-backend] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 7 migrations (execution time 00:00.023s)
+2026-11-13T15:47:59.089+08:00  INFO 26292 --- [urban-commute-backend] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema `s3test_64c9e7b1f5ed47dd96745dea5689a758`: 7
+2026-11-13T15:47:59.090+08:00  INFO 26292 --- [urban-commute-backend] [           main] o.f.core.internal.command.DbMigrate      : Schema `s3test_64c9e7b1f5ed47dd96745dea5689a758` is up to date. No migration necessary.
+2026-11-13T15:47:59.094+08:00  INFO 26292 --- [urban-commute-backend] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:mysql://127.0.0.1:54521/s3test_64c9e7b1f5ed47dd96745dea5689a758?connectionTimeZone=UTC (MySQL 8.4)
+2026-11-13T15:47:59.141+08:00  INFO 26292 --- [urban-commute-backend] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 7 migrations (execution time 00:00.021s)
+2026-11-13T15:47:59.156+08:00  INFO 26292 --- [urban-commute-backend] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema `s3test_64c9e7b1f5ed47dd96745dea5689a758`: 7
+2026-11-13T15:47:59.158+08:00  INFO 26292 --- [urban-commute-backend] [           main] o.f.core.internal.command.DbMigrate      : Schema `s3test_64c9e7b1f5ed47dd96745dea5689a758` is up to date. No migration necessary.
+2026-11-13T15:48:00.089+08:00  INFO 26292 --- [urban-commute-backend] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name users
+2026-11-13T15:48:00.246+08:00  INFO 26292 --- [urban-commute-backend] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 56189 (http) with context path '/'
+2026-11-13T15:48:00.250+08:00  INFO 26292 --- [urban-commute-backend] [           main] c.u.LogoutUploadRaceIntegrationTest      : Started LogoutUploadRaceIntegrationTest in 2.468 seconds (process running for 35.417)
+2026-11-13T15:48:01.698+08:00  INFO 26292 --- [urban-commute-backend] [1-auto-4-exec-1] o.a.c.c.C.[Tomcat-3].[localhost].[/]     : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-11-13T15:48:01.698+08:00  INFO 26292 --- [urban-commute-backend] [1-auto-4-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-11-13T15:48:01.699+08:00  INFO 26292 --- [urban-commute-backend] [1-auto-4-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 0 ms
+2026-11-13T15:48:01.767+08:00  INFO 26292 --- [urban-commute-backend] [1-auto-4-exec-1] com.urbancommute.web.RequestIdFilter     : requestId=23576767-5846-4160-b91b-6ca62dc85b68 method=GET path=/api/v1/auth/csrf status=200
+2026-11-13T15:48:02.573+08:00  INFO 26292 --- [urban-commute-backend] [1-auto-4-exec-2] com.urbancommute.web.RequestIdFilter     : requestId=1a97a793-62aa-42c8-9ce3-664f7f74b2df method=POST path=/api/v1/auth/login status=200
+2026-11-13T15:48:02.581+08:00  INFO 26292 --- [urban-commute-backend] [1-auto-4-exec-3] com.urbancommute.web.RequestIdFilter     : requestId=3358befc-f396-4a4d-be4b-3fa969d6690a method=GET path=/api/v1/auth/me status=200
+2026-11-13T15:48:02.610+08:00  INFO 26292 --- [urban-commute-backend] [1-auto-4-exec-4] com.urbancommute.web.RequestIdFilter     : requestId=ae681af9-c53f-44cf-b5c9-adf8fcee8708 method=GET path=/api/v1/auth/csrf status=200
+2026-11-13T15:48:02.679+08:00  INFO 26292 --- [urban-commute-backend] [1-auto-4-exec-6] com.urbancommute.web.RequestIdFilter     : requestId=d9ee5ba8-52b6-4b76-8992-7cce086a0fbe method=GET path=/api/v1/auth/csrf status=200
+2026-11-13T15:48:02.703+08:00  INFO 26292 --- [urban-commute-backend] [1-auto-4-exec-7] com.urbancommute.web.RequestIdFilter     : requestId=d6bb9e46-19ba-49d0-9066-07a68903d70d method=POST path=/api/v1/auth/logout status=200
+2026-11-13T15:48:02.724+08:00  INFO 26292 --- [urban-commute-backend] [1-auto-4-exec-8] com.urbancommute.web.RequestIdFilter     : requestId=d814fcd8-9f02-41dd-a04e-749639d9172a method=GET path=/api/v1/auth/me status=401
+2026-11-13T15:48:07.270+08:00  INFO 26292 --- [urban-commute-backend] [1-auto-4-exec-5] com.urbancommute.web.RequestIdFilter     : requestId=7de792d4-7c2d-4393-bf95-09e6b1663f6b method=POST path=/api/v1/operations/uploads status=200
+2026-11-13T15:48:07.412+08:00  INFO 26292 --- [urban-commute-backend] [1-auto-4-exec-9] com.urbancommute.web.RequestIdFilter     : requestId=c9fa38f2-3052-49d0-95ae-53978ecf70d7 method=GET path=/api/v1/auth/csrf status=200
+2026-11-13T15:48:07.803+08:00  INFO 26292 --- [urban-commute-backend] [-auto-4-exec-10] com.urbancommute.web.RequestIdFilter     : requestId=d7ec4f9a-5203-4f22-a1d2-8a831e73a536 method=POST path=/api/v1/auth/login status=200
+2026-11-13T15:48:07.812+08:00  INFO 26292 --- [urban-commute-backend] [1-auto-4-exec-1] com.urbancommute.web.RequestIdFilter     : requestId=941d3ed7-de35-4c9b-bd91-d3bd17f7f4fd method=GET path=/api/v1/auth/me status=200
+2026-11-13T15:48:07.836+08:00  INFO 26292 --- [urban-commute-backend] [1-auto-4-exec-2] com.urbancommute.web.RequestIdFilter     : requestId=1fe371a4-ec95-404b-9ab1-7f85e2ad240b method=GET path=/api/v1/auth/csrf status=200
+2026-11-13T15:48:07.870+08:00  INFO 26292 --- [urban-commute-backend] [1-auto-4-exec-4] com.urbancommute.web.RequestIdFilter     : requestId=84202833-f283-466a-83aa-2f9a53e7baa3 method=GET path=/api/v1/auth/csrf status=200
+2026-11-13T15:48:07.884+08:00  INFO 26292 --- [urban-commute-backend] [1-auto-4-exec-6] com.urbancommute.web.RequestIdFilter     : requestId=da7c4844-ff89-4c4b-a5a8-227063ce91ff method=POST path=/api/v1/auth/logout status=200
+2026-11-13T15:48:07.899+08:00  INFO 26292 --- [urban-commute-backend] [1-auto-4-exec-7] com.urbancommute.web.RequestIdFilter     : requestId=ce9c59bc-dd17-4720-9a27-48f2525f47b5 method=GET path=/api/v1/auth/me status=401
+2026-11-13T15:48:11.864+08:00  INFO 26292 --- [urban-commute-backend] [1-auto-4-exec-3] com.urbancommute.web.RequestIdFilter     : requestId=9fba9d7e-8a1d-451f-89d1-60443bb05701 method=POST path=/api/v1/operations/uploads status=200
+2026-11-13T15:48:11.915+08:00  INFO 26292 --- [urban-commute-backend] [1-auto-4-exec-8] com.urbancommute.web.RequestIdFilter     : requestId=257e70be-c41e-4891-8f7f-f844864ab054 method=GET path=/api/v1/auth/csrf status=200
+2026-11-13T15:48:12.436+08:00  INFO 26292 --- [urban-commute-backend] [1-auto-4-exec-5] com.urbancommute.web.RequestIdFilter     : requestId=d9aa26ab-e5d6-4d7d-8199-e36aedef0897 method=POST path=/api/v1/auth/login status=200
+2026-11-13T15:48:12.448+08:00  INFO 26292 --- [urban-commute-backend] [1-auto-4-exec-9] com.urbancommute.web.RequestIdFilter     : requestId=7ce63df9-c027-47b2-b987-d9893fd87710 method=GET path=/api/v1/auth/me status=200
+2026-11-13T15:48:12.466+08:00  INFO 26292 --- [urban-commute-backend] [-auto-4-exec-10] com.urbancommute.web.RequestIdFilter     : requestId=70a7d8d5-6c96-4e61-ac6b-468c099583fe method=GET path=/api/v1/auth/csrf status=200
+2026-11-13T15:48:12.498+08:00  INFO 26292 --- [urban-commute-backend] [1-auto-4-exec-2] com.urbancommute.web.RequestIdFilter     : requestId=c1c0b9a0-7432-4cfb-bc36-5656ff2f07f1 method=GET path=/api/v1/auth/csrf status=200
+2026-11-13T15:48:12.512+08:00  INFO 26292 --- [urban-commute-backend] [1-auto-4-exec-4] com.urbancommute.web.RequestIdFilter     : requestId=e00f6a49-e248-478e-9cad-40f536c14a56 method=POST path=/api/v1/auth/logout status=200
+2026-11-13T15:48:12.525+08:00  INFO 26292 --- [urban-commute-backend] [1-auto-4-exec-6] com.urbancommute.web.RequestIdFilter     : requestId=4a0b1bcc-8b0a-4f14-aa32-12b68b4f877c method=GET path=/api/v1/auth/me status=401
+2026-11-13T15:48:16.602+08:00  INFO 26292 --- [urban-commute-backend] [1-auto-4-exec-1] com.urbancommute.web.RequestIdFilter     : requestId=d71eeef5-5c4d-4955-9d97-5cac0b440f0c method=POST path=/api/v1/operations/uploads status=200
+2026-11-13T15:48:16.663+08:00  INFO 26292 --- [urban-commute-backend] [1-auto-4-exec-7] com.urbancommute.web.RequestIdFilter     : requestId=d38b7013-c50e-4920-9e85-a2d7fe752f58 method=GET path=/api/v1/auth/csrf status=200
+2026-11-13T15:48:17.172+08:00  INFO 26292 --- [urban-commute-backend] [1-auto-4-exec-3] com.urbancommute.web.RequestIdFilter     : requestId=34ce6eac-1604-4f95-aeb0-124a75067739 method=POST path=/api/v1/auth/login status=200
+2026-11-13T15:48:17.181+08:00  INFO 26292 --- [urban-commute-backend] [1-auto-4-exec-8] com.urbancommute.web.RequestIdFilter     : requestId=b2342599-360c-4ba5-97fa-8d47ed4f8dbf method=GET path=/api/v1/auth/me status=200
+2026-11-13T15:48:17.198+08:00  INFO 26292 --- [urban-commute-backend] [1-auto-4-exec-5] com.urbancommute.web.RequestIdFilter     : requestId=4c6ed0d0-592c-423c-998e-8e726bb6b7cb method=GET path=/api/v1/auth/csrf status=200
+2026-11-13T15:48:21.492+08:00  INFO 26292 --- [urban-commute-backend] [1-auto-4-exec-9] com.urbancommute.web.RequestIdFilter     : requestId=9bf568ac-a8fb-4311-9bf3-8790dbc29a62 method=POST path=/api/v1/operations/uploads status=200
+2026-11-13T15:48:21.502+08:00  INFO 26292 --- [urban-commute-backend] [-auto-4-exec-10] com.urbancommute.web.RequestIdFilter     : requestId=ba555a66-df00-45b9-8127-b9051ac73094 method=GET path=/api/v1/auth/csrf status=200
+2026-11-13T15:48:21.517+08:00  INFO 26292 --- [urban-commute-backend] [1-auto-4-exec-2] com.urbancommute.web.RequestIdFilter     : requestId=d7e3f87a-bccd-4dd5-8dcb-0cb31a02542c method=POST path=/api/v1/auth/logout status=200
+2026-11-13T15:48:21.536+08:00  INFO 26292 --- [urban-commute-backend] [1-auto-4-exec-4] com.urbancommute.web.RequestIdFilter     : requestId=fc82fbc4-91c5-4e0f-aabf-1414d8736c54 method=GET path=/api/v1/auth/me status=401
+2026-11-13T15:48:21.590+08:00  INFO 26292 --- [urban-commute-backend] [1-auto-4-exec-6] com.urbancommute.web.RequestIdFilter     : requestId=3eaa3f03-1c9b-4392-aa68-2101427eb860 method=GET path=/api/v1/auth/csrf status=200
+2026-11-13T15:48:21.967+08:00  INFO 26292 --- [urban-commute-backend] [1-auto-4-exec-1] com.urbancommute.web.RequestIdFilter     : requestId=31923d40-49ae-4651-8611-9692b762ff5e method=POST path=/api/v1/auth/login status=200
+2026-11-13T15:48:21.976+08:00  INFO 26292 --- [urban-commute-backend] [1-auto-4-exec-7] com.urbancommute.web.RequestIdFilter     : requestId=50d17979-014e-4668-ba8e-e3a42dab42ee method=GET path=/api/v1/auth/me status=200
+2026-11-13T15:48:21.987+08:00  INFO 26292 --- [urban-commute-backend] [1-auto-4-exec-3] com.urbancommute.web.RequestIdFilter     : requestId=6e82c0cf-97f3-4fa6-a059-6fa5d3d5afd9 method=GET path=/api/v1/auth/csrf status=200
+2026-11-13T15:48:22.023+08:00  INFO 26292 --- [urban-commute-backend] [1-auto-4-exec-5] com.urbancommute.web.RequestIdFilter     : requestId=c6083e12-ce28-42e3-a965-c2d24ce29a9e method=GET path=/api/v1/auth/csrf status=200
+2026-11-13T15:48:22.039+08:00  INFO 26292 --- [urban-commute-backend] [1-auto-4-exec-9] com.urbancommute.web.RequestIdFilter     : requestId=9dc325b1-c54b-4923-80ac-974755aabda4 method=POST path=/api/v1/auth/logout status=200
+2026-11-13T15:48:22.052+08:00  INFO 26292 --- [urban-commute-backend] [-auto-4-exec-10] com.urbancommute.web.RequestIdFilter     : requestId=a0c2f6b1-595c-4a6c-a1e1-86571521b13f method=GET path=/api/v1/auth/me status=401
+2026-11-13T15:48:22.059+08:00  INFO 26292 --- [urban-commute-backend] [1-auto-4-exec-2] com.urbancommute.web.RequestIdFilter     : requestId=ed72646d-29b4-44d7-b778-48856d13cbdc method=GET path=/api/v1/auth/csrf status=200
+2026-11-13T15:48:22.489+08:00  INFO 26292 --- [urban-commute-backend] [1-auto-4-exec-4] com.urbancommute.web.RequestIdFilter     : requestId=1de9a4b2-7e30-4df5-a151-8b8a65d5b83c method=POST path=/api/v1/auth/login status=200
+2026-11-13T15:48:22.495+08:00  INFO 26292 --- [urban-commute-backend] [1-auto-4-exec-6] com.urbancommute.web.RequestIdFilter     : requestId=ac6014a5-f0bf-4be6-9567-ddf4c454bdc2 method=GET path=/api/v1/auth/me status=200
+2026-11-13T15:48:27.003+08:00  INFO 26292 --- [urban-commute-backend] [1-auto-4-exec-8] com.urbancommute.web.RequestIdFilter     : requestId=3abf2ec9-eb7f-4aad-b5b7-154f6936a978 method=POST path=/api/v1/operations/uploads status=200
+2026-11-13T15:48:27.035+08:00  INFO 26292 --- [urban-commute-backend] [1-auto-4-exec-1] com.urbancommute.web.RequestIdFilter     : requestId=4b9d0541-d67e-4410-b936-b4889a964210 method=GET path=/api/v1/auth/csrf status=200
+2026-11-13T15:48:31.592+08:00  INFO 26292 --- [urban-commute-backend] [1-auto-4-exec-7] com.urbancommute.web.RequestIdFilter     : requestId=04536f3e-0a71-47db-b4ed-c892d681bc3b method=POST path=/api/v1/operations/uploads status=200
+2026-11-13T15:48:31.643+08:00  INFO 26292 --- [urban-commute-backend] [1-auto-4-exec-3] com.urbancommute.web.RequestIdFilter     : requestId=eb647a34-c59c-4a5f-b95c-5fa3ef6528e9 method=GET path=/api/v1/auth/csrf status=200
+2026-11-13T15:48:31.983+08:00  INFO 26292 --- [urban-commute-backend] [1-auto-4-exec-5] com.urbancommute.web.RequestIdFilter     : requestId=1fc2e86b-54b0-4fb0-86df-96383038ecd4 method=POST path=/api/v1/auth/login status=200
+2026-11-13T15:48:31.990+08:00  INFO 26292 --- [urban-commute-backend] [1-auto-4-exec-9] com.urbancommute.web.RequestIdFilter     : requestId=310c41ea-b34a-42a4-b5ab-43fb3c60db28 method=GET path=/api/v1/auth/me status=200
+2026-11-13T15:48:31.996+08:00  INFO 26292 --- [urban-commute-backend] [-auto-4-exec-10] com.urbancommute.web.RequestIdFilter     : requestId=714b2229-d3b6-4917-be52-66ef6731f741 method=GET path=/api/v1/auth/csrf status=200
+2026-11-13T15:48:32.009+08:00  INFO 26292 --- [urban-commute-backend] [1-auto-4-exec-2] com.urbancommute.web.RequestIdFilter     : requestId=96502402-99cb-4bcf-abfc-5938f3e76189 method=POST path=/api/v1/auth/logout status=200
+2026-11-13T15:48:32.025+08:00  INFO 26292 --- [urban-commute-backend] [1-auto-4-exec-6] com.urbancommute.web.RequestIdFilter     : requestId=34c9c215-b5bf-4b04-8dce-235f6e361b0e method=GET path=/api/v1/auth/me status=401
+2026-11-13T15:48:32.041+08:00  INFO 26292 --- [urban-commute-backend] [1-auto-4-exec-8] com.urbancommute.web.RequestIdFilter     : requestId=4aa89f64-3aad-41bb-824f-e6c463701762 method=GET path=/api/v1/auth/csrf status=200
+2026-11-13T15:48:32.055+08:00  INFO 26292 --- [urban-commute-backend] [1-auto-4-exec-1] com.urbancommute.web.RequestIdFilter     : requestId=aa42de35-6d18-4c83-9381-235d2188f6e1 method=POST path=/api/v1/operations/uploads status=401
+2026-11-13T15:48:32.080+08:00  INFO 26292 --- [urban-commute-backend] [1-auto-4-exec-7] com.urbancommute.web.RequestIdFilter     : requestId=e366f6a8-49f4-4c3b-9b5d-787d54c7980f method=GET path=/api/v1/auth/csrf status=200
+2026-11-13T15:48:32.408+08:00  INFO 26292 --- [urban-commute-backend] [1-auto-4-exec-3] com.urbancommute.web.RequestIdFilter     : requestId=a20d1e92-74b0-4cd5-be40-e75123643e84 method=POST path=/api/v1/auth/login status=200
+2026-11-13T15:48:32.416+08:00  INFO 26292 --- [urban-commute-backend] [1-auto-4-exec-5] com.urbancommute.web.RequestIdFilter     : requestId=c5daffc5-3576-448a-99cb-db39b17d7fe0 method=GET path=/api/v1/auth/me status=200
+2026-11-13T15:48:32.427+08:00  INFO 26292 --- [urban-commute-backend] [1-auto-4-exec-9] com.urbancommute.web.RequestIdFilter     : requestId=15b31c9c-2f7f-4d9d-9379-fc2cde911f46 method=GET path=/api/v1/auth/csrf status=200
+2026-11-13T15:48:32.442+08:00  INFO 26292 --- [urban-commute-backend] [-auto-4-exec-10] com.urbancommute.web.RequestIdFilter     : requestId=8ad072ec-3756-4b98-83fe-2adfeeedc9b3 method=POST path=/api/v1/operations/uploads status=403
+2026-11-13T15:48:32.484+08:00  INFO 26292 --- [urban-commute-backend] [1-auto-4-exec-4] com.urbancommute.web.RequestIdFilter     : requestId=9ea10044-3869-49cc-82ee-28242a53a273 method=GET path=/api/v1/auth/csrf status=200
+2026-11-13T15:48:32.956+08:00  INFO 26292 --- [urban-commute-backend] [1-auto-4-exec-2] com.urbancommute.web.RequestIdFilter     : requestId=52d427b7-72fb-43b6-8c21-a590be0e0a4c method=POST path=/api/v1/auth/login status=200
+2026-11-13T15:48:32.964+08:00  INFO 26292 --- [urban-commute-backend] [1-auto-4-exec-6] com.urbancommute.web.RequestIdFilter     : requestId=56bb3e54-0890-4f41-9102-6820640563cc method=GET path=/api/v1/auth/me status=200
+2026-11-13T15:48:32.979+08:00  INFO 26292 --- [urban-commute-backend] [1-auto-4-exec-8] com.urbancommute.web.RequestIdFilter     : requestId=25996e5f-e3dd-4d35-8d87-6389fbb64cfd method=GET path=/api/v1/auth/csrf status=200
+2026-11-13T15:48:33.014+08:00  INFO 26292 --- [urban-commute-backend] [1-auto-4-exec-7] com.urbancommute.web.RequestIdFilter     : requestId=a5352eb0-28e3-4d3b-809e-45cbe0679de0 method=GET path=/api/v1/auth/csrf status=200
+2026-11-13T15:48:33.027+08:00  INFO 26292 --- [urban-commute-backend] [1-auto-4-exec-3] com.urbancommute.web.RequestIdFilter     : requestId=a7ed03cb-2fec-4f86-a604-b2affcc298fc method=POST path=/api/v1/auth/logout status=200
+2026-11-13T15:48:33.040+08:00  INFO 26292 --- [urban-commute-backend] [1-auto-4-exec-5] com.urbancommute.web.RequestIdFilter     : requestId=512a6c79-24ed-4c20-ae9b-66babaf120d2 method=GET path=/api/v1/auth/me status=401
+2026-11-13T15:48:37.702+08:00  INFO 26292 --- [urban-commute-backend] [1-auto-4-exec-1] com.urbancommute.web.RequestIdFilter     : requestId=1cec72e0-3e9b-416e-98dc-4364079dd795 method=POST path=/api/v1/operations/uploads status=422
+2026-11-13T15:48:37.732+08:00  INFO 26292 --- [urban-commute-backend] [1-auto-4-exec-4] com.urbancommute.web.RequestIdFilter     : requestId=8dbb54dc-c6ba-40a2-ab33-232208b5c43f method=GET path=/api/v1/auth/csrf status=200
+2026-11-13T15:48:38.165+08:00  INFO 26292 --- [urban-commute-backend] [1-auto-4-exec-2] com.urbancommute.web.RequestIdFilter     : requestId=c55f1e38-d0b2-450f-b264-b6b0a3d83e84 method=POST path=/api/v1/auth/login status=200
+2026-11-13T15:48:38.174+08:00  INFO 26292 --- [urban-commute-backend] [1-auto-4-exec-6] com.urbancommute.web.RequestIdFilter     : requestId=4b0f5f5e-9084-4ec4-9934-31c2a0de0e00 method=GET path=/api/v1/auth/me status=200
+2026-11-13T15:48:38.199+08:00  INFO 26292 --- [urban-commute-backend] [1-auto-4-exec-4] com.urbancommute.web.RequestIdFilter     : requestId=b22d6c55-6b50-43a2-a034-10f59dcf84bb method=GET path=/api/v1/auth/csrf status=200
+2026-11-13T15:48:38.315+08:00  INFO 26292 --- [urban-commute-backend] [1-auto-4-exec-5] com.urbancommute.web.RequestIdFilter     : requestId=4c844268-a0eb-4dfa-87ec-03c0025f1d12 method=GET path=/api/v1/auth/csrf status=200
+2026-11-13T15:48:38.325+08:00  INFO 26292 --- [urban-commute-backend] [1-auto-4-exec-3] com.urbancommute.web.RequestIdFilter     : requestId=7ff0585e-60f9-4df4-89eb-83c75761f30a method=POST path=/api/v1/auth/logout status=200
+2026-11-13T15:48:38.338+08:00  INFO 26292 --- [urban-commute-backend] [1-auto-4-exec-2] com.urbancommute.web.RequestIdFilter     : requestId=bb3c80fa-4154-4584-bf10-ed170283e7ad method=GET path=/api/v1/auth/me status=401
+2026-11-13T15:48:43.326+08:00  INFO 26292 --- [urban-commute-backend] [1-auto-4-exec-8] com.urbancommute.web.RequestIdFilter     : requestId=d5c06f8b-bc4a-4362-9e84-c6f7fc92173d method=POST path=/api/v1/operations/uploads status=503
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 45.65 s -- in com.urbancommute.LogoutUploadRaceIntegrationTest
+[INFO] Running com.urbancommute.PredictionIntegrationTest
+2026-11-13T15:48:43.422+08:00  INFO 26292 --- [urban-commute-backend] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.urbancommute.PredictionIntegrationTest]: PredictionIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-11-13T15:48:43.428+08:00  INFO 26292 --- [urban-commute-backend] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.urbancommute.UrbanCommuteApplication for test class com.urbancommute.PredictionIntegrationTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::               (v3.5.16)
+
+2026-11-13T15:48:43.499+08:00  INFO 26292 --- [urban-commute-backend] [           main] c.u.PredictionIntegrationTest            : Starting PredictionIntegrationTest using Java 21.0.12.1 with PID 26292 (started by WindXingyu in D:\WindXingyu\Code\urban-commute-analysis\backend)
+2026-11-13T15:48:43.499+08:00  INFO 26292 --- [urban-commute-backend] [           main] c.u.PredictionIntegrationTest            : No active profile set, falling back to 1 default profile: "default"
+2026-11-13T15:48:43.865+08:00  INFO 26292 --- [urban-commute-backend] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-5 - Starting...
+2026-11-13T15:48:43.885+08:00  INFO 26292 --- [urban-commute-backend] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-5 - Added connection com.mysql.cj.jdbc.ConnectionImpl@61e33118
+2026-11-13T15:48:43.886+08:00  INFO 26292 --- [urban-commute-backend] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-5 - Start completed.
+2026-11-13T15:48:43.902+08:00  INFO 26292 --- [urban-commute-backend] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:mysql://127.0.0.1:54521/s3test_64c9e7b1f5ed47dd96745dea5689a758?connectionTimeZone=UTC (MySQL 8.4)
+2026-11-13T15:48:43.943+08:00  INFO 26292 --- [urban-commute-backend] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 7 migrations (execution time 00:00.015s)
+2026-11-13T15:48:43.949+08:00  INFO 26292 --- [urban-commute-backend] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema `s3test_64c9e7b1f5ed47dd96745dea5689a758`: 7
+2026-11-13T15:48:43.950+08:00  INFO 26292 --- [urban-commute-backend] [           main] o.f.core.internal.command.DbMigrate      : Schema `s3test_64c9e7b1f5ed47dd96745dea5689a758` is up to date. No migration necessary.
+2026-11-13T15:48:43.953+08:00  INFO 26292 --- [urban-commute-backend] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:mysql://127.0.0.1:54521/s3test_64c9e7b1f5ed47dd96745dea5689a758?connectionTimeZone=UTC (MySQL 8.4)
+2026-11-13T15:48:43.981+08:00  INFO 26292 --- [urban-commute-backend] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 7 migrations (execution time 00:00.012s)
+2026-11-13T15:48:43.990+08:00  INFO 26292 --- [urban-commute-backend] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema `s3test_64c9e7b1f5ed47dd96745dea5689a758`: 7
+2026-11-13T15:48:43.990+08:00  INFO 26292 --- [urban-commute-backend] [           main] o.f.core.internal.command.DbMigrate      : Schema `s3test_64c9e7b1f5ed47dd96745dea5689a758` is up to date. No migration necessary.
+2026-11-13T15:48:44.054+08:00  INFO 26292 --- [urban-commute-backend] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name users
+2026-11-13T15:48:44.191+08:00  INFO 26292 --- [urban-commute-backend] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-11-13T15:48:44.191+08:00  INFO 26292 --- [urban-commute-backend] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-11-13T15:48:44.193+08:00  INFO 26292 --- [urban-commute-backend] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 2 ms
+2026-11-13T15:48:44.202+08:00  INFO 26292 --- [urban-commute-backend] [           main] c.u.PredictionIntegrationTest            : Started PredictionIntegrationTest in 0.764 seconds (process running for 79.369)
+2026-11-13T15:48:44.279+08:00  INFO 26292 --- [urban-commute-backend] [           main] com.urbancommute.web.RequestIdFilter     : requestId=9ef70d23-00eb-47a8-857c-bc7e75f75d00 method=GET path=/api/v1/traffic/availability status=200
+2026-11-13T15:48:44.326+08:00  INFO 26292 --- [urban-commute-backend] [           main] com.urbancommute.web.RequestIdFilter     : requestId=0b6b1d46-7354-4a4a-8f36-dd174b50c261 method=GET path=/api/v1/predictions status=200
+2026-11-13T15:48:44.352+08:00  INFO 26292 --- [urban-commute-backend] [           main] com.urbancommute.web.RequestIdFilter     : requestId=7bd04d39-0a24-4214-8216-9a89db76b17c method=GET path=/api/v1/predictions status=200
+2026-11-13T15:48:44.376+08:00  INFO 26292 --- [urban-commute-backend] [           main] com.urbancommute.web.RequestIdFilter     : requestId=675e9443-590e-4d23-a46b-32789e7cbeca method=GET path=/api/v1/predictions status=400
+2026-11-13T15:48:44.399+08:00  INFO 26292 --- [urban-commute-backend] [           main] com.urbancommute.web.RequestIdFilter     : requestId=604666bf-70da-4600-a18c-7173cb771dda method=GET path=/api/v1/predictions status=400
+2026-11-13T15:48:44.419+08:00  INFO 26292 --- [urban-commute-backend] [           main] com.urbancommute.web.RequestIdFilter     : requestId=24b1ba0e-eb62-46b5-af98-338267181572 method=GET path=/api/v1/predictions status=400
+2026-11-13T15:48:44.437+08:00  INFO 26292 --- [urban-commute-backend] [           main] com.urbancommute.web.RequestIdFilter     : requestId=b7e31b1d-be23-4027-9f49-2e546819ac71 method=GET path=/api/v1/predictions status=400
+2026-11-13T15:48:44.455+08:00  INFO 26292 --- [urban-commute-backend] [           main] com.urbancommute.web.RequestIdFilter     : requestId=05ba1d74-12d1-4eda-a9a0-ca5dba3ffa23 method=GET path=/api/v1/predictions status=400
+2026-11-13T15:48:44.477+08:00  INFO 26292 --- [urban-commute-backend] [           main] com.urbancommute.web.RequestIdFilter     : requestId=0d9089b1-a752-448e-b0ac-bf88ceb2d492 method=GET path=/api/v1/predictions status=400
+2026-11-13T15:48:44.496+08:00  INFO 26292 --- [urban-commute-backend] [           main] com.urbancommute.web.RequestIdFilter     : requestId=ef115548-8c7a-4b4f-ae36-27edf15a71c4 method=GET path=/api/v1/predictions status=400
+2026-11-13T15:48:44.500+08:00  INFO 26292 --- [urban-commute-backend] [           main] com.urbancommute.web.RequestIdFilter     : requestId=ad0e61b7-6b15-4a52-9083-23786bcf5410 method=POST path=/api/v1/predictions status=405
+2026-11-13T15:48:44.522+08:00  INFO 26292 --- [urban-commute-backend] [           main] com.urbancommute.web.RequestIdFilter     : requestId=2840d8e8-c035-41b8-8485-b1fb3e6fd4c0 method=GET path=/api/v1/predictions status=400
+2026-11-13T15:48:44.557+08:00  INFO 26292 --- [urban-commute-backend] [           main] com.urbancommute.web.RequestIdFilter     : requestId=3c03f62a-b67f-4caa-bf50-faff3ca4c39d method=GET path=/api/v1/predictions status=200
+2026-11-13T15:48:44.579+08:00  INFO 26292 --- [urban-commute-backend] [           main] com.urbancommute.web.RequestIdFilter     : requestId=d98ad0a0-5aac-4cdb-b390-3b9013727c9a method=GET path=/api/v1/predictions status=200
+2026-11-13T15:48:44.601+08:00  INFO 26292 --- [urban-commute-backend] [           main] com.urbancommute.web.RequestIdFilter     : requestId=9db6dda0-a1f4-45d3-8897-f1ec97a0e1a9 method=GET path=/api/v1/traffic/availability status=200
+2026-11-13T15:48:44.609+08:00  INFO 26292 --- [urban-commute-backend] [           main] com.urbancommute.web.RequestIdFilter     : requestId=9d4b34c9-9fb6-4a1c-8763-c7b285a641af method=GET path=/api/v1/predictions status=200
+2026-11-13T15:48:44.619+08:00  INFO 26292 --- [urban-commute-backend] [           main] com.urbancommute.web.RequestIdFilter     : requestId=43c6214d-b054-4ac5-817b-0e43ba87bff3 method=GET path=/api/v1/traffic/availability status=200
+[INFO] Tests run: 14, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.210 s -- in com.urbancommute.PredictionIntegrationTest
+[INFO] Running com.urbancommute.security.ManagementActorFilterTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.167 s -- in com.urbancommute.security.ManagementActorFilterTest
+[INFO] Running com.urbancommute.security.UploadFilenameTest
+[INFO] Tests run: 20, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.034 s -- in com.urbancommute.security.UploadFilenameTest
+[INFO] Running com.urbancommute.TrafficIntegrationTest
+2026-11-13T15:48:44.840+08:00  INFO 26292 --- [urban-commute-backend] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.urbancommute.TrafficIntegrationTest]: TrafficIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-11-13T15:48:44.844+08:00  INFO 26292 --- [urban-commute-backend] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.urbancommute.UrbanCommuteApplication for test class com.urbancommute.TrafficIntegrationTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::               (v3.5.16)
+
+2026-11-13T15:48:44.893+08:00  INFO 26292 --- [urban-commute-backend] [           main] c.urbancommute.TrafficIntegrationTest    : Starting TrafficIntegrationTest using Java 21.0.12.1 with PID 26292 (started by WindXingyu in D:\WindXingyu\Code\urban-commute-analysis\backend)
+2026-11-13T15:48:44.894+08:00  INFO 26292 --- [urban-commute-backend] [           main] c.urbancommute.TrafficIntegrationTest    : No active profile set, falling back to 1 default profile: "default"
+2026-11-13T15:48:45.263+08:00  INFO 26292 --- [urban-commute-backend] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-6 - Starting...
+2026-11-13T15:48:45.277+08:00  INFO 26292 --- [urban-commute-backend] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-6 - Added connection com.mysql.cj.jdbc.ConnectionImpl@4d58d224
+2026-11-13T15:48:45.278+08:00  INFO 26292 --- [urban-commute-backend] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-6 - Start completed.
+2026-11-13T15:48:45.290+08:00  INFO 26292 --- [urban-commute-backend] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:mysql://127.0.0.1:54521/s3test_64c9e7b1f5ed47dd96745dea5689a758?connectionTimeZone=UTC (MySQL 8.4)
+2026-11-13T15:48:45.327+08:00  INFO 26292 --- [urban-commute-backend] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 7 migrations (execution time 00:00.017s)
+2026-11-13T15:48:45.337+08:00  INFO 26292 --- [urban-commute-backend] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema `s3test_64c9e7b1f5ed47dd96745dea5689a758`: 7
+2026-11-13T15:48:45.338+08:00  INFO 26292 --- [urban-commute-backend] [           main] o.f.core.internal.command.DbMigrate      : Schema `s3test_64c9e7b1f5ed47dd96745dea5689a758` is up to date. No migration necessary.
+2026-11-13T15:48:45.340+08:00  INFO 26292 --- [urban-commute-backend] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:mysql://127.0.0.1:54521/s3test_64c9e7b1f5ed47dd96745dea5689a758?connectionTimeZone=UTC (MySQL 8.4)
+2026-11-13T15:48:45.372+08:00  INFO 26292 --- [urban-commute-backend] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 7 migrations (execution time 00:00.014s)
+2026-11-13T15:48:45.379+08:00  INFO 26292 --- [urban-commute-backend] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema `s3test_64c9e7b1f5ed47dd96745dea5689a758`: 7
+2026-11-13T15:48:45.380+08:00  INFO 26292 --- [urban-commute-backend] [           main] o.f.core.internal.command.DbMigrate      : Schema `s3test_64c9e7b1f5ed47dd96745dea5689a758` is up to date. No migration necessary.
+2026-11-13T15:48:45.434+08:00  INFO 26292 --- [urban-commute-backend] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name users
+2026-11-13T15:48:45.593+08:00  INFO 26292 --- [urban-commute-backend] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-11-13T15:48:45.594+08:00  INFO 26292 --- [urban-commute-backend] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-11-13T15:48:45.594+08:00  INFO 26292 --- [urban-commute-backend] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-11-13T15:48:45.600+08:00  INFO 26292 --- [urban-commute-backend] [           main] c.urbancommute.TrafficIntegrationTest    : Started TrafficIntegrationTest in 0.751 seconds (process running for 80.767)
+2026-11-13T15:48:45.663+08:00  INFO 26292 --- [urban-commute-backend] [           main] com.urbancommute.web.RequestIdFilter     : requestId=579276a2-7bd2-4587-810b-bb624169bb57 method=GET path=/api/v1/traffic/availability status=200
+2026-11-13T15:48:45.678+08:00  INFO 26292 --- [urban-commute-backend] [           main] com.urbancommute.web.RequestIdFilter     : requestId=050508fa-674f-4069-a2ad-a2cf40fcc2d9 method=GET path=/api/v1/traffic/summary status=400
+2026-11-13T15:48:45.705+08:00  INFO 26292 --- [urban-commute-backend] [           main] com.urbancommute.web.RequestIdFilter     : requestId=dac84b99-b679-466c-9258-50f0ae786122 method=GET path=/api/v1/traffic/availability status=200
+2026-11-13T15:48:45.724+08:00  INFO 26292 --- [urban-commute-backend] [           main] com.urbancommute.web.RequestIdFilter     : requestId=1c6c2eda-2126-426f-9471-22f7090dda29 method=GET path=/api/v1/traffic/availability status=200
+2026-11-13T15:48:45.742+08:00  INFO 26292 --- [urban-commute-backend] [           main] com.urbancommute.web.RequestIdFilter     : requestId=a0b01218-8670-41a4-8275-b2bceeb4c6fb method=GET path=/api/v1/traffic/availability status=200
+2026-11-13T15:48:45.756+08:00  INFO 26292 --- [urban-commute-backend] [           main] com.urbancommute.web.RequestIdFilter     : requestId=7d63f295-cbfb-48fd-a36d-877412743a53 method=HEAD path=/api/v1/traffic/availability status=200
+2026-11-13T15:48:45.761+08:00  INFO 26292 --- [urban-commute-backend] [           main] com.urbancommute.web.RequestIdFilter     : requestId=4115fcf5-6240-40dc-9204-2c65c7a4afa5 method=POST path=/api/v1/traffic/availability status=405
+2026-11-13T15:48:45.765+08:00  INFO 26292 --- [urban-commute-backend] [           main] com.urbancommute.web.RequestIdFilter     : requestId=3c2d371e-01b0-401a-b48d-f33d5def48fc method=GET path=/api/v1/traffic/availability status=400
+2026-11-13T15:48:45.802+08:00  INFO 26292 --- [urban-commute-backend] [           main] com.urbancommute.web.RequestIdFilter     : requestId=66ab04a7-a79d-4ab4-a085-c03aa709ce67 method=GET path=/api/v1/traffic/summary status=200
+2026-11-13T15:48:45.815+08:00  INFO 26292 --- [urban-commute-backend] [           main] com.urbancommute.web.RequestIdFilter     : requestId=ac221e6f-4ec8-44c1-aa28-5b5084ae406c method=GET path=/api/v1/traffic/summary status=200
+2026-11-13T15:48:45.827+08:00  INFO 26292 --- [urban-commute-backend] [           main] com.urbancommute.web.RequestIdFilter     : requestId=ba05f7bb-7f2e-434b-8ec1-37903c41aafb method=GET path=/api/v1/traffic/summary status=200
+2026-11-13T15:48:45.860+08:00  INFO 26292 --- [urban-commute-backend] [           main] com.urbancommute.web.RequestIdFilter     : requestId=1d3df2fb-11e1-4ccb-b04d-cfafe03f3172 method=GET path=/api/v1/traffic/roads status=400
+2026-11-13T15:48:45.883+08:00  INFO 26292 --- [urban-commute-backend] [           main] com.urbancommute.web.RequestIdFilter     : requestId=91540005-b0a2-4449-81d1-d88995e9024e method=GET path=/api/v1/traffic/roads status=400
+2026-11-13T15:48:45.910+08:00  INFO 26292 --- [urban-commute-backend] [           main] com.urbancommute.web.RequestIdFilter     : requestId=edef7cc8-1113-48d9-b971-f29ffaa69612 method=GET path=/api/v1/traffic/roads status=400
+2026-11-13T15:48:45.935+08:00  INFO 26292 --- [urban-commute-backend] [           main] com.urbancommute.web.RequestIdFilter     : requestId=f14a9a2f-724b-4d82-96ae-41d5b9b61f7d method=GET path=/api/v1/traffic/roads status=400
+2026-11-13T15:48:45.956+08:00  INFO 26292 --- [urban-commute-backend] [           main] com.urbancommute.web.RequestIdFilter     : requestId=d2041113-0f79-4410-a336-0cfde3fd0d22 method=GET path=/api/v1/traffic/roads status=400
+2026-11-13T15:48:45.978+08:00  INFO 26292 --- [urban-commute-backend] [           main] com.urbancommute.web.RequestIdFilter     : requestId=0345f903-5d69-4741-9ed5-7ef4558f7454 method=GET path=/api/v1/traffic/roads status=400
+2026-11-13T15:48:46.006+08:00  INFO 26292 --- [urban-commute-backend] [           main] com.urbancommute.web.RequestIdFilter     : requestId=d1e75e72-cbf4-4ed6-9265-92a09935bd35 method=GET path=/api/v1/traffic/roads status=400
+2026-11-13T15:48:46.032+08:00  INFO 26292 --- [urban-commute-backend] [           main] com.urbancommute.web.RequestIdFilter     : requestId=f8ccceb6-7cff-4eef-a696-3b78eec577c1 method=GET path=/api/v1/traffic/roads status=400
+2026-11-13T15:48:46.053+08:00  INFO 26292 --- [urban-commute-backend] [           main] com.urbancommute.web.RequestIdFilter     : requestId=a7128128-bdc6-4719-9071-76fb2c20f0f5 method=GET path=/api/v1/traffic/roads status=400
+2026-11-13T15:48:46.082+08:00  INFO 26292 --- [urban-commute-backend] [           main] com.urbancommute.web.RequestIdFilter     : requestId=14efbbd3-b703-4cf6-b513-49a51f8d639c method=GET path=/api/v1/traffic/summary status=200
+2026-11-13T15:48:46.108+08:00  INFO 26292 --- [urban-commute-backend] [           main] com.urbancommute.web.RequestIdFilter     : requestId=4e63d455-c95d-49b4-a80e-2318ca21ee67 method=GET path=/api/v1/traffic/regions status=200
+2026-11-13T15:48:46.131+08:00  INFO 26292 --- [urban-commute-backend] [           main] com.urbancommute.web.RequestIdFilter     : requestId=c6850235-7f1e-4a33-a4d5-3cee6b499e5c method=GET path=/api/v1/traffic/roads status=200
+2026-11-13T15:48:46.160+08:00  INFO 26292 --- [urban-commute-backend] [           main] com.urbancommute.web.RequestIdFilter     : requestId=f76c119f-28ce-494d-ad9f-52aa1bc55ea5 method=GET path=/api/v1/traffic/summary status=400
+2026-11-13T15:48:46.185+08:00  INFO 26292 --- [urban-commute-backend] [           main] com.urbancommute.web.RequestIdFilter     : requestId=aea3a100-28fa-426b-a956-666b6c120c50 method=GET path=/api/v1/traffic/summary status=400
+2026-11-13T15:48:46.207+08:00  INFO 26292 --- [urban-commute-backend] [           main] com.urbancommute.web.RequestIdFilter     : requestId=ffe93b91-6490-4ba2-85c7-85e2d006fbea method=GET path=/api/v1/traffic/summary status=400
+2026-11-13T15:48:46.228+08:00  INFO 26292 --- [urban-commute-backend] [           main] com.urbancommute.web.RequestIdFilter     : requestId=16484615-24ad-4af3-94a8-9f6e6269c01c method=GET path=/api/v1/traffic/summary status=400
+2026-11-13T15:48:46.253+08:00  INFO 26292 --- [urban-commute-backend] [           main] com.urbancommute.web.RequestIdFilter     : requestId=6d68b4a3-52b0-460f-8822-d10373e445e3 method=GET path=/api/v1/traffic/summary status=400
+2026-11-13T15:48:46.276+08:00  INFO 26292 --- [urban-commute-backend] [           main] com.urbancommute.web.RequestIdFilter     : requestId=195ffb3b-7cad-470b-96cc-cdf279aac670 method=GET path=/api/v1/traffic/summary status=400
+2026-11-13T15:48:46.310+08:00  INFO 26292 --- [urban-commute-backend] [           main] com.urbancommute.web.RequestIdFilter     : requestId=a7c6fa0a-4b0e-4ed6-a1f5-5ea2d3dab017 method=GET path=/api/v1/traffic/roads status=200
+2026-11-13T15:48:46.327+08:00  INFO 26292 --- [urban-commute-backend] [           main] com.urbancommute.web.RequestIdFilter     : requestId=2f0c36f9-94ab-41dc-ae20-b05681802870 method=GET path=/api/v1/traffic/roads status=200
+2026-11-13T15:48:46.343+08:00  INFO 26292 --- [urban-commute-backend] [           main] com.urbancommute.web.RequestIdFilter     : requestId=486e0d5f-8035-465b-97ae-5a16c9c9be8e method=GET path=/api/v1/traffic/roads status=200
+2026-11-13T15:48:46.358+08:00  INFO 26292 --- [urban-commute-backend] [           main] com.urbancommute.web.RequestIdFilter     : requestId=bd008c9f-f18b-44a1-acaf-cd985abe435f method=GET path=/api/v1/traffic/roads status=200
+2026-11-13T15:48:46.373+08:00  INFO 26292 --- [urban-commute-backend] [           main] com.urbancommute.web.RequestIdFilter     : requestId=323c2a15-9c2d-4df3-a441-164f63a08857 method=GET path=/api/v1/traffic/roads status=200
+2026-11-13T15:48:46.403+08:00  INFO 26292 --- [urban-commute-backend] [           main] com.urbancommute.web.RequestIdFilter     : requestId=6fdebc13-2b4c-43f6-978e-94d8f35b221d method=GET path=/api/v1/traffic/summary status=200
+2026-11-13T15:48:46.418+08:00  INFO 26292 --- [urban-commute-backend] [           main] com.urbancommute.web.RequestIdFilter     : requestId=bd136ad7-326f-461c-97d7-a1c8705c56e4 method=GET path=/api/v1/traffic/series status=200
+2026-11-13T15:48:46.429+08:00  INFO 26292 --- [urban-commute-backend] [           main] com.urbancommute.web.RequestIdFilter     : requestId=5ace8074-5b6c-458d-9ac2-9929efd75183 method=GET path=/api/v1/traffic/regions status=200
+2026-11-13T15:48:46.442+08:00  INFO 26292 --- [urban-commute-backend] [           main] com.urbancommute.web.RequestIdFilter     : requestId=011c7843-6a39-4b66-8709-c56accbe17d9 method=GET path=/api/v1/traffic/roads status=200
+2026-11-13T15:48:46.473+08:00  INFO 26292 --- [urban-commute-backend] [           main] com.urbancommute.web.RequestIdFilter     : requestId=d2c78ea0-1881-4e96-841e-f8665748d793 method=GET path=/api/v1/traffic/summary status=200
+2026-11-13T15:48:46.484+08:00  INFO 26292 --- [urban-commute-backend] [           main] com.urbancommute.web.RequestIdFilter     : requestId=64925935-3744-4f5a-986b-b8c9bf69c7ca method=GET path=/api/v1/traffic/summary status=200
+2026-11-13T15:48:46.495+08:00  INFO 26292 --- [urban-commute-backend] [           main] com.urbancommute.web.RequestIdFilter     : requestId=f87081b4-8d09-46be-9920-db04c452ee41 method=GET path=/api/v1/traffic/summary status=400
+2026-11-13T15:48:46.504+08:00  INFO 26292 --- [urban-commute-backend] [           main] com.urbancommute.web.RequestIdFilter     : requestId=a13fb424-3ae5-4a49-bc9a-0b8d714ef979 method=GET path=/api/v1/traffic/summary status=400
+2026-11-13T15:48:46.511+08:00  INFO 26292 --- [urban-commute-backend] [           main] com.urbancommute.web.RequestIdFilter     : requestId=2752c438-a4da-4650-ab38-8e5248d25f2d method=GET path=/api/v1/traffic/summary status=400
+2026-11-13T15:48:46.539+08:00  INFO 26292 --- [urban-commute-backend] [           main] com.urbancommute.web.RequestIdFilter     : requestId=b47b706c-a1a0-4f58-bc9f-b84e99bdc60b method=GET path=/api/v1/traffic/series status=200
+2026-11-13T15:48:46.553+08:00  INFO 26292 --- [urban-commute-backend] [           main] com.urbancommute.web.RequestIdFilter     : requestId=1d9e9cab-3926-45d7-b4a1-a3d635d948f8 method=GET path=/api/v1/traffic/series status=200
+2026-11-13T15:48:46.566+08:00  INFO 26292 --- [urban-commute-backend] [           main] com.urbancommute.web.RequestIdFilter     : requestId=0be87e1a-51f6-424f-94c1-477f9bf59463 method=GET path=/api/v1/traffic/summary status=200
+2026-11-13T15:48:46.590+08:00  INFO 26292 --- [urban-commute-backend] [           main] com.urbancommute.web.RequestIdFilter     : requestId=b7eabd1f-0ffa-4fac-ba37-089fea236e37 method=POST path=/api/v1/traffic/summary status=405
+2026-11-13T15:48:46.596+08:00  INFO 26292 --- [urban-commute-backend] [           main] com.urbancommute.web.RequestIdFilter     : requestId=249fd52e-84ba-4fe6-9b37-4061b353fb67 method=GET path=/api/v1/traffic/summary status=406
+2026-11-13T15:48:46.600+08:00  INFO 26292 --- [urban-commute-backend] [           main] com.urbancommute.web.RequestIdFilter     : requestId=ef4fe09b-ab25-4d5a-8cc4-80a3b0f1cf42 method=GET path=/api/v1/traffic/summary status=400
+2026-11-13T15:48:46.602+08:00  INFO 26292 --- [urban-commute-backend] [           main] com.urbancommute.web.RequestIdFilter     : requestId=9807b61f-1664-4025-a8d4-0f7940e5fc38 method=GET path=/api/v1/traffic/series status=400
+2026-11-13T15:48:46.605+08:00  INFO 26292 --- [urban-commute-backend] [           main] com.urbancommute.web.RequestIdFilter     : requestId=47d02320-209c-426a-8bf6-db2bf8b73013 method=GET path=/api/v1/traffic/series status=400
+[INFO] Tests run: 24, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.778 s -- in com.urbancommute.TrafficIntegrationTest
+[INFO] Running com.urbancommute.WarehouseIntegrationTest
+2026-11-13T15:48:46.627+08:00  INFO 26292 --- [urban-commute-backend] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.urbancommute.WarehouseIntegrationTest]: WarehouseIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-11-13T15:48:46.635+08:00  INFO 26292 --- [urban-commute-backend] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.urbancommute.UrbanCommuteApplication for test class com.urbancommute.WarehouseIntegrationTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::               (v3.5.16)
+
+2026-11-13T15:48:46.711+08:00  INFO 26292 --- [urban-commute-backend] [           main] c.urbancommute.WarehouseIntegrationTest  : Starting WarehouseIntegrationTest using Java 21.0.12.1 with PID 26292 (started by WindXingyu in D:\WindXingyu\Code\urban-commute-analysis\backend)
+2026-11-13T15:48:46.712+08:00  INFO 26292 --- [urban-commute-backend] [           main] c.urbancommute.WarehouseIntegrationTest  : No active profile set, falling back to 1 default profile: "default"
+2026-11-13T15:48:47.132+08:00  INFO 26292 --- [urban-commute-backend] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-7 - Starting...
+2026-11-13T15:48:47.156+08:00  INFO 26292 --- [urban-commute-backend] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-7 - Added connection com.mysql.cj.jdbc.ConnectionImpl@2f9a624c
+2026-11-13T15:48:47.156+08:00  INFO 26292 --- [urban-commute-backend] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-7 - Start completed.
+2026-11-13T15:48:47.173+08:00  INFO 26292 --- [urban-commute-backend] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:mysql://127.0.0.1:54521/s3test_64c9e7b1f5ed47dd96745dea5689a758?connectionTimeZone=UTC (MySQL 8.4)
+2026-11-13T15:48:47.227+08:00  INFO 26292 --- [urban-commute-backend] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 7 migrations (execution time 00:00.025s)
+2026-11-13T15:48:47.235+08:00  INFO 26292 --- [urban-commute-backend] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema `s3test_64c9e7b1f5ed47dd96745dea5689a758`: 7
+2026-11-13T15:48:47.237+08:00  INFO 26292 --- [urban-commute-backend] [           main] o.f.core.internal.command.DbMigrate      : Schema `s3test_64c9e7b1f5ed47dd96745dea5689a758` is up to date. No migration necessary.
+2026-11-13T15:48:47.239+08:00  INFO 26292 --- [urban-commute-backend] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:mysql://127.0.0.1:54521/s3test_64c9e7b1f5ed47dd96745dea5689a758?connectionTimeZone=UTC (MySQL 8.4)
+2026-11-13T15:48:47.278+08:00  INFO 26292 --- [urban-commute-backend] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 7 migrations (execution time 00:00.017s)
+2026-11-13T15:48:47.287+08:00  INFO 26292 --- [urban-commute-backend] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema `s3test_64c9e7b1f5ed47dd96745dea5689a758`: 7
+2026-11-13T15:48:47.287+08:00  INFO 26292 --- [urban-commute-backend] [           main] o.f.core.internal.command.DbMigrate      : Schema `s3test_64c9e7b1f5ed47dd96745dea5689a758` is up to date. No migration necessary.
+2026-11-13T15:48:47.363+08:00  INFO 26292 --- [urban-commute-backend] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name users
+2026-11-13T15:48:47.472+08:00  INFO 26292 --- [urban-commute-backend] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-11-13T15:48:47.472+08:00  INFO 26292 --- [urban-commute-backend] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-11-13T15:48:47.472+08:00  INFO 26292 --- [urban-commute-backend] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-11-13T15:48:47.479+08:00  INFO 26292 --- [urban-commute-backend] [           main] c.urbancommute.WarehouseIntegrationTest  : Started WarehouseIntegrationTest in 0.828 seconds (process running for 82.646)
+2026-11-13T15:48:47.530+08:00  INFO 26292 --- [urban-commute-backend] [           main] com.urbancommute.web.RequestIdFilter     : requestId=20b4d56a-db4a-45b0-8fd3-adcf056ac778 method=GET path=/api/v1/warehouse/metrics status=200
+2026-11-13T15:48:47.537+08:00  INFO 26292 --- [urban-commute-backend] [           main] com.urbancommute.web.RequestIdFilter     : requestId=ceeb1625-da1f-4ee6-9b3d-670c499261e7 method=GET path=/api/v1/warehouse/metrics status=200
+2026-11-13T15:48:47.559+08:00  INFO 26292 --- [urban-commute-backend] [           main] com.urbancommute.web.RequestIdFilter     : requestId=f28d8967-b85c-4535-9d53-ffffcec6bb63 method=GET path=/api/v1/warehouse/metrics status=200
+2026-11-13T15:48:47.564+08:00  INFO 26292 --- [urban-commute-backend] [           main] com.urbancommute.web.RequestIdFilter     : requestId=656ccb94-8bff-4bdb-b77f-0ef0bc264004 method=GET path=/api/v1/warehouse/metrics status=200
+2026-11-13T15:48:47.592+08:00  INFO 26292 --- [urban-commute-backend] [           main] com.urbancommute.web.RequestIdFilter     : requestId=a91c8cc7-6efb-45e6-b4ba-4fa31f3a4723 method=GET path=/api/v1/warehouse/metrics status=200
+2026-11-13T15:48:47.609+08:00  INFO 26292 --- [urban-commute-backend] [           main] com.urbancommute.web.RequestIdFilter     : requestId=291e9076-c686-448d-91e4-99a4335a9c9c method=GET path=/api/v1/warehouse/metrics status=200
+2026-11-13T15:48:47.632+08:00  INFO 26292 --- [urban-commute-backend] [           main] com.urbancommute.web.RequestIdFilter     : requestId=95671a34-1102-4a21-ba39-f68428ae7f94 method=GET path=/api/v1/warehouse/metrics status=400
+2026-11-13T15:48:47.650+08:00  INFO 26292 --- [urban-commute-backend] [           main] com.urbancommute.web.RequestIdFilter     : requestId=f67890a5-c616-46af-ba1d-fe4c365bfc23 method=GET path=/api/v1/warehouse/metrics status=400
+2026-11-13T15:48:47.666+08:00  INFO 26292 --- [urban-commute-backend] [           main] com.urbancommute.web.RequestIdFilter     : requestId=7f1169d5-4d82-414e-b0c0-5f15d226c9c2 method=GET path=/api/v1/warehouse/metrics status=400
+2026-11-13T15:48:47.682+08:00  INFO 26292 --- [urban-commute-backend] [           main] com.urbancommute.web.RequestIdFilter     : requestId=bb499c83-a822-468a-ba45-5c147d71f233 method=GET path=/api/v1/warehouse/metrics status=400
+2026-11-13T15:48:47.697+08:00  INFO 26292 --- [urban-commute-backend] [           main] com.urbancommute.web.RequestIdFilter     : requestId=504e7d72-5765-4429-8484-ffcac7301d7f method=GET path=/api/v1/warehouse/metrics status=400
+2026-11-13T15:48:47.715+08:00  INFO 26292 --- [urban-commute-backend] [           main] com.urbancommute.web.RequestIdFilter     : requestId=01c8c84d-301c-4409-8621-b7ae14c9f55a method=GET path=/api/v1/warehouse/metrics status=400
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.101 s -- in com.urbancommute.WarehouseIntegrationTest
+[INFO]
+[INFO] Results:
+[INFO]
+[INFO] Tests run: 149, Failures: 0, Errors: 0, Skipped: 0
+[INFO]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  01:36 min
+[INFO] Finished at: 2026-11-13T15:48:49+08:00
+[INFO] ------------------------------------------------------------------------

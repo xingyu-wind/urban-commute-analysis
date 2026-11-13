@@ -1,0 +1,222 @@
+{
+  "imports": [
+    {
+      "id": "0cbe92f8-ab0b-4853-ae88-81c25d3b9bab",
+      "input_sha256": "99305c0b29f63edb1b958990f11d23da7fd7d9488b247e345f3b8be2ad072de8",
+      "configuration_sha256": "af73134009119d6de63748314497ee3870e55a9ae479f0ba2f9fc69e62398b9e",
+      "confirmed_by": "s8-admin",
+      "confirmed_at": "2026-11-13 07:50:33.189000"
+    },
+    {
+      "id": "203d2b46-ffca-4063-90e4-426c2ecb3077",
+      "input_sha256": "c0c5eb2718ccb8d794de39b4ba3b36f555059e72f6b7c9c3a1343cbbf78c2ed8",
+      "configuration_sha256": "9aba0a4583fe3acf0c7e840ad234f6adc7cfbd309e3c51a87dad46989edfc8e7",
+      "confirmed_by": "s8-admin",
+      "confirmed_at": "2026-11-13 07:50:54.034000"
+    },
+    {
+      "id": "5e1745fc-cda6-400b-84cd-a895724d6d6d",
+      "input_sha256": "99305c0b29f63edb1b958990f11d23da7fd7d9488b247e345f3b8be2ad072de8",
+      "configuration_sha256": "06c9d7ff55a850ef0d793a0e83189ceb25c9213214116136cdd00bf6f7eb3ea1",
+      "confirmed_by": "s8-admin",
+      "confirmed_at": "2026-11-13 07:51:21.315000"
+    },
+    {
+      "id": "6ca7dbce-6116-4e85-adfe-b82e58df0736",
+      "input_sha256": "99305c0b29f63edb1b958990f11d23da7fd7d9488b247e345f3b8be2ad072de8",
+      "configuration_sha256": "0c59d5366facf85ece7b678c62522aa020a22a8a94aba148a3107a41d769a5a9",
+      "confirmed_by": "s8-admin",
+      "confirmed_at": "2026-11-13 07:51:05.833000"
+    },
+    {
+      "id": "e7ffb204-8c64-4e47-8960-b3d5859b80de",
+      "input_sha256": "99305c0b29f63edb1b958990f11d23da7fd7d9488b247e345f3b8be2ad072de8",
+      "configuration_sha256": "6c888d905eb0f79cbf59b144d50e6908768d509b4fd68265874feab1f7378c89",
+      "confirmed_by": "s8-admin",
+      "confirmed_at": "2026-11-13 07:52:23.230000"
+    },
+    {
+      "id": "f9c9e796-758c-43c8-8008-15999d9fa9ec",
+      "input_sha256": "82bc2bdc371afc162289f6b5c5a306b6af9d074a0bb702add85196633e13db7c",
+      "configuration_sha256": "15b049cd7f68bd063c63e1cd0464fd42e23f94ba2267a39b07bf3f3b0145b872",
+      "confirmed_by": "s8-admin",
+      "confirmed_at": "2026-11-13 07:51:32.667000"
+    }
+  ],
+  "jobs": [
+    {
+      "id": "5400e9aa-1f19-4b50-833d-83e5e3ec49be",
+      "import_id": "e7ffb204-8c64-4e47-8960-b3d5859b80de",
+      "status": "SUCCEEDED",
+      "attempts": 1,
+      "operated_by": "s8-admin",
+      "input_sha256": "99305c0b29f63edb1b958990f11d23da7fd7d9488b247e345f3b8be2ad072de8",
+      "mapping_sha256": "6c888d905eb0f79cbf59b144d50e6908768d509b4fd68265874feab1f7378c89",
+      "output_sha256": "29ca55622503de7fe8ae1b23126eac05b21960f99d595c527846d9a9c57360fb",
+      "error_code": null
+    },
+    {
+      "id": "5ae610ab-8e2c-4413-bd3e-24fe755aa5e5",
+      "import_id": "6ca7dbce-6116-4e85-adfe-b82e58df0736",
+      "status": "SUCCEEDED",
+      "attempts": 2,
+      "operated_by": "s8-admin",
+      "input_sha256": "99305c0b29f63edb1b958990f11d23da7fd7d9488b247e345f3b8be2ad072de8",
+      "mapping_sha256": "0c59d5366facf85ece7b678c62522aa020a22a8a94aba148a3107a41d769a5a9",
+      "output_sha256": "29ca55622503de7fe8ae1b23126eac05b21960f99d595c527846d9a9c57360fb",
+      "error_code": null
+    },
+    {
+      "id": "b40b40a8-b1eb-4841-883c-116d44957360",
+      "import_id": "0cbe92f8-ab0b-4853-ae88-81c25d3b9bab",
+      "status": "SUCCEEDED",
+      "attempts": 1,
+      "operated_by": "s8-admin",
+      "input_sha256": "99305c0b29f63edb1b958990f11d23da7fd7d9488b247e345f3b8be2ad072de8",
+      "mapping_sha256": "af73134009119d6de63748314497ee3870e55a9ae479f0ba2f9fc69e62398b9e",
+      "output_sha256": "29ca55622503de7fe8ae1b23126eac05b21960f99d595c527846d9a9c57360fb",
+      "error_code": null
+    },
+    {
+      "id": "b9aaf82a-c48a-4152-8393-1565fd0b516a",
+      "import_id": "f9c9e796-758c-43c8-8008-15999d9fa9ec",
+      "status": "FAILED",
+      "attempts": 3,
+      "operated_by": "s8-admin",
+      "input_sha256": "82bc2bdc371afc162289f6b5c5a306b6af9d074a0bb702add85196633e13db7c",
+      "mapping_sha256": "15b049cd7f68bd063c63e1cd0464fd42e23f94ba2267a39b07bf3f3b0145b872",
+      "output_sha256": null,
+      "error_code": "ADAPTER_REJECTED"
+    },
+    {
+      "id": "d2511a12-4e9f-4d5e-9e5b-85e5866bc066",
+      "import_id": "203d2b46-ffca-4063-90e4-426c2ecb3077",
+      "status": "SUCCEEDED",
+      "attempts": 1,
+      "operated_by": "s8-admin",
+      "input_sha256": "c0c5eb2718ccb8d794de39b4ba3b36f555059e72f6b7c9c3a1343cbbf78c2ed8",
+      "mapping_sha256": "9aba0a4583fe3acf0c7e840ad234f6adc7cfbd309e3c51a87dad46989edfc8e7",
+      "output_sha256": "29ca55622503de7fe8ae1b23126eac05b21960f99d595c527846d9a9c57360fb",
+      "error_code": null
+    },
+    {
+      "id": "d981b6e3-ae81-404a-a197-a73c0298f99d",
+      "import_id": "5e1745fc-cda6-400b-84cd-a895724d6d6d",
+      "status": "FAILED",
+      "attempts": 1,
+      "operated_by": "s8-admin",
+      "input_sha256": "99305c0b29f63edb1b958990f11d23da7fd7d9488b247e345f3b8be2ad072de8",
+      "mapping_sha256": "06c9d7ff55a850ef0d793a0e83189ceb25c9213214116136cdd00bf6f7eb3ea1",
+      "output_sha256": null,
+      "error_code": "ADAPTER_REJECTED"
+    }
+  ],
+  "audit": [
+    {
+      "action": "ACCESS_DENIED",
+      "outcome": "DENIED",
+      "n": 178
+    },
+    {
+      "action": "AUTH_REQUIRED",
+      "outcome": "DENIED",
+      "n": 96
+    },
+    {
+      "action": "CONFIRM",
+      "outcome": "ADAPTER_REJECTED",
+      "n": 1
+    },
+    {
+      "action": "CONFIRM",
+      "outcome": "ALREADY_CONFIRMED",
+      "n": 1
+    },
+    {
+      "action": "CONFIRM",
+      "outcome": "SUCCESS",
+      "n": 6
+    },
+    {
+      "action": "IMPORT",
+      "outcome": "DUPLICATE",
+      "n": 2
+    },
+    {
+      "action": "IMPORT",
+      "outcome": "RUNNING",
+      "n": 6
+    },
+    {
+      "action": "IMPORT",
+      "outcome": "UNCONFIRMED",
+      "n": 1
+    },
+    {
+      "action": "IMPORT_FINISHED",
+      "outcome": "ADAPTER_REJECTED",
+      "n": 5
+    },
+    {
+      "action": "IMPORT_FINISHED",
+      "outcome": "SUCCEEDED",
+      "n": 4
+    },
+    {
+      "action": "LOGIN",
+      "outcome": "SUCCESS",
+      "n": 5
+    },
+    {
+      "action": "LOGIN_FAILED",
+      "outcome": "DENIED",
+      "n": 1
+    },
+    {
+      "action": "LOGOUT",
+      "outcome": "SUCCESS",
+      "n": 1
+    },
+    {
+      "action": "RETRY",
+      "outcome": "NOT_RETRYABLE",
+      "n": 2
+    },
+    {
+      "action": "RETRY",
+      "outcome": "RUNNING",
+      "n": 3
+    },
+    {
+      "action": "UPLOAD",
+      "outcome": "ADAPTER_REJECTED",
+      "n": 6
+    },
+    {
+      "action": "UPLOAD",
+      "outcome": "FILE_SIZE",
+      "n": 1
+    },
+    {
+      "action": "UPLOAD",
+      "outcome": "FILE_TYPE",
+      "n": 1
+    },
+    {
+      "action": "UPLOAD",
+      "outcome": "INVALID_FILENAME",
+      "n": 3
+    },
+    {
+      "action": "UPLOAD",
+      "outcome": "SUCCESS",
+      "n": 6
+    }
+  ],
+  "observationRows": 0,
+  "warehousePointerRows": 0,
+  "predictionPointerRows": 0,
+  "multipartFiles": 0,
+  "passwordHashes": "BCrypt cost 12; no plaintext",
+  "schema": "s3test_8724206629964ab5bdd0e6d9767d157e"
+}

@@ -1,0 +1,6 @@
+2026-11-13T09:45:30.295+08:00  INFO 31648 --- [urban-commute-backend] [.1-49885-exec-4] com.urbancommute.web.RequestIdFilter     : requestId=6072b3da-df0d-43d6-b01e-b8673448ab61 method=GET path=/api/v1/auth/me status=200
+2026-11-13T09:45:30.313+08:00  INFO 31648 --- [urban-commute-backend] [.1-49885-exec-1] com.urbancommute.web.RequestIdFilter     : requestId=a9c90582-8c1d-4e77-8943-2088482d330c method=GET path=/api/v1/auth/me status=200
+2026-11-13T09:45:30.611+08:00  INFO 31648 --- [urban-commute-backend] [.1-49885-exec-2] com.urbancommute.web.RequestIdFilter     : requestId=dfb46601-7049-442b-aef5-93d27e07a9bb method=POST path=/api/v1/auth/logout status=200
+2026-11-13T09:45:30.635+08:00  INFO 31648 --- [urban-commute-backend] [.1-49885-exec-5] com.urbancommute.web.RequestIdFilter     : requestId=02a90150-95f0-4be6-8bf8-929e59eab874 method=GET path=/api/v1/auth/me status=401
+2026-11-13T09:45:34.234+08:00 ERROR 31648 --- [urban-commute-backend] [.1-49885-exec-7] c.urbancommute.web.ApiExceptionHandler   : requestId=5feab807-0376-4ff6-99e0-b6cbc440ef2a unexpected server exception type=DataIntegrityViolationException
+2026-11-13T09:45:34.237+08:00  INFO 31648 --- [urban-commute-backend] [.1-49885-exec-7] com.urbancommute.web.RequestIdFilter     : requestId=5feab807-0376-4ff6-99e0-b6cbc440ef2a method=POST path=/api/v1/operations/uploads status=500

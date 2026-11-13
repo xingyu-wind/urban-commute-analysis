@@ -1,0 +1,226 @@
+{
+  "backend-package.txt": {
+    "bytes": 2199,
+    "sha256": "b641ae3448ae8b5ea0efe99f7512d2be4489bd5b9936b6e0c86ffe2ab24ad7c3"
+  },
+  "baseline/cases/01-inflight-logout.json": {
+    "bytes": 2065,
+    "sha256": "3fa67cdbf305d436659606492e9d60a92d7b898354815d95f2a393d19830afa6"
+  },
+  "baseline/cases/02-inflight-logout.json": {
+    "bytes": 2065,
+    "sha256": "b97bcb38afa9bd8d03cda0c795d9998879057e49aed5f508a8dc063f8684d724"
+  },
+  "baseline/cases/03-inflight-logout.json": {
+    "bytes": 2065,
+    "sha256": "2a20b629d69912dde708e391fec155eda0cb025dd4c07491dd39132d5d38cbdd"
+  },
+  "baseline/checks/maven.txt": {
+    "bytes": 25144,
+    "sha256": "722bb7d0d7b95817d20e734f44c5c632676a7af9210037c38b72e732bc554539"
+  },
+  "baseline/checks/result.json": {
+    "bytes": 295,
+    "sha256": "fa0c5cf50e98a2c8ff6b95be967c01e89e610e08a95e0c6e5ba0e084ca8d1a7a"
+  },
+  "baseline/database.json": {
+    "bytes": 281,
+    "sha256": "0cb3b5e3c18a76fe0a67f305da1d655017cc58894509663b7568bf34c025e52f"
+  },
+  "baseline/lifecycle.json": {
+    "bytes": 129,
+    "sha256": "6db343668a8baf0b0c959a6d8980e5f1034013bb45560e2b756392dccab0c4f5"
+  },
+  "contracts.txt": {
+    "bytes": 1929,
+    "sha256": "b6cc9e78671bd00cf7773a1ff8c67ec5c49d292612add2338f3e4a4ffc0c1f96"
+  },
+  "final/cases/01-inflight-logout.json": {
+    "bytes": 1362,
+    "sha256": "576b0fecb4fe36708b55f4ef822900dfd9dcf66716151f57928f855b95bcea82"
+  },
+  "final/cases/02-inflight-logout.json": {
+    "bytes": 1454,
+    "sha256": "28d33e8549f77187b74239e94b1a30a8471a20c97d144bfff831e30efcc95ef5"
+  },
+  "final/cases/03-inflight-logout.json": {
+    "bytes": 1546,
+    "sha256": "97f8f0a1be796e10267daa45beedbdcfc94b82739934bca29d0c4cce05efc8d0"
+  },
+  "final/cases/04-completed-before-logout.json": {
+    "bytes": 1345,
+    "sha256": "6ce56325dae4f4a5c9d6c81647628cc07fc696c013743e1dceceb7cdc6f455db"
+  },
+  "final/cases/05-old-request-after-relogin.json": {
+    "bytes": 1840,
+    "sha256": "6d3e79c02185e064b56acdad86945ac292eb9bc07cc2f9994d269063a164e6b8"
+  },
+  "final/cases/06-new-request-after-relogin.json": {
+    "bytes": 2258,
+    "sha256": "18e0b8539e6671d71612893bb73f85bb553b06bf9fa4f034c6ad82e2f4380530"
+  },
+  "final/cases/07-after-logout-denied.json": {
+    "bytes": 1168,
+    "sha256": "c8bfaccd6733e6691787e91a7878d457e09b0d991c6d78911a35a5e1f344b92b"
+  },
+  "final/cases/08-reader-denied.json": {
+    "bytes": 1263,
+    "sha256": "055a37a29118f7edb489f6c600e228b5edaf88d70509ca89eba5e760d6141cf5"
+  },
+  "final/cases/09-parser-failure-during-logout.json": {
+    "bytes": 1844,
+    "sha256": "a4345b8e47f872d9b7596548fcd14be651101eb06afc86f438a7bb6ba1d85fcd"
+  },
+  "final/cases/10-audit-constraint-rollback.json": {
+    "bytes": 2529,
+    "sha256": "5dfac82947dae3469922c3b73e7f050351cd97029fd50f5a208f80a88611707f"
+  },
+  "final/cases/final-state.json": {
+    "bytes": 10649,
+    "sha256": "3cd74fc8a7b778e4a43f2c0744c132a2a4873f28dc880b9d5b6f5124a4ee28e4"
+  },
+  "final/checks/maven.txt": {
+    "bytes": 97092,
+    "sha256": "2ac939f90d54955a73968038bfc467591c543bca9509d35f45f423130829e514"
+  },
+  "final/checks/result.json": {
+    "bytes": 218,
+    "sha256": "3d3dda7971fba1e80a1ad44a58d4d29cc1d31f5b7f47db7eb58ffd30f869ee0a"
+  },
+  "final/database.json": {
+    "bytes": 281,
+    "sha256": "d1e474c75f0ec0b87ea079fbe72dd313151310f2a8db23de56c893bb60e3fa26"
+  },
+  "final/lifecycle.json": {
+    "bytes": 129,
+    "sha256": "6db343668a8baf0b0c959a6d8980e5f1034013bb45560e2b756392dccab0c4f5"
+  },
+  "final-services.json": {
+    "bytes": 273,
+    "sha256": "1773fd5246d5eadf065be90796a26117407cb1e1b5455e1e25da99dac13f8aa9"
+  },
+  "fixed-01/checks/maven.txt": {
+    "bytes": 32490,
+    "sha256": "504d7754cbe3e293eeff56092e1b312bc9594e8de75b216924eecd2633b1b96a"
+  },
+  "fixed-01/checks/result.json": {
+    "bytes": 274,
+    "sha256": "efd3115f55a4824cc580801e406a323a31e7a6fab3131ea59cd5be8aa8a7aec5"
+  },
+  "fixed-01/database.json": {
+    "bytes": 281,
+    "sha256": "f1434f6099e7eb35b3cdcdac822828732d4bb28a0928e439d665dbbeb43d111b"
+  },
+  "fixed-01/lifecycle.json": {
+    "bytes": 129,
+    "sha256": "6db343668a8baf0b0c959a6d8980e5f1034013bb45560e2b756392dccab0c4f5"
+  },
+  "fixed-02/checks/maven.txt": {
+    "bytes": 97087,
+    "sha256": "94077459c758fd4a956a8416150311bdbb2fd9cf252da1afc3ec8ded0d3dd966"
+  },
+  "fixed-02/checks/result.json": {
+    "bytes": 218,
+    "sha256": "5d12b690e8555ca19d0124c0b8cbb6b6652eaffbd2e2c9e250965c35f636cf38"
+  },
+  "fixed-02/database.json": {
+    "bytes": 281,
+    "sha256": "554cbddca627a4bf37b647bfec7921b45607a8e464ca5f1edefb2feab4006078"
+  },
+  "fixed-02/lifecycle.json": {
+    "bytes": 129,
+    "sha256": "6db343668a8baf0b0c959a6d8980e5f1034013bb45560e2b756392dccab0c4f5"
+  },
+  "opt-in-test.txt": {
+    "bytes": 2181,
+    "sha256": "3d086077958f42a213f642cfad2baa47563d08e7e0286c424dbca64410b2f9a3"
+  },
+  "original-request.txt": {
+    "bytes": 1365,
+    "sha256": "4b275163ede238e977893f4704d3d4827ca6af86453749aa308308e33a6688a1"
+  },
+  "product/acceptance/checks/summary.json": {
+    "bytes": 529,
+    "sha256": "b127902af912299a2f68f584a8e6a1382191fa8ba24488e2f2650b368fbad8be"
+  },
+  "product/acceptance/database.json": {
+    "bytes": 281,
+    "sha256": "b4a5d030172d40232d65fe09aad495656dc1933e699e29bd3763c9dd1322af2b"
+  },
+  "product/browser/actual-prediction.json": {
+    "bytes": 12863,
+    "sha256": "e1d12cee5377256a6199c484dea6f93e3bd74213d7d1e09231407aa399ccf17f"
+  },
+  "product/browser/alpha-reconciliation.json": {
+    "bytes": 707,
+    "sha256": "75a1269b3f0630619e99e508c6712fb3aa9648dc575ca92a346fcd92da3d5ff8"
+  },
+  "product/browser/beta-reconciliation.json": {
+    "bytes": 689,
+    "sha256": "45e37505bd01a2cde147b08a9c6074eb392b6d900eddaf27b320e688a9347e87"
+  },
+  "product/browser/browser-results.json": {
+    "bytes": 8976,
+    "sha256": "9652607bbaef027dd73a396cc17286b5343ff684595afc063ce7cd5f9d05dc34"
+  },
+  "product/browser.txt": {
+    "bytes": 1690,
+    "sha256": "71845d872e3396d172a30d60afd5198727572f770c6c990ba2e25502fd5a73d0"
+  },
+  "product/java.txt": {
+    "bytes": 58322,
+    "sha256": "04a66858e15cd25e412771c6270cd8a41e7eeda69ac62b546392ccec10059f14"
+  },
+  "product/lifecycle.json": {
+    "bytes": 129,
+    "sha256": "6db343668a8baf0b0c959a6d8980e5f1034013bb45560e2b756392dccab0c4f5"
+  },
+  "product/vite.txt": {
+    "bytes": 73,
+    "sha256": "6fb200e5c8508e419d50f947867b3f97164d1713ba30b9a304b916fddbde725f"
+  },
+  "security/acceptance/database.json": {
+    "bytes": 281,
+    "sha256": "42ceb2f5773ad568762f2f2c7dce0b054528647dd64c190b855254d44e19321d"
+  },
+  "security/acceptance/security/database.json": {
+    "bytes": 6926,
+    "sha256": "a6baa60ab4d478457c180e2620b6f8ac588f992b5cc26ed300cc1aa48c793822"
+  },
+  "security/acceptance/security/filesystem.json": {
+    "bytes": 1818,
+    "sha256": "90eb4d664af207836fd168be0ff20c1a56d948902068fe1d99edf9f9733bdebc"
+  },
+  "security/acceptance/security/http.json": {
+    "bytes": 232891,
+    "sha256": "59d5cba722e1a4c72acfdaa6e0ddf439e1b0865f6bc6ccab4998f813cf8c7ad3"
+  },
+  "security/acceptance/security/s9-denied-writes.json": {
+    "bytes": 405,
+    "sha256": "7a63d6a230d6f2b70814d7707a14cb1d11b4be1dd34cc3fd72b1dd20601e7c63"
+  },
+  "security/acceptance/security/summary.json": {
+    "bytes": 234,
+    "sha256": "ca6b9493698c51f50024ff9106f14cc589ce6c4291e065a166f25a5755dc673f"
+  },
+  "security/browser/summary.json": {
+    "bytes": 609,
+    "sha256": "198ad5be8db558ea7c47b991fc31c610628313c78ab9d4bc0f7d90308acd3986"
+  },
+  "security/browser.txt": {
+    "bytes": 17,
+    "sha256": "c85fd6b543c2ff755ced1f1be9a3d787f927c981100082bdbf4a96c8cd3ebd05"
+  },
+  "security/java.txt": {
+    "bytes": 129202,
+    "sha256": "0eab2fb4418e10e9664f52600370a45f1dfae433bc2d7dea9bfcd0c63098f194"
+  },
+  "security/lifecycle.json": {
+    "bytes": 129,
+    "sha256": "6db343668a8baf0b0c959a6d8980e5f1034013bb45560e2b756392dccab0c4f5"
+  },
+  "validation.json": {
+    "bytes": 4798,
+    "sha256": "ae20220949fd71086ca2741c4d9b213d095c8f33d6cc91c3ff66de719d7fd9c5"
+  }
+}

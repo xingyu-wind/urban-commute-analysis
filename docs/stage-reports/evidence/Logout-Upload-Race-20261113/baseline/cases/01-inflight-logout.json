@@ -1,0 +1,53 @@
+{
+  "case" : "inflight-logout",
+  "httpStatus" : 500,
+  "responseRequestId" : "a5aa8f8f-b8a4-4e97-af44-234d2dfc7bec",
+  "events" : [ {
+    "order" : 1,
+    "event" : "login_completed",
+    "dynamicRequestActor" : "race-admin-a"
+  }, {
+    "order" : 2,
+    "event" : "upload_service_enter",
+    "dynamicRequestActor" : "race-admin-a",
+    "requestId" : "a5aa8f8f-b8a4-4e97-af44-234d2dfc7bec"
+  }, {
+    "order" : 3,
+    "event" : "parser_enter_blocked",
+    "dynamicRequestActor" : "race-admin-a",
+    "requestId" : "a5aa8f8f-b8a4-4e97-af44-234d2dfc7bec"
+  }, {
+    "order" : 4,
+    "event" : "logout_completed",
+    "dynamicRequestActor" : null
+  }, {
+    "order" : 5,
+    "event" : "parser_released",
+    "dynamicRequestActor" : null,
+    "requestId" : "a5aa8f8f-b8a4-4e97-af44-234d2dfc7bec"
+  }, {
+    "order" : 6,
+    "event" : "upload_service_leave",
+    "dynamicRequestActor" : null,
+    "requestId" : "a5aa8f8f-b8a4-4e97-af44-234d2dfc7bec"
+  } ],
+  "sqlFailures" : [ {
+    "table" : "managed_import",
+    "sqlState" : "23000",
+    "mysqlCode" : 1048,
+    "constraintMessage" : "Column 'created_by' cannot be null",
+    "transactionActive" : true,
+    "applicationFrames" : [ "com.urbancommute.security.Operations.lambda$upload$1(Operations.java:69)", "com.urbancommute.security.Operations.upload(Operations.java:68)", "com.urbancommute.security.Operations.upload(Operations.java:51)", "com.urbancommute.security.OperationsController.upload(OperationsController.java:14)" ]
+  }, {
+    "table" : "security_audit",
+    "sqlState" : "23000",
+    "mysqlCode" : 1048,
+    "constraintMessage" : "Column 'actor' cannot be null",
+    "transactionActive" : false,
+    "applicationFrames" : [ "com.urbancommute.security.Audit.record(Audit.java:13)", "com.urbancommute.security.Operations.upload(Operations.java:76)", "com.urbancommute.security.Operations.upload(Operations.java:51)", "com.urbancommute.security.OperationsController.upload(OperationsController.java:14)" ]
+  } ],
+  "imports" : [ ],
+  "audit" : [ ],
+  "privateDirectoryCount" : 0,
+  "multipartFiles" : 0
+}

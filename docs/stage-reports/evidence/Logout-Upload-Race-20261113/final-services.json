@@ -1,0 +1,13 @@
+{
+  "checkedAtUtc": "2026-11-13T07:57:02.392665+00:00",
+  "listening": {
+    "8080": false,
+    "5173": false,
+    "54521": false,
+    "65181": false,
+    "50322": false,
+    "50323": false
+  },
+  "ownedTestProcessesStopped": true,
+  "productionJavaOrViteTouched": false
+}

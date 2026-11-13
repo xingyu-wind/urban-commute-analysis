@@ -900,6 +900,7 @@ paths:
                 $ref: '#/components/schemas/S8Error'
       description: Requires session-bound X-CSRF-TOKEN from GET /api/v1/auth/csrf. Refresh
         after login/logout. Operations mutations require ADMIN.
+        Invalidates the session for new requests. Management requests already admitted with a valid ADMIN identity may finish under that original actor; logout does not cancel them or change their audit attribution.
   /api/v1/operations/tasks:
     get:
       operationId: s8GetApiV1OperationsTasks
@@ -1048,6 +1049,7 @@ paths:
                 $ref: '#/components/schemas/S8Error'
       description: Requires session-bound X-CSRF-TOKEN from GET /api/v1/auth/csrf. Refresh
         after login/logout. Operations mutations require ADMIN. Display filenames accept Unicode letters/numbers, combining marks, underscores, ASCII spaces, parentheses, dots and hyphens; start with a letter/number/underscore; at most 100 Unicode code points including extension. CSV/JSON extensions are case-insensitive. Path separators, consecutive dots, control/format characters and other punctuation are rejected. Storage always uses a generated UUID directory and fixed input.csv or input.json, never the display filename. Size, MIME and parser limits remain enforced.
+        Requires valid ADMIN authorization and CSRF. The server snapshots the authorized actor at request admission. Concurrent logout does not cancel an admitted upload; metadata and success audit commit together under that actor. Failed uploads do not retain private files. New requests after logout require login again.
       requestBody:
         required: true
         content:

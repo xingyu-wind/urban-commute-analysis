@@ -104,6 +104,8 @@ public class SecurityConfig {
                     }
                 })
                 .logoutSuccessHandler((req, res, auth) -> { res.setContentType("application/json"); res.getWriter().write("{\"authenticated\":false}"); }));
+        http.addFilterAfter(new ManagementActorFilter(mapper,audit),
+            org.springframework.security.web.access.intercept.AuthorizationFilter.class);
         return http.build();
     }
 }

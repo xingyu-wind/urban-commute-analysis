@@ -63,7 +63,7 @@ public class ApiExceptionHandler extends ResponseEntityExceptionHandler {
     protected ResponseEntity<Object> handleMaxUploadSizeExceededException(org.springframework.web.multipart.MaxUploadSizeExceededException e,
             HttpHeaders headers, HttpStatusCode status, WebRequest webRequest) {
         HttpServletRequest request=((ServletWebRequest)webRequest).getRequest();
-        securityAudit.record(request.getRemoteUser()==null ? "anonymous" : request.getRemoteUser(),"UPLOAD",null,"FILE_SIZE",request);
+        securityAudit.record(com.urbancommute.security.ManagementActorFilter.rejectionActor(request),"UPLOAD",null,"FILE_SIZE",request);
         return ResponseEntity.status(413).contentType(MediaType.APPLICATION_JSON).body(
             new ApiResponse<>("FILE_SIZE","Operation rejected",null,ResponseMeta.error(RequestIdFilter.requestId(request))));
     }
