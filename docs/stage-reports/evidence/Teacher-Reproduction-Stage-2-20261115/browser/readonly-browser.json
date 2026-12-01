@@ -1,0 +1,565 @@
+{
+  "phase": "Teacher-Reproduction-Stage-2",
+  "scriptSha256": "80dbff84e6bfad21458ee6e6329fc4cf1a960554df6e5bca5218de780916b8cd",
+  "base": "http://127.0.0.1:5173",
+  "capturedAt": "2026-11-17T14:23:08.791Z",
+  "browser": "157.0.8103.79",
+  "passed": true,
+  "errors": [],
+  "checks": [
+    "Reference source selected; actual daily and regional analyses rendered",
+    "Global same-source slowest 20 regions render and drill into another city dataset",
+    "Actual published Hive daily rows shown in a dedicated warehouse panel",
+    "Actual region 8 to road 127 linkage matches official full-segment rectangle; efficiency and map selection, empty region and road namespace all verified",
+    "Reference unverified physical lengths and derived minutes remain unknown; confirmed Chicago length/time calculations stay populated",
+    "Legacy source identity and #overview normalize to corrected source without losing other URL conditions",
+    "Back/forward restores the selected source and its actual local date window",
+    "Chicago local hourly/weekend charts rendered",
+    "Actual road geometry; map zoom and road selection",
+    "Seven recursive predictions and all candidate metrics visible",
+    "Management offers history/region/road/top/trend categories; computed top20 and 60-day trend paginate from actual API",
+    "Shared source survives navigation/reload; fullscreen enter/exit; management to analysis; 390px layout"
+  ],
+  "datasets": [
+    {
+      "id": "CHICAGO_DAILY_V2",
+      "count": 2552,
+      "unit": "km/h"
+    },
+    {
+      "id": "CHICAGO_HOURLY",
+      "count": 2016,
+      "unit": "km/h"
+    },
+    {
+      "id": "CHICAGO_REGIONS",
+      "count": 4176,
+      "unit": "km/h"
+    },
+    {
+      "id": "CHICAGO_ROADS_7D_V2",
+      "count": 2110,
+      "unit": "km/h"
+    },
+    {
+      "id": "CHICAGO_ROADS_V2",
+      "count": 1552,
+      "unit": "km/h"
+    },
+    {
+      "id": "NYC_HISTORY_V2",
+      "count": 16879,
+      "unit": "km/h"
+    },
+    {
+      "id": "NYC_RECENT_V2",
+      "count": 2000,
+      "unit": "km/h"
+    },
+    {
+      "id": "REF_0b08dc37d649cf_HISTORY_V2",
+      "count": 600,
+      "unit": "指数"
+    },
+    {
+      "id": "REF_0b08dc37d649cf_REGIONS_V2",
+      "count": 8,
+      "unit": "指数"
+    },
+    {
+      "id": "REF_0b08dc37d649cf_ROADS_V2",
+      "count": 10,
+      "unit": "指数"
+    },
+    {
+      "id": "REF_170423a23ba79c_HISTORY_V2",
+      "count": 600,
+      "unit": "指数"
+    },
+    {
+      "id": "REF_170423a23ba79c_REGIONS_V2",
+      "count": 9,
+      "unit": "指数"
+    },
+    {
+      "id": "REF_170423a23ba79c_ROADS_V2",
+      "count": 10,
+      "unit": "指数"
+    },
+    {
+      "id": "REF_1bb5e398643356_HISTORY_V2",
+      "count": 600,
+      "unit": "指数"
+    },
+    {
+      "id": "REF_1bb5e398643356_REGIONS_V2",
+      "count": 9,
+      "unit": "指数"
+    },
+    {
+      "id": "REF_1bb5e398643356_ROADS_V2",
+      "count": 10,
+      "unit": "指数"
+    },
+    {
+      "id": "REF_28575b2e37b82c_HISTORY_V2",
+      "count": 600,
+      "unit": "指数"
+    },
+    {
+      "id": "REF_28575b2e37b82c_REGIONS_V2",
+      "count": 8,
+      "unit": "指数"
+    },
+    {
+      "id": "REF_28575b2e37b82c_ROADS_V2",
+      "count": 10,
+      "unit": "指数"
+    },
+    {
+      "id": "REF_48afd8d3b92697_HISTORY_V2",
+      "count": 600,
+      "unit": "指数"
+    },
+    {
+      "id": "REF_48afd8d3b92697_REGIONS_V2",
+      "count": 13,
+      "unit": "指数"
+    },
+    {
+      "id": "REF_48afd8d3b92697_ROADS_V2",
+      "count": 10,
+      "unit": "指数"
+    },
+    {
+      "id": "REF_4906a49adc5c47_HISTORY_V2",
+      "count": 600,
+      "unit": "指数"
+    },
+    {
+      "id": "REF_4906a49adc5c47_REGIONS_V2",
+      "count": 16,
+      "unit": "指数"
+    },
+    {
+      "id": "REF_4906a49adc5c47_ROADS_V2",
+      "count": 10,
+      "unit": "指数"
+    },
+    {
+      "id": "REF_65ba77fdcc2708_HISTORY_V2",
+      "count": 600,
+      "unit": "指数"
+    },
+    {
+      "id": "REF_65ba77fdcc2708_REGIONS_V2",
+      "count": 9,
+      "unit": "指数"
+    },
+    {
+      "id": "REF_65ba77fdcc2708_ROADS_V2",
+      "count": 10,
+      "unit": "指数"
+    },
+    {
+      "id": "REF_68c77e15513256_HISTORY_V2",
+      "count": 600,
+      "unit": "指数"
+    },
+    {
+      "id": "REF_68c77e15513256_REGIONS_V2",
+      "count": 16,
+      "unit": "指数"
+    },
+    {
+      "id": "REF_68c77e15513256_ROADS_V2",
+      "count": 10,
+      "unit": "指数"
+    },
+    {
+      "id": "REF_85da183b0683e5_HISTORY_V2",
+      "count": 600,
+      "unit": "指数"
+    },
+    {
+      "id": "REF_85da183b0683e5_REGIONS_V2",
+      "count": 11,
+      "unit": "指数"
+    },
+    {
+      "id": "REF_85da183b0683e5_ROADS_V2",
+      "count": 10,
+      "unit": "指数"
+    },
+    {
+      "id": "REF_a66e82e6953383_HISTORY_V2",
+      "count": 600,
+      "unit": "指数"
+    },
+    {
+      "id": "REF_a66e82e6953383_REGIONS_V2",
+      "count": 10,
+      "unit": "指数"
+    },
+    {
+      "id": "REF_a66e82e6953383_ROADS_V2",
+      "count": 10,
+      "unit": "指数"
+    },
+    {
+      "id": "REF_a8027f71a8e38b_HISTORY_V2",
+      "count": 600,
+      "unit": "指数"
+    },
+    {
+      "id": "REF_a8027f71a8e38b_REGIONS_V2",
+      "count": 13,
+      "unit": "指数"
+    },
+    {
+      "id": "REF_a8027f71a8e38b_ROADS_V2",
+      "count": 10,
+      "unit": "指数"
+    },
+    {
+      "id": "REF_c690fe6240419c_HISTORY_V2",
+      "count": 600,
+      "unit": "指数"
+    },
+    {
+      "id": "REF_c690fe6240419c_REGIONS_V2",
+      "count": 11,
+      "unit": "指数"
+    },
+    {
+      "id": "REF_c690fe6240419c_ROADS_V2",
+      "count": 10,
+      "unit": "指数"
+    },
+    {
+      "id": "REF_d222587118255c_HISTORY_V2",
+      "count": 600,
+      "unit": "指数"
+    },
+    {
+      "id": "REF_d222587118255c_REGIONS_V2",
+      "count": 20,
+      "unit": "指数"
+    },
+    {
+      "id": "REF_d222587118255c_ROADS_V2",
+      "count": 10,
+      "unit": "指数"
+    },
+    {
+      "id": "REF_e2d11378ac1898_HISTORY_V2",
+      "count": 600,
+      "unit": "指数"
+    },
+    {
+      "id": "REF_e2d11378ac1898_REGIONS_V2",
+      "count": 13,
+      "unit": "指数"
+    },
+    {
+      "id": "REF_e2d11378ac1898_ROADS_V2",
+      "count": 10,
+      "unit": "指数"
+    },
+    {
+      "id": "REF_ea31f4d6d27dd7_HISTORY_V2",
+      "count": 600,
+      "unit": "指数"
+    },
+    {
+      "id": "REF_ea31f4d6d27dd7_REGIONS_V2",
+      "count": 37,
+      "unit": "指数"
+    },
+    {
+      "id": "REF_ea31f4d6d27dd7_ROADS_V2",
+      "count": 10,
+      "unit": "指数"
+    },
+    {
+      "id": "UCI_VOLUME",
+      "count": 40575,
+      "unit": "辆/小时"
+    }
+  ],
+  "requests": [
+    {
+      "url": "http://127.0.0.1:5173/api/v1/reproduction/catalog",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5173/api/v1/reproduction/warehouse?datasetId=REF_68c77e15513256_HISTORY_V2",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5173/api/v1/reproduction/forecast?datasetId=REF_68c77e15513256_HISTORY_V2",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5173/api/v1/reproduction/analysis?datasetId=REF_68c77e15513256_HISTORY_V2&from=2026-01-31&to=2026-03-31",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5173/api/v1/reproduction/warehouse?datasetId=REF_48afd8d3b92697_HISTORY_V2",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5173/api/v1/reproduction/forecast?datasetId=REF_48afd8d3b92697_HISTORY_V2",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5173/api/v1/reproduction/warehouse?datasetId=REF_68c77e15513256_HISTORY_V2",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5173/api/v1/reproduction/forecast?datasetId=REF_68c77e15513256_HISTORY_V2",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5173/api/v1/reproduction/analysis?datasetId=REF_68c77e15513256_HISTORY_V2&from=2026-01-31&to=2026-03-31",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5173/api/v1/reproduction/analysis?datasetId=REF_48afd8d3b92697_HISTORY_V2&from=2026-01-31&to=2026-03-31",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5173/api/v1/reproduction/warehouse?datasetId=CHICAGO_DAILY_V2",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5173/api/v1/reproduction/forecast?datasetId=CHICAGO_DAILY_V2",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5173/api/v1/reproduction/analysis?datasetId=CHICAGO_DAILY_V2&from=2025-01-01&to=2025-03-31",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5173/api/v1/reproduction/analysis?datasetId=CHICAGO_DAILY_V2&from=2025-02-01&to=2025-02-07",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5173/api/v1/reproduction/forecast?datasetId=REF_68c77e15513256_ROADS_V2",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5173/api/v1/reproduction/warehouse?datasetId=REF_68c77e15513256_ROADS_V2",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5173/api/v1/reproduction/analysis?datasetId=REF_68c77e15513256_ROADS_V2&from=2026-04-01&to=2026-04-01",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5173/api/v1/reproduction/catalog",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5173/api/v1/reproduction/warehouse?datasetId=REF_68c77e15513256_HISTORY_V2",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5173/api/v1/reproduction/forecast?datasetId=REF_68c77e15513256_HISTORY_V2",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5173/api/v1/reproduction/warehouse?datasetId=REF_68c77e15513256_HISTORY_V2",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5173/api/v1/reproduction/forecast?datasetId=REF_68c77e15513256_HISTORY_V2",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5173/api/v1/reproduction/warehouse?datasetId=CHICAGO_DAILY_V2",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5173/api/v1/reproduction/forecast?datasetId=CHICAGO_DAILY_V2",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5173/api/v1/reproduction/warehouse?datasetId=REF_68c77e15513256_HISTORY_V2",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5173/api/v1/reproduction/warehouse?datasetId=CHICAGO_HOURLY",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5173/api/v1/reproduction/forecast?datasetId=CHICAGO_HOURLY",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5173/api/v1/reproduction/forecast?datasetId=REF_68c77e15513256_HISTORY_V2",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5173/api/v1/reproduction/warehouse?datasetId=CHICAGO_DAILY_V2",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5173/api/v1/reproduction/forecast?datasetId=CHICAGO_DAILY_V2",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5173/api/v1/reproduction/analysis?datasetId=CHICAGO_DAILY_V2&from=2025-02-01&to=2025-02-07",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5173/api/v1/reproduction/analysis?datasetId=CHICAGO_HOURLY&from=2025-02-01&to=2025-02-28",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5173/api/v1/reproduction/analysis?datasetId=REF_68c77e15513256_HISTORY_V2&from=2026-01-31&to=2026-03-31",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5173/api/v1/reproduction/warehouse?datasetId=CHICAGO_ROADS_7D_V2",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5173/api/v1/reproduction/analysis?datasetId=CHICAGO_DAILY_V2&from=2025-02-01&to=2025-02-07",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5173/api/v1/reproduction/forecast?datasetId=CHICAGO_ROADS_7D_V2",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5173/api/v1/reproduction/analysis?datasetId=CHICAGO_ROADS_7D_V2&from=2025-02-01&to=2025-02-07",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5173/api/v1/reproduction/analysis?datasetId=REF_68c77e15513256_HISTORY_V2&from=2026-01-31&to=2026-03-31",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5173/api/v1/reproduction/warehouse?datasetId=REF_68c77e15513256_HISTORY_V2",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5173/api/v1/reproduction/forecast?datasetId=REF_68c77e15513256_HISTORY_V2",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5173/api/v1/reproduction/warehouse?datasetId=CHICAGO_DAILY_V2",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5173/api/v1/reproduction/forecast?datasetId=CHICAGO_DAILY_V2",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5173/api/v1/reproduction/analysis?datasetId=CHICAGO_DAILY_V2&from=2025-02-01&to=2025-02-07",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5173/api/v1/reproduction/forecast?datasetId=CHICAGO_DAILY_V2&targetId=1",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5173/api/v1/reproduction/analysis?datasetId=REF_68c77e15513256_HISTORY_V2&from=2026-01-31&to=2026-03-31",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5173/api/v1/reproduction/forecast?datasetId=CHICAGO_DAILY_V2",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5173/api/v1/reproduction/warehouse?datasetId=REF_68c77e15513256_HISTORY_V2",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5173/api/v1/reproduction/records?datasetId=REF_68c77e15513256_HISTORY_V2&kind=ALL&q=&page=1",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5173/api/v1/reproduction/forecast?datasetId=REF_68c77e15513256_HISTORY_V2",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5173/api/v1/reproduction/analysis?datasetId=REF_68c77e15513256_HISTORY_V2&from=2026-01-31&to=2026-03-31",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5173/api/v1/reproduction/records?datasetId=REF_68c77e15513256_HISTORY_V2&kind=TOP&q=&page=1",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5173/api/v1/reproduction/analysis?datasetId=REF_68c77e15513256_HISTORY_V2&from=2026-01-31&to=2026-03-31",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5173/api/v1/reproduction/records?datasetId=REF_68c77e15513256_HISTORY_V2&kind=TREND&q=&page=1",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5173/api/v1/reproduction/records?datasetId=REF_68c77e15513256_HISTORY_V2&kind=TREND&q=&page=2",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5173/api/v1/reproduction/records?datasetId=REF_68c77e15513256_HISTORY_V2&kind=HISTORY&q=&page=1",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5173/api/v1/reproduction/catalog",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5173/api/v1/reproduction/warehouse?datasetId=REF_68c77e15513256_HISTORY_V2",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5173/api/v1/reproduction/forecast?datasetId=REF_68c77e15513256_HISTORY_V2",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5173/api/v1/reproduction/analysis?datasetId=REF_68c77e15513256_HISTORY_V2&from=2026-01-31&to=2026-03-31",
+      "status": 200
+    }
+  ],
+  "warehouse": {
+    "releaseId": "teacher-stage2-reference-chicago-20261116",
+    "dailyRows": 60
+  },
+  "regionLinkage": {
+    "datasetId": "CHICAGO_DAILY_V2",
+    "regionId": "8",
+    "officialBoundary": {
+      "west": -87.67459,
+      "east": -87.619112,
+      "south": 41.910561,
+      "north": 41.960669
+    },
+    "expectedRoadIds": [
+      "127"
+    ],
+    "emptyRegionId": "1"
+  },
+  "release": {
+    "model": "random_forest",
+    "predictions": 7,
+    "metrics": {
+      "r2": 0.14897297827509248,
+      "mae": 0.054326520073676256,
+      "mse": 0.006504360145333842,
+      "rmse": 0.08064961342333789,
+      "sampleCount": 14
+    }
+  },
+  "sourceHashes": {
+    "App.vue": "b4252b50f564f883405e9c20d77c0a6032f0edf4ecf845f19f62474489262a1c",
+    "reproductionSelection.ts": "8f5a39cb1db0997ec224de1850b506e1f0f551da1bb4df7a6e37e3bf0e236e17",
+    "components/TeacherWorkbench.vue": "28edfe6f09c332dc93d5c789df5b2270335c03a43de3b2a673b2f540a7e69c3b",
+    "components/ReproductionRecords.vue": "63f2c323e7be37edc69754ead01216c051c20a613e9ac05be7c479f6eb7eeb63",
+    "components/AccountPanel.vue": "336bec5304ed3001afa826b68451193d3e142cb1ed197ec93332806de666ef0c",
+    "api/reproduction.ts": "fd353fd0dc02200df9c0a5d5b2741b24c213ff2ac8f1fd3a755575f4ebc1e79d"
+  }
+}

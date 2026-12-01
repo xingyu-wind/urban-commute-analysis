@@ -1,0 +1,218 @@
+{
+  "status": "FAIL",
+  "checks": [
+    {
+      "check": "catalog-mysql-bundle-counts",
+      "passed": true,
+      "datasets": 53,
+      "observations": 81213,
+      "byDataset": {
+        "REF_0b08dc37d649cf_HISTORY": 600,
+        "REF_170423a23ba79c_HISTORY": 600,
+        "REF_1bb5e398643356_HISTORY": 600,
+        "REF_28575b2e37b82c_HISTORY": 600,
+        "REF_48afd8d3b92697_HISTORY": 600,
+        "REF_4906a49adc5c47_HISTORY": 600,
+        "REF_65ba77fdcc2708_HISTORY": 600,
+        "REF_68c77e15513256_HISTORY": 600,
+        "REF_85da183b0683e5_HISTORY": 600,
+        "REF_a66e82e6953383_HISTORY": 600,
+        "REF_a8027f71a8e38b_HISTORY": 600,
+        "REF_c690fe6240419c_HISTORY": 600,
+        "REF_d222587118255c_HISTORY": 600,
+        "REF_e2d11378ac1898_HISTORY": 600,
+        "REF_ea31f4d6d27dd7_HISTORY": 600,
+        "CHICAGO_DAILY": 2552,
+        "CHICAGO_HOURLY": 2016,
+        "CHICAGO_REGIONS": 4176,
+        "CHICAGO_ROADS": 1552,
+        "CHICAGO_ROADS_7D": 2110,
+        "NYC_HISTORY_V2": 16879,
+        "NYC_RECENT_V2": 2000,
+        "REF_0b08dc37d649cf_REGIONS": 8,
+        "REF_0b08dc37d649cf_ROADS": 10,
+        "REF_170423a23ba79c_REGIONS": 9,
+        "REF_170423a23ba79c_ROADS": 10,
+        "REF_1bb5e398643356_REGIONS": 9,
+        "REF_1bb5e398643356_ROADS": 10,
+        "REF_28575b2e37b82c_REGIONS": 8,
+        "REF_28575b2e37b82c_ROADS": 10,
+        "REF_48afd8d3b92697_REGIONS": 13,
+        "REF_48afd8d3b92697_ROADS": 10,
+        "REF_4906a49adc5c47_REGIONS": 16,
+        "REF_4906a49adc5c47_ROADS": 10,
+        "REF_65ba77fdcc2708_REGIONS": 9,
+        "REF_65ba77fdcc2708_ROADS": 10,
+        "REF_68c77e15513256_REGIONS": 16,
+        "REF_68c77e15513256_ROADS": 10,
+        "REF_85da183b0683e5_REGIONS": 11,
+        "REF_85da183b0683e5_ROADS": 10,
+        "REF_a66e82e6953383_REGIONS": 10,
+        "REF_a66e82e6953383_ROADS": 10,
+        "REF_a8027f71a8e38b_REGIONS": 13,
+        "REF_a8027f71a8e38b_ROADS": 10,
+        "REF_c690fe6240419c_REGIONS": 11,
+        "REF_c690fe6240419c_ROADS": 10,
+        "REF_d222587118255c_REGIONS": 20,
+        "REF_d222587118255c_ROADS": 10,
+        "REF_e2d11378ac1898_REGIONS": 13,
+        "REF_e2d11378ac1898_ROADS": 10,
+        "REF_ea31f4d6d27dd7_REGIONS": 37,
+        "REF_ea31f4d6d27dd7_ROADS": 10,
+        "UCI_VOLUME": 40575
+      },
+      "supersededDatasets": [
+        "NYC_HISTORY",
+        "NYC_RECENT"
+      ]
+    },
+    {
+      "check": "reference-60-business-day-independent-raw-means",
+      "passed": true,
+      "datasetId": "REF_68c77e15513256_HISTORY",
+      "days": 60
+    },
+    {
+      "check": "reference-weekend-ISO-week-month-severe-distinct-and-top20-independent",
+      "passed": true,
+      "severeDistinctEntities": 10,
+      "slowestRegionCount": 20
+    },
+    {
+      "check": "reference-native-index-above-ten-retained-and-unknown-CRS-excluded",
+      "passed": true,
+      "maximumIndex": 14.389
+    }
+  ],
+  "http": [
+    {
+      "method": "GET",
+      "path": "/api/v1/reproduction/catalog",
+      "status": 200,
+      "seconds": 3.844
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/reproduction/analysis?datasetId=REF_68c77e15513256_HISTORY",
+      "status": 200,
+      "seconds": 0.672
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/reproduction/analysis?datasetId=REF_68c77e15513256_ROADS",
+      "status": 200,
+      "seconds": 0.046
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/reproduction/analysis?datasetId=REF_a8027f71a8e38b_ROADS",
+      "status": 200,
+      "seconds": 0.047
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/reproduction/analysis?datasetId=REF_d222587118255c_ROADS",
+      "status": 200,
+      "seconds": 0.032
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/reproduction/analysis?datasetId=REF_0b08dc37d649cf_ROADS",
+      "status": 200,
+      "seconds": 0.015
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/reproduction/analysis?datasetId=REF_48afd8d3b92697_ROADS",
+      "status": 200,
+      "seconds": 0.031
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/reproduction/analysis?datasetId=REF_4906a49adc5c47_ROADS",
+      "status": 200,
+      "seconds": 0.031
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/reproduction/analysis?datasetId=REF_ea31f4d6d27dd7_ROADS",
+      "status": 200,
+      "seconds": 0.0
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/reproduction/analysis?datasetId=REF_85da183b0683e5_ROADS",
+      "status": 200,
+      "seconds": 0.047
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/reproduction/analysis?datasetId=REF_65ba77fdcc2708_ROADS",
+      "status": 200,
+      "seconds": 0.031
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/reproduction/analysis?datasetId=REF_c690fe6240419c_ROADS",
+      "status": 200,
+      "seconds": 0.016
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/reproduction/analysis?datasetId=REF_1bb5e398643356_ROADS",
+      "status": 200,
+      "seconds": 0.0
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/reproduction/analysis?datasetId=REF_170423a23ba79c_ROADS",
+      "status": 200,
+      "seconds": 0.047
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/reproduction/analysis?datasetId=REF_a66e82e6953383_ROADS",
+      "status": 200,
+      "seconds": 0.015
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/reproduction/analysis?datasetId=REF_28575b2e37b82c_ROADS",
+      "status": 200,
+      "seconds": 0.031
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/reproduction/analysis?datasetId=REF_e2d11378ac1898_ROADS",
+      "status": 200,
+      "seconds": 0.016
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/reproduction/analysis?datasetId=CHICAGO_DAILY",
+      "status": 200,
+      "seconds": 0.625
+    }
+  ],
+  "tasks": [],
+  "command": [
+    "D:\\WindXingyu\\Code\\urban-commute-analysis\\ml\\.venv\\Scripts\\python.exe",
+    "scripts/teacher_api_verify.py",
+    "--local-dev",
+    "--analysis-only",
+    "--extra-bundle",
+    "data/private/teacher-stage1-nyc-v2/normalized.json",
+    "--output",
+    "docs/stage-reports/evidence/Teacher-Reproduction-Stage-1-20261115/api/analysis-initial"
+  ],
+  "codeSha256": "cbbb8b9a2eeb2bd748723dc84366a7d4700e9d2143faf002deb90d5079ad382c",
+  "bundleSha256": "492a74a23d66763cc3717eb1f02711b391e042f0e061de7ba6e530274eef7832",
+  "extraBundleSha256": {
+    "data\\private\\teacher-stage1-nyc-v2\\normalized.json": "855975ab683098a71cfc32d8da163f60953ae4a579541fb6ca874563edb74bf2"
+  },
+  "exitCode": 1,
+  "failure": {
+    "type": "ZeroDivisionError",
+    "message": "See local service logs; secrets omitted"
+  }
+}

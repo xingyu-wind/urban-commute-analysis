@@ -1,0 +1,57 @@
+{
+  "base": "http://127.0.0.1:5173",
+  "browser": "157.0.8103.52",
+  "capturedAt": "2026-11-15T02:14:55.832Z",
+  "passed": true,
+  "errors": [],
+  "writes": [],
+  "layouts": [
+    {
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "width": 1920,
+      "chartWidth": 1530,
+      "svgWidth": 1530,
+      "descriptionFont": "16px"
+    },
+    {
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "width": 1366,
+      "chartWidth": 1088,
+      "svgWidth": 1088,
+      "descriptionFont": "16px"
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "width": 390,
+      "chartWidth": 650,
+      "svgWidth": 650,
+      "descriptionFont": "16px"
+    }
+  ],
+  "checks": [
+    "legacy alias preserves query; one filter/metric/trend set; CITY-only regional/map/road empty states",
+    "day/hour queries, observed text, trend table and warehouse entry",
+    "prediction CTA, logo, actual fullscreen enter/exit, screen return/history, city/dataset back/forward/reload and cross-page conditions",
+    "public direct hashes and bare default entry",
+    "historical C preview remains usable and returns to unified analysis"
+  ],
+  "warehouseState": "Hive 离线分析与比较\n\n查看离线统计与历史数据对比\n\n数据集（留空使用城市登记）\n查询离线结果\n\n暂无离线分析结果。",
+  "sourceHashes": {
+    "App.vue": "01ea915ddafe6ee5956a879135f819aa70afefb002c7762b85f7f72d3cdb3c73",
+    "PreviewRoot.vue": "46a8d4ec76544debdc16c4bbfc74a0c9506e1fe8152b2122e4be334dd3b4d6e7",
+    "workbench.css": "b62c635dcfdea63449ded5b17e68a526092e6c08bfc29311973d5d1970678293",
+    "preview/commuteProfile.ts": "d2bc394a63dbbec03ff6347c549f9df75ecdb802fd89edf18e4802cfd431c68b",
+    "preview/useOverview.ts": "8b24e430d8f291ef46634975272bfdede186bc28a4b63d011143c340b185cf22",
+    "components/TrafficDashboard.vue": "7de95e7760f9f440541bd604c478f7d839e697edca8537f8005516d127138fd3",
+    "components/TrafficChart.vue": "2fc7d6814861ce468aaf4029f709cbf5a94ac5492f54d8a67867908e7498ac53"
+  }
+}

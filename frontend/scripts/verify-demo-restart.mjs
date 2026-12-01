@@ -21,7 +21,7 @@ try {
   expect(await page.locator('.model-comparison .table-scroll').evaluate(el=>el.scrollLeft)).toBeGreaterThan(0)
   await page.locator('.model-comparison').screenshot({path:path.join(out,'model-mobile-scrolled.png')})
   await page.setViewportSize({width:1920,height:1080});await page.evaluate(()=>window.scrollTo(0,0))
-  await page.getByRole('button',{name:'全屏大屏',exact:true}).click();await expect(page.getByTestId('prediction-points').locator('tbody tr')).toHaveCount(7)
+  await page.getByRole('button',{name:'进入大屏',exact:true}).click();await expect(page.getByTestId('prediction-points').locator('tbody tr')).toHaveCount(7)
   await page.screenshot({path:path.join(out,'screen.png')})
   expect(errors).toEqual([])
   writeFileSync(path.join(out,'result.json'),JSON.stringify({passed:true,base,readOnly:true,anonymousRead:true,pageErrors:errors},null,2))

@@ -1,0 +1,43 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "check": "active-catalog-keeps-53-datasets-81213-rows",
+      "passed": true,
+      "hiddenFixtures": true
+    },
+    {
+      "check": "global-top20-from-all-150-reference-areas-independent-raw-speed-means",
+      "passed": true,
+      "candidateEntities": 369,
+      "ranked": 20
+    },
+    {
+      "check": "five-class-equivalent-derived-and-original-pages",
+      "passed": true,
+      "top": 20,
+      "trend": 60,
+      "history": 600
+    },
+    {
+      "check": "record-entity-name-search",
+      "passed": true,
+      "matchedRows": 51
+    },
+    {
+      "check": "actual-published-hive-reference-60-days-match-independent-live-analysis",
+      "passed": true,
+      "release": "teacher-reference-chicago-hive-20261115"
+    },
+    {
+      "check": "archived-unit-contracts-and-invalid-calendar-rejected",
+      "passed": true
+    }
+  ],
+  "command": [
+    "teacher_final_checks.py",
+    "--base",
+    "http://127.0.0.1:8080"
+  ],
+  "exitCode": 0
+}

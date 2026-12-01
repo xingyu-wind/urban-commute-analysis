@@ -1,0 +1,57 @@
+{
+  "base": "http://127.0.0.1:5173",
+  "browser": "157.0.8103.52",
+  "capturedAt": "2026-11-15T01:44:53.473Z",
+  "passed": true,
+  "errors": [],
+  "writes": [],
+  "layouts": [
+    {
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "width": 1920,
+      "chartWidth": 1530,
+      "svgWidth": 1530,
+      "descriptionFont": "16px"
+    },
+    {
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "width": 1366,
+      "chartWidth": 1088,
+      "svgWidth": 1088,
+      "descriptionFont": "16px"
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "width": 390,
+      "chartWidth": 650,
+      "svgWidth": 650,
+      "descriptionFont": "16px"
+    }
+  ],
+  "checks": [
+    "legacy alias preserves query; one filter/metric/trend set; CITY-only regional/map/road empty states",
+    "day/hour queries, observed text, trend table and warehouse entry",
+    "prediction CTA, logo, actual fullscreen enter/exit, screen return/history, city/dataset back/forward/reload and cross-page conditions",
+    "public direct hashes and bare default entry",
+    "historical C preview remains usable and returns to unified analysis"
+  ],
+  "warehouseState": "Hive 离线分析与比较\n\n已发布的离线快照 · UTC 半开窗口 [起始, 结束) · 各层级分别统计，样本数为观测条数。\n\n数据集（留空使用城市登记）\n查询离线结果\n\n数据来源：synthetic_test · demo-alpha-v1。合成测试不代表真实交通采集或通勤人数。\n\n当前城市及数据集尚无已发布的 Hive 离线结果。",
+  "sourceHashes": {
+    "App.vue": "eec68d2d8b795f6b53cbf51310fec1e694f7d71743cdc3becba8123be0341fa6",
+    "PreviewRoot.vue": "46a8d4ec76544debdc16c4bbfc74a0c9506e1fe8152b2122e4be334dd3b4d6e7",
+    "workbench.css": "e4c346c4d80d056bddf9d7c7b70f8955ca0b5c3a87332beecdd8b396dbaba383",
+    "preview/commuteProfile.ts": "d2bc394a63dbbec03ff6347c549f9df75ecdb802fd89edf18e4802cfd431c68b",
+    "preview/useOverview.ts": "8b24e430d8f291ef46634975272bfdede186bc28a4b63d011143c340b185cf22",
+    "components/TrafficDashboard.vue": "e806d0c183e46f655394a29248e694843f922a37e66bd0135fb09d72c4f0d030",
+    "components/TrafficChart.vue": "2fc7d6814861ce468aaf4029f709cbf5a94ac5492f54d8a67867908e7498ac53"
+  }
+}

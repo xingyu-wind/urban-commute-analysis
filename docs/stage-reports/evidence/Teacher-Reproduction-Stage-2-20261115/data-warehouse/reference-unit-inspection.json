@@ -1,0 +1,24 @@
+{
+  "inspected": true,
+  "sqlSha256": "8f923b279c15151dd1c64a88e3c69560f465dd3c744c23019cc7c4186f42bfd2",
+  "docxSha256": "e9a49f406c63f8d85b1adfdac121c03ee190af9c4aed4744cf137ef13cc1f9e8",
+  "trafficSchemaLengthDefinitions": {
+    "his_traffic_data": [
+      "`congest_length` decimal(10,2) DEFAULT NULL COMMENT '拥堵长度',"
+    ],
+    "district_traffic_data": [
+      "`length` decimal(10,2) DEFAULT NULL COMMENT '长度',"
+    ],
+    "road_traffic_data": [
+      "`congest_length` decimal(10,2) DEFAULT NULL COMMENT '拥堵长度',",
+      "`length` decimal(10,2) DEFAULT NULL COMMENT '长度',"
+    ]
+  },
+  "javaDefinitions": {
+    "RoadTrafficData": "BigDecimal length; BigDecimal congestLength; no unit annotation",
+    "DistrictTrafficData": "BigDecimal length; no unit annotation"
+  },
+  "thesisRelevantParagraphCount": 7,
+  "conclusion": "The supplied schema comments and entity definitions name length but do not identify a field-level unit or conversion. Thesis passages mention road/congested length without establishing the physical unit of the stored values. Do not infer km/m from names or magnitudes.",
+  "action": "Keep source raw fields unchanged; reference lengthKm/congestedLengthKm/travelTimeSeconds are null in new append-only V2 datasets. Official Chicago miles conversion remains available."
+}

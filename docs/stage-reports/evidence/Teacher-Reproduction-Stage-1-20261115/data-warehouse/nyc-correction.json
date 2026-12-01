@@ -1,0 +1,13 @@
+{
+  "inputSha256": "492a74a23d66763cc3717eb1f02711b391e042f0e061de7ba6e530274eef7832",
+  "outputSha256": "855975ab683098a71cfc32d8da163f60953ae4a579541fb6ca874563edb74bf2",
+  "datasets": 2,
+  "observations": 18879,
+  "allTravelTimesNull": true,
+  "rawTravelTimesRetained": true,
+  "untouchedOriginalSha256": "492a74a23d66763cc3717eb1f02711b391e042f0e061de7ba6e530274eef7832",
+  "supersedes": {
+    "NYC_RECENT": "NYC_RECENT_V2",
+    "NYC_HISTORY": "NYC_HISTORY_V2"
+  }
+}

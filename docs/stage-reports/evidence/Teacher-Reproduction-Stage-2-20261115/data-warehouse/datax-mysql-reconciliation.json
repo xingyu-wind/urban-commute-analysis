@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "engine": "Alibaba DataX 202309",
+  "inputSha256": "ebb5f1361d0d525445908fd4e36dc21aa936cc9c41fd8ed9117f80ee9be79303",
+  "inputRows": 81213,
+  "outputRows": 81213,
+  "exitCode": 0,
+  "allRowsEqual": true,
+  "expectedSortedSha256": "20dcb9f725da7d2190582842b2aca55682b9018969b11ca0c65fc05659c1c14b",
+  "actualSortedSha256": "20dcb9f725da7d2190582842b2aca55682b9018969b11ca0c65fc05659c1c14b",
+  "scope": "Actual DataX MySQL JDBC reader to immutable TSV archive, independently compared with Python JDBC-equivalent SQL result; no credentials retained"
+}

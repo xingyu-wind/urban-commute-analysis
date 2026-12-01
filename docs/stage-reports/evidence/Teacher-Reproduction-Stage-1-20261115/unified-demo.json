@@ -1,0 +1,51 @@
+{
+  "command": [
+    "teacher_stage1.py",
+    "demo",
+    "--output",
+    "data\\private\\teacher-stage1-demo-run3"
+  ],
+  "startedAt": "2026-11-16T00:08:27.195233+00:00",
+  "status": "PASS",
+  "checks": [
+    {
+      "check": "cached-original-input-clean-quality-mysql-reconcile",
+      "passed": true,
+      "taskId": "410ecdc2-aa1b-47f7-8944-db0154a0f362",
+      "observations": 81213,
+      "inputSha256": "199c84a47a465deeb5172796c873d259953caff2f50351943d9b0f3570e95a9f"
+    },
+    {
+      "check": "training-published",
+      "passed": true,
+      "datasetId": "REF_0b08dc37d649cf_HISTORY",
+      "taskId": "65a64b6e-04e3-4211-a6e4-b64fce9d3736",
+      "modelVersion": "b0376d4385bee104274de658b047d82549f467d6643ed629d2d0418b1611723a",
+      "states": [
+        "RUNNING",
+        "SUCCEEDED"
+      ]
+    },
+    {
+      "check": "training-published",
+      "passed": true,
+      "datasetId": "CHICAGO_DAILY",
+      "taskId": "f0816763-31db-4cef-af12-1f4eec3d6f84",
+      "modelVersion": "8d03f4babfcf060294fbb49bc442992685d3d43593dc789672c0009b2644b539",
+      "states": [
+        "SUCCEEDED"
+      ]
+    },
+    {
+      "check": "training-published",
+      "passed": true,
+      "datasetId": "UCI_VOLUME",
+      "taskId": "8c6ab3d8-41db-4301-86e7-202fb22dc3c4",
+      "modelVersion": "fc780daa82536b9a46ba5f12cdd2f8b78de2d32633c6f3697391d501df160519",
+      "states": [
+        "SUCCEEDED"
+      ]
+    }
+  ],
+  "exitCode": 0
+}

@@ -1,0 +1,10 @@
+{
+  "actualMlFits": 386,
+  "fitByAlgorithm": {
+    "random_forest": 193,
+    "xgboost": 193
+  },
+  "predictionCalls": 765,
+  "recursiveMlFeatureRows": 2702,
+  "baselineStepsVerified": 2653
+}

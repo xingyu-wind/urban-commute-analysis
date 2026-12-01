@@ -1,0 +1,23 @@
+{
+  "base": "http://127.0.0.1:5173",
+  "capturedAt": "2026-11-17T14:36:19.861Z",
+  "taskId": "00d51c59-a87d-4d3f-ba2e-a0012abf8cda",
+  "passed": true,
+  "errors": [],
+  "states": [
+    "FAILED",
+    "RUNNING",
+    "SUCCEEDED"
+  ],
+  "datasetId": "REF_0b08dc37d649cf_HISTORY_V2",
+  "modelVersion": "c5740fd9b83ee125f4cdaa8e167218fbc79db650d8ad269ab1020a0402210f3e",
+  "attempts": 2,
+  "predictions": 7,
+  "metrics": {
+    "r2": -2.176470319974741,
+    "mae": 0.0304484461023699,
+    "mse": 0.0013124073321412375,
+    "rmse": 0.03622716290494244,
+    "sampleCount": 14
+  }
+}

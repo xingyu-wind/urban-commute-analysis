@@ -42,6 +42,9 @@ def main():
     parser.add_argument('--package', type=Path, required=True)
     parser.add_argument('--api-port', type=int, default=8080)
     parser.add_argument('--no-open', action='store_true')
+    parser.add_argument('--profile', choices=('city-workflow-v1','teacher-stage2'), default='city-workflow-v1')
+    parser.add_argument('--backend-jar', type=Path)
+    parser.add_argument('--static-root', type=Path, help='Serve a built candidate instead of Vite')
     args = parser.parse_args()
     package = args.package.resolve()
     spec = importlib.util.spec_from_file_location('project_portable', package / 'launcher/portable.py')
@@ -79,14 +82,14 @@ def main():
         job = portable.Job()
         mysql_started = False
         try:
-            portable.write(running_file, dict(pid=os.getpid(), ready=False, package=str(package)))
+            portable.write(running_file, dict(pid=os.getpid(), ready=False, package=str(package),databaseProfile=args.profile))
             print('Service logs: ' + str(portable.STATE / 'dev-backend.log') + ' and dev-frontend.log', flush=True)
             print('Starting project MySQL...', flush=True)
             portable.start_mysql(job, config, secret)
             mysql_started = True
             # Forward-only migrations run only against this NEW dedicated schema.
             # Keep old model/warehouse schemas, accounts and data untouched.
-            private_db = STATE / 'city-db.dpapi'
+            private_db = STATE / ('teacher-stage2-db.dpapi' if args.profile=='teacher-stage2' else 'city-db.dpapi')
             if private_db.exists():
                 city_db = json.loads(portable.protect(private_db.read_bytes(), True))
             else:
@@ -103,14 +106,20 @@ def main():
                         cursor.execute('GRANT SELECT,INSERT,UPDATE,DELETE,CREATE,ALTER,INDEX,REFERENCES ON `'+grant+"`.* TO %s@'%%'",(city_db['user'],))
                 private_db.write_bytes(portable.protect(json.dumps(city_db).encode()))
             print('City workflow database: '+city_db['schema']+' (dedicated; existing demo schemas retained)',flush=True)
-            print('Current source: '+str(ROOT)+' | city-workflow-v1 development | Java build + Vite',flush=True)
+            print('Current source: '+str(ROOT)+' | '+args.profile+' | current Java + frontend',flush=True)
             env = portable.clean_env()
             env['COMMUTE_DEMO_REGISTRATION_ENABLED'] = os.environ.get('COMMUTE_DEMO_REGISTRATION_ENABLED', 'true')
+            # Explicit operator-controlled model path; used for recovery drills as well as deployment.
+            if os.environ.get('COMMUTE_REPRODUCTION_MODEL'):
+                env['COMMUTE_REPRODUCTION_MODEL'] = os.environ['COMMUTE_REPRODUCTION_MODEL']
+            if args.profile=='teacher-stage2':
+                env['COMMUTE_REPRODUCTION_ROOT']=str(ROOT/'data/private/teacher-stage2/tasks')
+                env['COMMUTE_REPRODUCTION_STAGE']='2'
             env.update(DB_URL=f'jdbc:mysql://127.0.0.1:{config["dbPort"]}/{city_db["schema"]}?connectionTimeZone=UTC',
                        DB_USER=city_db['user'], DB_PASSWORD=city_db['password'],
                        COMMUTE_PYTHON=str(model_python),
                        COMMUTE_BRIDGE=str(ROOT / 'scripts/s8_adapter_bridge.py'),
-                       COMMUTE_PRIVATE_ROOT=str(STATE / 'uploads'),
+                       COMMUTE_PRIVATE_ROOT=str(STATE / ('uploads-stage2' if args.profile=='teacher-stage2' else 'uploads')),
                        COMMUTE_UPLOAD_TMP=str(STATE / 'multipart'))
             env.update(TEST_DB_URL=env['DB_URL'], TEST_DB_USER=city_db['user'], TEST_DB_PASSWORD=city_db['password'],
                        TEST_DB_SCHEMA=city_db['schema'], TEST_DB_SERVER_UUID=city_db['uuid'])
@@ -120,22 +129,29 @@ def main():
             (STATE / 'multipart').mkdir(exist_ok=True)
             java = shutil.which('java')
             node = shutil.which('node')
-            if not java or not node:
+            if not java or (not args.static_root and not node):
                 raise RuntimeError('Java and Node must be available on PATH.')
             native_tmp = portable.mysql_home() / 'j'
             native_tmp.mkdir(exist_ok=True)
+            backend_jar=(args.backend_jar or ROOT/'backend/target/urban-commute-backend-0.1.0-SNAPSHOT.jar').resolve()
             job.launch([java, '-Djdk.net.unixdomain.tmpdir=' + str(native_tmp),
-                        '-jar', ROOT / 'backend/target/urban-commute-backend-0.1.0-SNAPSHOT.jar',
+                        '-jar', backend_jar,
                         '--server.address=127.0.0.1', f'--server.port={args.api_port}'],
                        'dev-backend', env=env, cwd=ROOT)
             wait_http(f'http://127.0.0.1:{args.api_port}/health', job, stop_file, 'UP')
             web_env = portable.clean_env()
             web_env['DEV_BACKEND_URL'] = f'http://127.0.0.1:{args.api_port}'
-            job.launch([node, ROOT / 'frontend/node_modules/vite/bin/vite.js', '--host', '127.0.0.1',
-                        '--port', '5173', '--strictPort'], 'dev-frontend', env=web_env, cwd=ROOT / 'frontend')
+            if args.static_root:
+                job.launch([str(package/'runtime/python/python.exe'),ROOT/'scripts/teacher_demo_server.py',
+                            '--root',args.static_root.resolve(),'--backend',f'http://127.0.0.1:{args.api_port}'],
+                           'dev-frontend',env=web_env,cwd=ROOT)
+            else:
+                job.launch([node, ROOT / 'frontend/node_modules/vite/bin/vite.js', '--host', '127.0.0.1',
+                            '--port', '5173', '--strictPort'], 'dev-frontend', env=web_env, cwd=ROOT / 'frontend')
             wait_http('http://127.0.0.1:5173', job, stop_file)
             portable.write(running_file, dict(pid=os.getpid(), ready=True, url='http://127.0.0.1:5173', package=str(package),
-                sourcePath=str(ROOT), workflowVersion='city-workflow-v1', backendSha256=portable.sha(ROOT/'backend/target/urban-commute-backend-0.1.0-SNAPSHOT.jar')))
+                sourcePath=str(ROOT),workflowVersion=args.profile,databaseProfile=args.profile,backendPath=str(backend_jar),
+                frontendPath=str(args.static_root.resolve()) if args.static_root else None,backendSha256=portable.sha(backend_jar)))
             print('READY: http://127.0.0.1:5173 | Use stop-dev.bat or Ctrl+C here to stop all services.', flush=True)
             if not args.no_open: webbrowser.open('http://127.0.0.1:5173')
             while not stop_file.exists():

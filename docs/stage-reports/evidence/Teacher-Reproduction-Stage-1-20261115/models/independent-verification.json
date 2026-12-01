@@ -1,0 +1,324 @@
+{
+  "status": "PASS",
+  "runs": 45,
+  "candidateMetricSets": 360,
+  "forecastPoints": 315,
+  "details": [
+    {
+      "run": "chicago-1",
+      "metricsVerified": 8,
+      "forecastPoints": 7,
+      "modelName": "xgboost",
+      "modelVersion": "eddef8b318ed287b19fca714812bdd45508822abac7b7a8c94db374ba59dade9"
+    },
+    {
+      "run": "chicago-10",
+      "metricsVerified": 8,
+      "forecastPoints": 7,
+      "modelName": "seasonal7",
+      "modelVersion": "5d2f191c41477365cbbb86d5734a0e5d2d88bd42af7ea7db237aeb383fd6e45c"
+    },
+    {
+      "run": "chicago-11",
+      "metricsVerified": 8,
+      "forecastPoints": 7,
+      "modelName": "random_forest",
+      "modelVersion": "0ecd55a4ccc2810c1502551daf6a2a1733c549c147e28481da7a06dfc898e751"
+    },
+    {
+      "run": "chicago-12",
+      "metricsVerified": 8,
+      "forecastPoints": 7,
+      "modelName": "xgboost",
+      "modelVersion": "1c0ebba338ff93dc381f365efbef6113863241b89dc886a3188cb5392b80644f"
+    },
+    {
+      "run": "chicago-13",
+      "metricsVerified": 8,
+      "forecastPoints": 7,
+      "modelName": "xgboost",
+      "modelVersion": "11a150cb55449a7882279db792c6deeb031df8f34357c6f26c017a225650e8a6"
+    },
+    {
+      "run": "chicago-14",
+      "metricsVerified": 8,
+      "forecastPoints": 7,
+      "modelName": "seasonal7",
+      "modelVersion": "5c2cd087ca5ce021695a3e09dfc45495edb207d30c6aa799efe00dac73a74ffc"
+    },
+    {
+      "run": "chicago-15",
+      "metricsVerified": 8,
+      "forecastPoints": 7,
+      "modelName": "xgboost",
+      "modelVersion": "05485ea1343784babda061cb4987caba6951c7934fb38e1f6d60aecc7aa093b4"
+    },
+    {
+      "run": "chicago-16",
+      "metricsVerified": 8,
+      "forecastPoints": 7,
+      "modelName": "naive",
+      "modelVersion": "052316f1ee973a2c7d6053f3ed3fb55c35906d996d50509d8a5321969627530d"
+    },
+    {
+      "run": "chicago-17",
+      "metricsVerified": 8,
+      "forecastPoints": 7,
+      "modelName": "xgboost",
+      "modelVersion": "d071210f08e13953aeccbd5e5bf8572b77822d80db75ac6cb837a331635927b2"
+    },
+    {
+      "run": "chicago-18",
+      "metricsVerified": 8,
+      "forecastPoints": 7,
+      "modelName": "seasonal7",
+      "modelVersion": "9c0efe6a7f7d556ef4f54fef78c5103feea261758818c391d4d0d034f9af5b52"
+    },
+    {
+      "run": "chicago-19",
+      "metricsVerified": 8,
+      "forecastPoints": 7,
+      "modelName": "seasonal7",
+      "modelVersion": "236c8a75212c720c2ceb4ec95bff3b2bddcd20bac2a2b29091da1178174f3e6a"
+    },
+    {
+      "run": "chicago-2",
+      "metricsVerified": 8,
+      "forecastPoints": 7,
+      "modelName": "naive",
+      "modelVersion": "64ef4d66e44777707f383afae38f6f524742303ce14971f0e9580b947514234b"
+    },
+    {
+      "run": "chicago-20",
+      "metricsVerified": 8,
+      "forecastPoints": 7,
+      "modelName": "xgboost",
+      "modelVersion": "221776a5160eb8dfd99077d0add9aea267e2ece7e3137ad3f1ad0241574053e8"
+    },
+    {
+      "run": "chicago-21",
+      "metricsVerified": 8,
+      "forecastPoints": 7,
+      "modelName": "seasonal7",
+      "modelVersion": "7ea8b42f22062560ccb392bdeff66f79f6aebbfdd89b2a7170f4a089bc4e8bc6"
+    },
+    {
+      "run": "chicago-22",
+      "metricsVerified": 8,
+      "forecastPoints": 7,
+      "modelName": "naive",
+      "modelVersion": "20def2a39c598c44e5e622a22d0be705893915c69cfb1a0dbccc7e12e5b8abf3"
+    },
+    {
+      "run": "chicago-23",
+      "metricsVerified": 8,
+      "forecastPoints": 7,
+      "modelName": "random_forest",
+      "modelVersion": "72ecc69d2ec11ea786f306b8cb67929ce7fb6dd8ced8645d39cac3c02fdbb7da"
+    },
+    {
+      "run": "chicago-24",
+      "metricsVerified": 8,
+      "forecastPoints": 7,
+      "modelName": "xgboost",
+      "modelVersion": "a2e541e0f5c11fa8751816987ffbe38255d4d040c0f5e66498b8467538231025"
+    },
+    {
+      "run": "chicago-25",
+      "metricsVerified": 8,
+      "forecastPoints": 7,
+      "modelName": "naive",
+      "modelVersion": "208d89b9391d0cb2c75093deec35ebfbf84b887038b52a7d43b2db5b78c2c423"
+    },
+    {
+      "run": "chicago-26",
+      "metricsVerified": 8,
+      "forecastPoints": 7,
+      "modelName": "seasonal7",
+      "modelVersion": "123e78669177a05343cb9b8ec418289d65bf340891f80cd46b9fda5d733ae520"
+    },
+    {
+      "run": "chicago-27",
+      "metricsVerified": 8,
+      "forecastPoints": 7,
+      "modelName": "naive",
+      "modelVersion": "e70e2d332c755f07ffeda6b730ecb3a8ac5ad9c802123515a5c76ce2db1a504e"
+    },
+    {
+      "run": "chicago-28",
+      "metricsVerified": 8,
+      "forecastPoints": 7,
+      "modelName": "random_forest",
+      "modelVersion": "8f395daf0b54671688caab55cd671374614600c82bae3e1b2d4aa57fe3290890"
+    },
+    {
+      "run": "chicago-29",
+      "metricsVerified": 8,
+      "forecastPoints": 7,
+      "modelName": "xgboost",
+      "modelVersion": "a31589b055a9b93cf54328e7b8970789fab13912bad0255b3ab581aff0d2a826"
+    },
+    {
+      "run": "chicago-3",
+      "metricsVerified": 8,
+      "forecastPoints": 7,
+      "modelName": "xgboost",
+      "modelVersion": "631af28bedd04510516b1574caa9ded73823119d93b958ad47ae37a9a452e934"
+    },
+    {
+      "run": "chicago-4",
+      "metricsVerified": 8,
+      "forecastPoints": 7,
+      "modelName": "random_forest",
+      "modelVersion": "0e4eb111dc7fa6e108a75572af6502994a7123ac94ce95bde44e84790b728ba0"
+    },
+    {
+      "run": "chicago-5",
+      "metricsVerified": 8,
+      "forecastPoints": 7,
+      "modelName": "xgboost",
+      "modelVersion": "484fd6c3c72eb1b654d07dd1b6c087aa53fcea7f23a89326c89fabf75036799c"
+    },
+    {
+      "run": "chicago-6",
+      "metricsVerified": 8,
+      "forecastPoints": 7,
+      "modelName": "xgboost",
+      "modelVersion": "3860c3e3c793e3462179a94c2bb2d2b17d3ccc4624e16f3d047a518aa9f5977a"
+    },
+    {
+      "run": "chicago-7",
+      "metricsVerified": 8,
+      "forecastPoints": 7,
+      "modelName": "random_forest",
+      "modelVersion": "39aee65daf1b1c5a8739cda0cc1c608d26691d81664dac04babf90ad3e1b7e7d"
+    },
+    {
+      "run": "chicago-8",
+      "metricsVerified": 8,
+      "forecastPoints": 7,
+      "modelName": "xgboost",
+      "modelVersion": "fd2ddeca87f83d13f8d9f8364b098b019baeccf57389c4a2339484d686c3e6b7"
+    },
+    {
+      "run": "chicago-9",
+      "metricsVerified": 8,
+      "forecastPoints": 7,
+      "modelName": "xgboost",
+      "modelVersion": "f4b3565f4f316203b61d01f784cea427ec815ecb1aa8c21cf16a73270aa43784"
+    },
+    {
+      "run": "minneapolis-i94-daily",
+      "metricsVerified": 8,
+      "forecastPoints": 7,
+      "modelName": "random_forest",
+      "modelVersion": "8d745db6af60f30e607b941c71462bf88557f876e66c112f382120cfd46e5e79"
+    },
+    {
+      "run": "teacher-01-daily",
+      "metricsVerified": 8,
+      "forecastPoints": 7,
+      "modelName": "random_forest",
+      "modelVersion": "6b7dde67469f379495c0ed20ac7887c3e4d7d1968e05e48581c4559c6536de67"
+    },
+    {
+      "run": "teacher-02-daily",
+      "metricsVerified": 8,
+      "forecastPoints": 7,
+      "modelName": "random_forest",
+      "modelVersion": "035e93664c1ea1d2541a69ad94d7f7e268db7e3623a771342fd218740e1e53af"
+    },
+    {
+      "run": "teacher-03-daily",
+      "metricsVerified": 8,
+      "forecastPoints": 7,
+      "modelName": "naive",
+      "modelVersion": "3dfb129e0de96589f6fc96dd449c42b190ea2088ec250ead02b006af24f27b40"
+    },
+    {
+      "run": "teacher-04-daily",
+      "metricsVerified": 8,
+      "forecastPoints": 7,
+      "modelName": "seasonal7",
+      "modelVersion": "84bcadb744844f10d0d790425ad0582c7c37f5faa05f2f6ab5cb69f1c156a7b0"
+    },
+    {
+      "run": "teacher-05-daily",
+      "metricsVerified": 8,
+      "forecastPoints": 7,
+      "modelName": "seasonal7",
+      "modelVersion": "388a989cc7035d5f24ef5f1a5a63faf9364c5e510f9239ecb63631d545bf6752"
+    },
+    {
+      "run": "teacher-06-daily",
+      "metricsVerified": 8,
+      "forecastPoints": 7,
+      "modelName": "naive",
+      "modelVersion": "0384cab5ebd85ede3334520bcd799e86d5f3efc20590e26101e57170d87315f3"
+    },
+    {
+      "run": "teacher-07-daily",
+      "metricsVerified": 8,
+      "forecastPoints": 7,
+      "modelName": "random_forest",
+      "modelVersion": "7232255020691911e9ca52f6c6f50ef6facd33f39bd93c8872c8c2619aa7d006"
+    },
+    {
+      "run": "teacher-08-daily",
+      "metricsVerified": 8,
+      "forecastPoints": 7,
+      "modelName": "random_forest",
+      "modelVersion": "d268bb3eb14cf37e187b80cbbcee40c917cf220fc137a40fd196ca4ee7aaea75"
+    },
+    {
+      "run": "teacher-09-daily",
+      "metricsVerified": 8,
+      "forecastPoints": 7,
+      "modelName": "naive",
+      "modelVersion": "70d0e5fff2bb0c3446413e3b4a98789aefeb1ec5ca360bdef8179146d7cc58ec"
+    },
+    {
+      "run": "teacher-10-daily",
+      "metricsVerified": 8,
+      "forecastPoints": 7,
+      "modelName": "seasonal7",
+      "modelVersion": "5776cc0339957dbafc5793b41461ed85baac7fde651169b9d55a3c93870b14b5"
+    },
+    {
+      "run": "teacher-11-daily",
+      "metricsVerified": 8,
+      "forecastPoints": 7,
+      "modelName": "random_forest",
+      "modelVersion": "52476511daa2a4c4c9f1d85e5ab7774eccbfb252c7f3db3bda9e0c512c2fe09d"
+    },
+    {
+      "run": "teacher-12-daily",
+      "metricsVerified": 8,
+      "forecastPoints": 7,
+      "modelName": "naive",
+      "modelVersion": "c0f941ff394c0963e3bec9d945f98d00e0e52b51163bc477c8aea0b04393d561"
+    },
+    {
+      "run": "teacher-13-daily",
+      "metricsVerified": 8,
+      "forecastPoints": 7,
+      "modelName": "random_forest",
+      "modelVersion": "76f0db0a0785d2a4d906f8bf027542212db24455cc8ee8bba240317b9c3a9853"
+    },
+    {
+      "run": "teacher-14-daily",
+      "metricsVerified": 8,
+      "forecastPoints": 7,
+      "modelName": "naive",
+      "modelVersion": "f0a77d8175331373a221411b0aabb73616a5ed705b64c623941ce021c62e8d29"
+    },
+    {
+      "run": "teacher-15-daily",
+      "metricsVerified": 8,
+      "forecastPoints": 7,
+      "modelName": "random_forest",
+      "modelVersion": "9f879b01864c614d6bc1da965d6660864c3be53a0c8183c2526aded092dfb2eb"
+    }
+  ],
+  "method": "independent scalar arithmetic, chronology and SHA256; no model deserialization"
+}

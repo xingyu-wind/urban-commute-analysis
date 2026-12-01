@@ -126,10 +126,10 @@ async function execute() {
 </label>
 </fieldset>
           <fieldset :disabled="busy">
-<legend>来源与覆盖 · 必须人工确认</legend>
+<legend>数据来源与覆盖</legend>
 <label>来源类型<select v-model="form.source_type" required>
 <option value="">请选择</option>
-<option value="synthetic_test">synthetic_test 原创合成演示</option>
+<option value="synthetic_test">原创示例数据</option>
 </select>
 </label>
 <label>采样粒度<input v-model="form.sampling" required maxlength="120">
@@ -139,11 +139,11 @@ async function execute() {
 <option value="CITY">CITY 城市观测</option>
 </select>
 </label>
-<p>此正式表单支持原创合成城市观测。其他研究来源使用独立高级配置路径。</p>
+
 </fieldset>
 </div>
           <label class="ack">
-<input v-model="acknowledged" type="checkbox" required :disabled="busy">我已核对字段、单位、城市层级、时间策略和使用权，确认是原创合成数据。</label>
+<input v-model="acknowledged" type="checkbox" required :disabled="busy">我已核对字段、单位、城市层级、时间策略和数据来源。</label>
 <button class="primary-action" :disabled="busy || !acknowledged">{{busy?'正在检查质量…':'确认映射并检查质量'}}</button>
 <p v-if="!confirmed" role="status" class="action-message">{{message}}</p>
         </form>
@@ -153,7 +153,7 @@ async function execute() {
 <span>3</span>
 <div>
 <h3>质量报告 · {{quality.status==='READY'?'可以入库统计':'存在阻断错误'}}</h3>
-<p>状态 {{quality.status}}。确认配置已锁定，修订必须重新上传。</p>
+<p>请核对检查结果后导入。</p>
 </div>
 </div>
 <dl class="quality-counts">
@@ -171,7 +171,7 @@ async function execute() {
 <li v-for="(e,i) in quality.errors" :key="i">数据行 {{e.row}}：{{e.reason}}</li>
 </ul>
 </details>
-<p>文件内重复来自同一文件；数据库已有记录要到入库时核对。质量通过仅表示可用于统计，不代表可预测；预测另须365个连续UTC日且每天四个时段、同日采集。</p>
+
 <button class="primary-action" :disabled="busy || quality.status!=='READY'" @click="execute">{{busy?'正在入库…':'确认导入数据库'}}</button>
 <p role="status" class="action-message" data-testid="city-import-message">{{message}}</p>
 <p v-if="quality.status!=='READY'">本次整份拒绝入库。请展开错误原因，修正文件后重新上传。</p>
@@ -198,8 +198,8 @@ async function execute() {
 <dd>{{imported.quality.duplicate_count}}</dd>
 </div>
 </dl>
-<p v-if="imported.batch.written_count===0">新增0条是正常去重：既有相同观测保留，不重复写入，不表示导入失败。</p>
-<p>入库完成，不会自动启动训练。查看分析将切换至本次城市、数据集和实际有效日期。</p>
+<p v-if="imported.batch.written_count===0">数据已存在，本次没有新增记录。</p>
+<p>导入完成，可查看分析或前往预测。</p>
 <div class="result-actions">
 <button class="primary-action" @click="emit('imported',{cityId:imported.cityId,datasetId:imported.datasetId})">查看分析</button>
 <button @click="emit('imported',{cityId:imported.cityId,datasetId:imported.datasetId,target:'prediction'})">前往预测</button>

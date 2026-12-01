@@ -1,0 +1,29 @@
+{
+  "passed": true,
+  "scope": "actual Hive exports versus independently recalculated source TSV",
+  "inputSha256": "ebb5f1361d0d525445908fd4e36dc21aa936cc9c41fd8ed9117f80ee9be79303",
+  "sourceTsvSha256": "1bdda93d38efae0617ea46d207ae8cc35440d833d86f720e79113fd500450c96",
+  "inputRows": 16031,
+  "topics": {
+    "daily": {
+      "rows": 1053,
+      "checkedValues": 5265,
+      "sha256": "15cd363b0a7d4394743688104047feae4096bd23d134e64bf9248e7d98e6b61a"
+    },
+    "weekday": {
+      "rows": 66,
+      "checkedValues": 264,
+      "sha256": "7ab43f1cc0e081ef11d6b183e6a830f3961f47beb33b00d54448b52f45d885b1"
+    },
+    "hour": {
+      "rows": 78,
+      "checkedValues": 234,
+      "sha256": "59b01659d454584c913da26ff36f31853bda55ad28fca9ce51b856e907305b37"
+    },
+    "road_length": {
+      "rows": 964,
+      "checkedValues": 5784,
+      "sha256": "356dac78228070712e9777abbb01aa1f586a1043bcad5cff2be6448ed09de566"
+    }
+  }
+}

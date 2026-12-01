@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "inputSha256": "855975ab683098a71cfc32d8da163f60953ae4a579541fb6ca874563edb74bf2",
+  "datasets": 2,
+  "entities": 126,
+  "observations": 18879,
+  "byDataset": {
+    "NYC_RECENT_V2": 2000,
+    "NYC_HISTORY_V2": 16879
+  },
+  "idempotent": true
+}

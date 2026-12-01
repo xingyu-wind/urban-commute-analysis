@@ -1,0 +1,53 @@
+{
+  "command": [
+    "teacher_stage1.py",
+    "recovery",
+    "--output",
+    "data\\private\\teacher-stage1-recovery-run1"
+  ],
+  "startedAt": "2026-11-16T00:18:41.074083+00:00",
+  "status": "PASS",
+  "checks": [
+    {
+      "check": "real-worker-failure",
+      "passed": true,
+      "taskId": "3cd3214b-161b-40f5-85da-250c39ad7376",
+      "datasetId": "REF_170423a23ba79c_HISTORY",
+      "states": [
+        "RUNNING",
+        "FAILED"
+      ],
+      "errorCode": "TRAINING_FAILED"
+    },
+    {
+      "check": "published-results-survive-process-and-mysql-restart",
+      "passed": true,
+      "models": {
+        "REF_0b08dc37d649cf_HISTORY": "b0376d4385bee104274de658b047d82549f467d6643ed629d2d0418b1611723a",
+        "CHICAGO_DAILY": "8d03f4babfcf060294fbb49bc442992685d3d43593dc789672c0009b2644b539",
+        "UCI_VOLUME": "fc780daa82536b9a46ba5f12cdd2f8b78de2d32633c6f3697391d501df160519"
+      }
+    },
+    {
+      "check": "retry-executes-real-fitting-and-publishes",
+      "passed": true,
+      "taskId": "3cd3214b-161b-40f5-85da-250c39ad7376",
+      "states": [
+        "RUNNING",
+        "SUCCEEDED"
+      ],
+      "attempts": 2,
+      "modelVersion": "6adc27342feae16b9ce85286e644dc2f5a18881c768ccb02809da938aec978be"
+    },
+    {
+      "check": "audited-withdrawal-and-restoration-invalidates-stale-model",
+      "passed": true
+    },
+    {
+      "check": "canonical-input-hash-and-idempotence-survive-new-jvm",
+      "passed": true,
+      "taskId": "3cd3214b-161b-40f5-85da-250c39ad7376"
+    }
+  ],
+  "exitCode": 0
+}

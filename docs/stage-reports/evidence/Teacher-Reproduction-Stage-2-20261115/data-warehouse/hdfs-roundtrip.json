@@ -1,0 +1,5 @@
+{
+  "sha256": "1bdda93d38efae0617ea46d207ae8cc35440d833d86f720e79113fd500450c96",
+  "rows": 16031,
+  "scope": "actual HDFS get; source rows excluded from artifact"
+}

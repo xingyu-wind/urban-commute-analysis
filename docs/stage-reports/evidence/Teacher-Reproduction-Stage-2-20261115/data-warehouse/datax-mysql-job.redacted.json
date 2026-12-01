@@ -1,0 +1,45 @@
+{
+  "job": {
+    "setting": {
+      "speed": {
+        "channel": 1
+      },
+      "errorLimit": {
+        "record": 0,
+        "percentage": 0
+      }
+    },
+    "content": [
+      {
+        "reader": {
+          "name": "mysqlreader",
+          "parameter": {
+            "username": "${DB_USER}",
+            "password": "${DB_PASSWORD}",
+            "connection": [
+              {
+                "jdbcUrl": [
+                  "${DB_URL}"
+                ],
+                "querySql": [
+                  "SELECT o.id,o.dataset_id,o.target_type,o.target_id,DATE_FORMAT(o.local_date,'%Y-%m-%d'),COALESCE(o.observed_at,'NULL'),o.sample_count FROM reproduction_observation o JOIN reproduction_dataset d ON d.id=o.dataset_id WHERE d.input_sha256='ebb5f1361d0d525445908fd4e36dc21aa936cc9c41fd8ed9117f80ee9be79303'"
+                ]
+              }
+            ]
+          }
+        },
+        "writer": {
+          "name": "txtfilewriter",
+          "parameter": {
+            "path": "D:/WindXingyu/Code/urban-commute-analysis/data/private/teacher-stage2/datax-mysql-run1/synced",
+            "fileName": "mysql-observations",
+            "writeMode": "truncate",
+            "encoding": "UTF-8",
+            "fieldDelimiter": "\t",
+            "fileFormat": "text"
+          }
+        }
+      }
+    ]
+  }
+}

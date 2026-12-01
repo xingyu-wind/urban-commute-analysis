@@ -1,0 +1,9 @@
+{
+  "command": "dist/teacher-reproduction-stage2-demo-20261116/START.cmd",
+  "passed": false,
+  "pythonError": "ModuleNotFoundError: No module named 'teacher_import'",
+  "cause": "Embedded runtime Python does not add script directory to sys.path; the CLI imports local source modules.",
+  "fix": "Invoke the source CLI with the required scientific venv Python; keep embedded Python for the stdlib runtime supervisor. Preserve Python exit code in CMD wrappers.",
+  "oldCandidateRetained": "dist/teacher-reproduction-stage2-demo-20261116-startup-failed-1",
+  "existingServiceOrDataChangedByFailure": false
+}

@@ -1,0 +1,361 @@
+{
+  "committedImports" : [ {
+    "id" : "0c59fe64-bc32-4598-9520-c25cd8cc53c2",
+    "created_by" : "race-admin-b"
+  }, {
+    "id" : "3ed3f953-bb7e-4f43-ab0a-4579fd7b590b",
+    "created_by" : "race-admin-a"
+  }, {
+    "id" : "91829ccb-52c0-4df4-9aef-d1ecbd3584fc",
+    "created_by" : "race-admin-a"
+  }, {
+    "id" : "97a2e99a-85e0-46a9-8ecf-5887933530dd",
+    "created_by" : "race-admin-a"
+  }, {
+    "id" : "b4eb0538-b58a-476f-9e22-75f0f08fda77",
+    "created_by" : "race-admin-a"
+  }, {
+    "id" : "c0a27396-39af-41ec-ae4b-eed10e65affe",
+    "created_by" : "race-admin-a"
+  } ],
+  "matchingPrivateDirectories" : 6,
+  "temporaryMultipartFiles" : 0,
+  "audit" : [ {
+    "actor" : "anonymous",
+    "action" : "AUTH_REQUIRED",
+    "outcome" : "DENIED",
+    "object_id" : null,
+    "request_id" : "7ddce708-5992-4285-ab2f-2ff7f2d28fa6"
+  }, {
+    "actor" : "anonymous",
+    "action" : "AUTH_REQUIRED",
+    "outcome" : "DENIED",
+    "object_id" : null,
+    "request_id" : "69f30541-2d75-4a0e-b93b-dd7a01de39e5"
+  }, {
+    "actor" : "anonymous",
+    "action" : "AUTH_REQUIRED",
+    "outcome" : "DENIED",
+    "object_id" : null,
+    "request_id" : "e4dccd9d-5468-4942-9d48-99170006d762"
+  }, {
+    "actor" : "anonymous",
+    "action" : "AUTH_REQUIRED",
+    "outcome" : "DENIED",
+    "object_id" : null,
+    "request_id" : "8bb3abb1-0a67-4096-96bd-4c0c0d919445"
+  }, {
+    "actor" : "anonymous",
+    "action" : "AUTH_REQUIRED",
+    "outcome" : "DENIED",
+    "object_id" : null,
+    "request_id" : "4abd1b6e-bf0c-41c0-bc58-9f114af417aa"
+  }, {
+    "actor" : "anonymous",
+    "action" : "AUTH_REQUIRED",
+    "outcome" : "DENIED",
+    "object_id" : null,
+    "request_id" : "a7b2a687-5497-4eaf-b336-8924fd85ea0a"
+  }, {
+    "actor" : "anonymous",
+    "action" : "AUTH_REQUIRED",
+    "outcome" : "DENIED",
+    "object_id" : null,
+    "request_id" : "f01a45dd-8ed3-46fd-a113-202a6c080c9c"
+  }, {
+    "actor" : "anonymous",
+    "action" : "AUTH_REQUIRED",
+    "outcome" : "DENIED",
+    "object_id" : null,
+    "request_id" : "20f86427-c1e6-43ab-b287-6dbfc00be42a"
+  }, {
+    "actor" : "anonymous",
+    "action" : "AUTH_REQUIRED",
+    "outcome" : "DENIED",
+    "object_id" : null,
+    "request_id" : "fffb9ecd-eeb2-451a-99f9-da586c775a65"
+  }, {
+    "actor" : "anonymous",
+    "action" : "AUTH_REQUIRED",
+    "outcome" : "DENIED",
+    "object_id" : null,
+    "request_id" : "e41fd0be-8c77-497a-b74a-28e9bb02169d"
+  }, {
+    "actor" : "anonymous",
+    "action" : "AUTH_REQUIRED",
+    "outcome" : "DENIED",
+    "object_id" : null,
+    "request_id" : "4c447a4a-2757-42c3-a7ea-2f6890e7240b"
+  }, {
+    "actor" : "anonymous",
+    "action" : "AUTH_REQUIRED",
+    "outcome" : "DENIED",
+    "object_id" : null,
+    "request_id" : "c6990f4c-18f9-4288-bb6e-48ec52422dee"
+  }, {
+    "actor" : "anonymous",
+    "action" : "AUTH_REQUIRED",
+    "outcome" : "DENIED",
+    "object_id" : null,
+    "request_id" : "1725b2d0-c507-48dd-a452-bf77304f231e"
+  }, {
+    "actor" : "anonymous",
+    "action" : "AUTH_REQUIRED",
+    "outcome" : "DENIED",
+    "object_id" : null,
+    "request_id" : "16b857f0-5154-40a4-a011-2ea4e56f3093"
+  }, {
+    "actor" : "anonymous",
+    "action" : "AUTH_REQUIRED",
+    "outcome" : "DENIED",
+    "object_id" : null,
+    "request_id" : "69178a80-4b23-4fbc-bb6e-6f20574db423"
+  }, {
+    "actor" : "anonymous",
+    "action" : "AUTH_REQUIRED",
+    "outcome" : "DENIED",
+    "object_id" : null,
+    "request_id" : "8ad05a78-5792-460f-9219-7432d6482248"
+  }, {
+    "actor" : "anonymous",
+    "action" : "AUTH_REQUIRED",
+    "outcome" : "DENIED",
+    "object_id" : null,
+    "request_id" : "0e5a724e-d8b0-44a4-801c-f8e3dee811e2"
+  }, {
+    "actor" : "anonymous",
+    "action" : "AUTH_REQUIRED",
+    "outcome" : "DENIED",
+    "object_id" : null,
+    "request_id" : "e7dda431-499d-457b-88c2-49db6ae0031c"
+  }, {
+    "actor" : "anonymous",
+    "action" : "AUTH_REQUIRED",
+    "outcome" : "DENIED",
+    "object_id" : null,
+    "request_id" : "526119fa-f906-41dd-949e-c3ea226d242f"
+  }, {
+    "actor" : "anonymous",
+    "action" : "AUTH_REQUIRED",
+    "outcome" : "DENIED",
+    "object_id" : null,
+    "request_id" : "a17cf8c9-bc91-43f1-a5fe-35d11e30eb65"
+  }, {
+    "actor" : "race-admin-a",
+    "action" : "LOGIN",
+    "outcome" : "SUCCESS",
+    "object_id" : null,
+    "request_id" : "7c8bbb80-0ce7-40d6-bb15-1bb529fcbfdb"
+  }, {
+    "actor" : "race-admin-a",
+    "action" : "LOGOUT",
+    "outcome" : "SUCCESS",
+    "object_id" : null,
+    "request_id" : "c4479ca2-8987-4339-91b4-44c04cea746f"
+  }, {
+    "actor" : "anonymous",
+    "action" : "AUTH_REQUIRED",
+    "outcome" : "DENIED",
+    "object_id" : null,
+    "request_id" : "d5e5ac09-5b75-4b74-9ed4-659c1159b250"
+  }, {
+    "actor" : "race-admin-a",
+    "action" : "UPLOAD",
+    "outcome" : "SUCCESS",
+    "object_id" : "c0a27396-39af-41ec-ae4b-eed10e65affe",
+    "request_id" : "b9182fe3-4c1a-43a8-ab40-8ffae4526291"
+  }, {
+    "actor" : "race-admin-a",
+    "action" : "LOGIN",
+    "outcome" : "SUCCESS",
+    "object_id" : null,
+    "request_id" : "2b332d31-202c-449a-a3d4-221cee8e219e"
+  }, {
+    "actor" : "race-admin-a",
+    "action" : "LOGOUT",
+    "outcome" : "SUCCESS",
+    "object_id" : null,
+    "request_id" : "f92697e5-812b-4c22-8ea9-7ab2ae45f390"
+  }, {
+    "actor" : "anonymous",
+    "action" : "AUTH_REQUIRED",
+    "outcome" : "DENIED",
+    "object_id" : null,
+    "request_id" : "9a287051-dba2-44f3-a0b9-bffba694501e"
+  }, {
+    "actor" : "race-admin-a",
+    "action" : "UPLOAD",
+    "outcome" : "SUCCESS",
+    "object_id" : "3ed3f953-bb7e-4f43-ab0a-4579fd7b590b",
+    "request_id" : "267bb00e-2159-4452-8765-cd3094b6154d"
+  }, {
+    "actor" : "race-admin-a",
+    "action" : "LOGIN",
+    "outcome" : "SUCCESS",
+    "object_id" : null,
+    "request_id" : "20eac1d3-71ec-4c31-8841-dc8ff4c213f0"
+  }, {
+    "actor" : "race-admin-a",
+    "action" : "LOGOUT",
+    "outcome" : "SUCCESS",
+    "object_id" : null,
+    "request_id" : "cf7f6273-31a0-4734-ab29-81449bd668f1"
+  }, {
+    "actor" : "anonymous",
+    "action" : "AUTH_REQUIRED",
+    "outcome" : "DENIED",
+    "object_id" : null,
+    "request_id" : "86b915b7-8c66-4f8b-b706-972720bba97b"
+  }, {
+    "actor" : "race-admin-a",
+    "action" : "UPLOAD",
+    "outcome" : "SUCCESS",
+    "object_id" : "91829ccb-52c0-4df4-9aef-d1ecbd3584fc",
+    "request_id" : "8d65bc2b-b2c6-4fb3-9158-e672fe616ffc"
+  }, {
+    "actor" : "race-admin-a",
+    "action" : "LOGIN",
+    "outcome" : "SUCCESS",
+    "object_id" : null,
+    "request_id" : "937387e4-d6aa-4534-a7a0-da422669b0f3"
+  }, {
+    "actor" : "race-admin-a",
+    "action" : "UPLOAD",
+    "outcome" : "SUCCESS",
+    "object_id" : "97a2e99a-85e0-46a9-8ecf-5887933530dd",
+    "request_id" : "85414193-63bd-482e-a12b-8c627b43115b"
+  }, {
+    "actor" : "race-admin-a",
+    "action" : "LOGOUT",
+    "outcome" : "SUCCESS",
+    "object_id" : null,
+    "request_id" : "93fef58f-f473-4a62-b3c2-8d632ac30641"
+  }, {
+    "actor" : "anonymous",
+    "action" : "AUTH_REQUIRED",
+    "outcome" : "DENIED",
+    "object_id" : null,
+    "request_id" : "0023ce38-5dae-4c61-accc-aa4e1fd6c5c0"
+  }, {
+    "actor" : "race-admin-a",
+    "action" : "LOGIN",
+    "outcome" : "SUCCESS",
+    "object_id" : null,
+    "request_id" : "e7f57aa5-73e3-4fff-bde6-6c2507bd5d15"
+  }, {
+    "actor" : "race-admin-a",
+    "action" : "LOGOUT",
+    "outcome" : "SUCCESS",
+    "object_id" : null,
+    "request_id" : "6606f136-4e02-4e00-a6c6-ea7c35671d6f"
+  }, {
+    "actor" : "anonymous",
+    "action" : "AUTH_REQUIRED",
+    "outcome" : "DENIED",
+    "object_id" : null,
+    "request_id" : "e2766dc4-88c3-4b4f-8360-7e845d97d425"
+  }, {
+    "actor" : "race-admin-b",
+    "action" : "LOGIN",
+    "outcome" : "SUCCESS",
+    "object_id" : null,
+    "request_id" : "8b91ce0e-8189-48a2-af3a-c9f757a4a08b"
+  }, {
+    "actor" : "race-admin-a",
+    "action" : "UPLOAD",
+    "outcome" : "SUCCESS",
+    "object_id" : "b4eb0538-b58a-476f-9e22-75f0f08fda77",
+    "request_id" : "2bcf526c-426b-44d9-bd32-09d7489628a3"
+  }, {
+    "actor" : "race-admin-b",
+    "action" : "UPLOAD",
+    "outcome" : "SUCCESS",
+    "object_id" : "0c59fe64-bc32-4598-9520-c25cd8cc53c2",
+    "request_id" : "c31afea7-80e8-4219-a0d1-5f38599b5d87"
+  }, {
+    "actor" : "race-admin-a",
+    "action" : "LOGIN",
+    "outcome" : "SUCCESS",
+    "object_id" : null,
+    "request_id" : "31d19ad0-f2a2-4864-8c83-265fab043b1f"
+  }, {
+    "actor" : "race-admin-a",
+    "action" : "LOGOUT",
+    "outcome" : "SUCCESS",
+    "object_id" : null,
+    "request_id" : "ca52e74d-fb60-4adc-876c-21b17fa7f490"
+  }, {
+    "actor" : "anonymous",
+    "action" : "AUTH_REQUIRED",
+    "outcome" : "DENIED",
+    "object_id" : null,
+    "request_id" : "747642eb-3449-43cb-9b0f-bc5311ce8df6"
+  }, {
+    "actor" : "anonymous",
+    "action" : "AUTH_REQUIRED",
+    "outcome" : "DENIED",
+    "object_id" : null,
+    "request_id" : "6750b453-32e1-4edf-bc49-3bf3c9dfd233"
+  }, {
+    "actor" : "race-reader",
+    "action" : "LOGIN",
+    "outcome" : "SUCCESS",
+    "object_id" : null,
+    "request_id" : "bece0e04-2ff9-4f3a-ad09-52eb06535cfc"
+  }, {
+    "actor" : "race-reader",
+    "action" : "ACCESS_DENIED",
+    "outcome" : "DENIED",
+    "object_id" : null,
+    "request_id" : "6cffe0e5-26de-4cf9-94cf-caf9c1e1fabd"
+  }, {
+    "actor" : "race-admin-a",
+    "action" : "LOGIN",
+    "outcome" : "SUCCESS",
+    "object_id" : null,
+    "request_id" : "c770d19e-e1f3-43bb-8bf8-e9bbf42a5822"
+  }, {
+    "actor" : "race-admin-a",
+    "action" : "LOGOUT",
+    "outcome" : "SUCCESS",
+    "object_id" : null,
+    "request_id" : "591a1f4b-d98a-4d17-99be-7a2eb4b929ac"
+  }, {
+    "actor" : "anonymous",
+    "action" : "AUTH_REQUIRED",
+    "outcome" : "DENIED",
+    "object_id" : null,
+    "request_id" : "4b1c7d6b-acec-4c48-ae1d-a988cf0798f0"
+  }, {
+    "actor" : "race-admin-a",
+    "action" : "UPLOAD",
+    "outcome" : "ADAPTER_REJECTED",
+    "object_id" : "f2c3fcd5-d751-43fc-9648-3dad0fd50567",
+    "request_id" : "fc582299-f445-435a-9416-bac896cf67c1"
+  }, {
+    "actor" : "race-admin-a",
+    "action" : "LOGIN",
+    "outcome" : "SUCCESS",
+    "object_id" : null,
+    "request_id" : "fe56555a-055a-46d5-b1c7-57c64c7eb796"
+  }, {
+    "actor" : "race-admin-a",
+    "action" : "LOGOUT",
+    "outcome" : "SUCCESS",
+    "object_id" : null,
+    "request_id" : "5c91852b-f3b5-4020-ab28-da8ad08c239a"
+  }, {
+    "actor" : "anonymous",
+    "action" : "AUTH_REQUIRED",
+    "outcome" : "DENIED",
+    "object_id" : null,
+    "request_id" : "ee99c89c-e249-4089-8d87-fd6c45807710"
+  }, {
+    "actor" : "race-admin-a",
+    "action" : "UPLOAD",
+    "outcome" : "UPLOAD_FAILED",
+    "object_id" : "8097a925-7a01-4c43-a375-facc55dbd239",
+    "request_id" : "ac5af3a0-0a46-405d-bcaf-5c546059bf4c"
+  } ],
+  "temporaryFaultConstraintCount" : 0
+}

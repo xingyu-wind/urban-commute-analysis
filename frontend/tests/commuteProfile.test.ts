@@ -27,4 +27,14 @@ describe('C commute observation semantics', () => {
     expect(option.yAxis[1]).toMatchObject({ min: 0, max: 10 })
     expect(option.xAxis[0]!.data).toEqual(option.xAxis[1]!.data)
   })
+  it('keeps separate hourly buckets, UTC weekend bands and accurate hourly wording', () => {
+    const first={...row('2026-10-17', 40, 5),bucket:'2026-10-17T08:00:00Z'}
+    const last={...row('2026-10-17', 50, 3),bucket:'2026-10-17T09:00:00Z'}
+    const option=profileOption([first,last],'hour')
+    expect(option.xAxis[0]!.data).toEqual(['2026-10-17T08:00','2026-10-17T09:00'])
+    expect(option.series[1]!.markArea?.data).toHaveLength(2)
+    expect(observationText([first,last],'hour')).toContain('10/17 09:00 时段平均速度 50.00')
+    expect(observationText([first,last],'hour')).not.toContain('日均')
+  })
+
 })

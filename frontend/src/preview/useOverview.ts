@@ -1,15 +1,14 @@
-import { computed, inject, onMounted, onUnmounted, ref, type InjectionKey } from 'vue'
+import { computed, onMounted, onUnmounted, ref } from 'vue'
 import { getCities } from '../api/client'
 import { getAvailability, recentWindow, supportsAnalysis, type Availability } from '../api/availability'
 import { getTraffic } from '../api/traffic'
 import type { CitiesResponse } from '../types/api'
 import type { TrafficResponse } from '../types/traffic'
 
-/** Both directions own one read-only query state. No upload, auth or prediction job calls. */
+/** Shared catalog/context for the app; optional read-only statistics for design previews. */
 export type OverviewState = ReturnType<typeof createOverview>
-export const overviewKey: InjectionKey<OverviewState> = Symbol('analysis-context')
-export function useOverview(): OverviewState { return inject(overviewKey, null) ?? createOverview() }
-export function createOverview(options: { syncUrl?: boolean; autoLoad?: boolean } = {}) {
+export function useOverview(): OverviewState { return createOverview() }
+export function createOverview(options: { syncUrl?: boolean; autoLoad?: boolean; statistics?: boolean } = {}) {
   const params = new URLSearchParams(location.search)
   const cities = ref<CitiesResponse['data']>([]), catalog = ref<Record<string, Availability>>({})
   const cityId = ref(params.get('city') ?? ''), datasetId = ref(params.get('dataset') ?? '')
@@ -36,6 +35,8 @@ export function createOverview(options: { syncUrl?: boolean; autoLoad?: boolean 
   }
   async function load() {
     clear(); remember()
+    // The formal analysis panel owns statistics; previews still load their own.
+    if (options.statistics === false) return
     if (!dataset.value || !supportsAnalysis(dataset.value)) return
     if (!from.value && !to.value && Object.values(dataset.value.levels).every(r => r.sampleCount === 0)) return
     if (!/^\d{4}-\d{2}-\d{2}$/.test(from.value) || !/^\d{4}-\d{2}-\d{2}$/.test(to.value) || from.value >= to.value) {

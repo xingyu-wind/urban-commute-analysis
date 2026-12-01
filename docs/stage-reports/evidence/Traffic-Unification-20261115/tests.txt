@@ -1,0 +1,14 @@
+
+> urban-commute-frontend@0.1.0 test
+> vitest run --reporter=dot
+
+
+ RUN  v5.0.5 D:/WindXingyu/Code/urban-commute-analysis/frontend
+
+······································································································································
+
+ Test Files  14 passed (14)
+      Tests  134 passed (134)
+   Start at  09:44:53
+   Duration  3.38s (environment 86%, tests 6%, import 4%, transform 3%)
+

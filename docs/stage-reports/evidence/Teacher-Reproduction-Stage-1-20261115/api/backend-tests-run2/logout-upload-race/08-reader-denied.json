@@ -1,0 +1,47 @@
+{
+  "case" : "reader-denied",
+  "httpStatus" : 403,
+  "responseRequestId" : "6cffe0e5-26de-4cf9-94cf-caf9c1e1fabd",
+  "events" : [ {
+    "order" : 1,
+    "event" : "login_completed",
+    "dynamicRequestActor" : "race-admin-a"
+  }, {
+    "order" : 2,
+    "event" : "logout_completed",
+    "dynamicRequestActor" : null
+  }, {
+    "order" : 3,
+    "event" : "login_completed",
+    "dynamicRequestActor" : "race-reader"
+  } ],
+  "sqlFailures" : [ ],
+  "imports" : [ {
+    "id" : "c0a27396-39af-41ec-ae4b-eed10e65affe",
+    "created_by" : "race-admin-a"
+  }, {
+    "id" : "3ed3f953-bb7e-4f43-ab0a-4579fd7b590b",
+    "created_by" : "race-admin-a"
+  }, {
+    "id" : "91829ccb-52c0-4df4-9aef-d1ecbd3584fc",
+    "created_by" : "race-admin-a"
+  }, {
+    "id" : "97a2e99a-85e0-46a9-8ecf-5887933530dd",
+    "created_by" : "race-admin-a"
+  }, {
+    "id" : "b4eb0538-b58a-476f-9e22-75f0f08fda77",
+    "created_by" : "race-admin-a"
+  }, {
+    "id" : "0c59fe64-bc32-4598-9520-c25cd8cc53c2",
+    "created_by" : "race-admin-b"
+  } ],
+  "audit" : [ {
+    "actor" : "race-reader",
+    "action" : "ACCESS_DENIED",
+    "outcome" : "DENIED",
+    "object_id" : null,
+    "request_id" : "6cffe0e5-26de-4cf9-94cf-caf9c1e1fabd"
+  } ],
+  "privateDirectoryCount" : 6,
+  "multipartFiles" : 0
+}

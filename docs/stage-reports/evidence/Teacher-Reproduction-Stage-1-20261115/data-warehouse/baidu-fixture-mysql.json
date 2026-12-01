@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "datasetId": "BAIDU_9bdcfb69a970c6f92ec5cb37ec5f5306_FIXTURE",
+  "sourceType": "synthetic_test",
+  "active": false,
+  "rawResponseSha256": "9bdcfb69a970c6f92ec5cb37ec5f5306a15b77cb1620a51324bc14669e1097f0",
+  "inputSha256": "07bea323d639c759805bf1219dbe9d2623a3d1e42daaa86c7a3a97dbf577cdb1",
+  "observationCount": 1,
+  "importAuditCount": 3,
+  "repeatedImports": 3,
+  "allDatabaseImportsPassed": true,
+  "captureSupplied": "2026-11-15T08:00:00+08:00",
+  "storedObservedAt": "2026-11-15T00:00:00+00:00",
+  "storedTimezone": "UTC",
+  "fixture": true,
+  "realBaiduRequest": false
+}

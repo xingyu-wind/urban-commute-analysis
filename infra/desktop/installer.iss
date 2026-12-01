@@ -8,13 +8,13 @@
   #define AppVersion "1.0.0"
 #endif
 [Setup]
-AppId={{523E4A58-B493-4F3F-B080-848DDF2E54F1}
+AppId={{0ED8058D-C5BA-4B5D-ADAD-0793360734FD}
 AppName=城市通勤数据分析及智能预测系统
 AppVersion={#AppVersion}
 AppPublisher=UrbanCommute Project
 AppSupportURL=https://github.com/xingyu-wind/urban-commute-analysis
-DefaultDirName={localappdata}\Programs\UrbanCommute
-DefaultGroupName=城市通勤演示版
+DefaultDirName={localappdata}\Programs\UrbanCommute-1.1
+DefaultGroupName=城市通勤分析 1.1
 PrivilegesRequired=lowest
 ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
@@ -37,7 +37,7 @@ Name: "english"; MessagesFile: "compiler:Default.isl"
 [Files]
 Source: "{#StageDir}\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
 [Icons]
-Name: "{autodesktop}\城市通勤演示版"; Filename: "{app}\UrbanCommute.exe"; WorkingDir: "{app}"
+Name: "{autodesktop}\城市通勤分析 1.1"; Filename: "{app}\UrbanCommute.exe"; WorkingDir: "{app}"
 Name: "{group}\城市通勤演示版"; Filename: "{app}\UrbanCommute.exe"; WorkingDir: "{app}"
 Name: "{group}\卸载城市通勤演示版"; Filename: "{uninstallexe}"
 [Run]
@@ -55,7 +55,7 @@ function InitializeSetup(): Boolean;
 var Existing: String; OldVersion, NewVersion: Int64;
 begin
   Result := True;
-  if RegQueryStringValue(HKCU, 'Software\Microsoft\Windows\CurrentVersion\Uninstall\{523E4A58-B493-4F3F-B080-848DDF2E54F1}_is1', 'DisplayVersion', Existing) then
+  if RegQueryStringValue(HKCU, 'Software\Microsoft\Windows\CurrentVersion\Uninstall\{0ED8058D-C5BA-4B5D-ADAD-0793360734FD}_is1', 'DisplayVersion', Existing) then
     if StrToVersion(Existing + '.0', OldVersion) and StrToVersion('{#AppVersion}.0', NewVersion) then
     if ComparePackedVersion(OldVersion, NewVersion) > 0 then begin
       MsgBox('已安装更新的版本。为保护数据，请不要降级覆盖。', mbError, MB_OK);

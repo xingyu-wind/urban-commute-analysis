@@ -1,0 +1,48 @@
+{
+  "case" : "inflight-logout",
+  "httpStatus" : 200,
+  "responseRequestId" : "e316c33c-49a9-4d87-bb38-c8038557e6c4",
+  "events" : [ {
+    "order" : 1,
+    "event" : "login_completed",
+    "dynamicRequestActor" : "race-admin-a"
+  }, {
+    "order" : 2,
+    "event" : "upload_service_enter",
+    "dynamicRequestActor" : "race-admin-a",
+    "requestId" : "e316c33c-49a9-4d87-bb38-c8038557e6c4"
+  }, {
+    "order" : 3,
+    "event" : "parser_enter_blocked",
+    "dynamicRequestActor" : "race-admin-a",
+    "requestId" : "e316c33c-49a9-4d87-bb38-c8038557e6c4"
+  }, {
+    "order" : 4,
+    "event" : "logout_completed",
+    "dynamicRequestActor" : null
+  }, {
+    "order" : 5,
+    "event" : "parser_released",
+    "dynamicRequestActor" : null,
+    "requestId" : "e316c33c-49a9-4d87-bb38-c8038557e6c4"
+  }, {
+    "order" : 6,
+    "event" : "upload_service_leave",
+    "dynamicRequestActor" : null,
+    "requestId" : "e316c33c-49a9-4d87-bb38-c8038557e6c4"
+  } ],
+  "sqlFailures" : [ ],
+  "imports" : [ {
+    "id" : "3a76d743-2cef-49e5-a3a4-8cfe1126d66b",
+    "created_by" : "race-admin-a"
+  } ],
+  "audit" : [ {
+    "actor" : "race-admin-a",
+    "action" : "UPLOAD",
+    "outcome" : "SUCCESS",
+    "object_id" : "3a76d743-2cef-49e5-a3a4-8cfe1126d66b",
+    "request_id" : "e316c33c-49a9-4d87-bb38-c8038557e6c4"
+  } ],
+  "privateDirectoryCount" : 1,
+  "multipartFiles" : 0
+}

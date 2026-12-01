@@ -25,7 +25,8 @@ public class SecurityConfig {
     // Wrong methods are rejected here, without invoking a Controller (legacy 405).
     private static final String[] PUBLIC_READ = {"/health", "/api/v1/cities",
         "/api/v1/traffic/summary", "/api/v1/traffic/series", "/api/v1/traffic/regions",
-        "/api/v1/traffic/roads", "/api/v1/traffic/availability", "/api/v1/warehouse/metrics", "/api/v1/predictions"};
+        "/api/v1/traffic/roads", "/api/v1/traffic/availability", "/api/v1/warehouse/metrics", "/api/v1/predictions",
+        "/api/v1/reproduction/catalog", "/api/v1/reproduction/analysis", "/api/v1/reproduction/records", "/api/v1/reproduction/forecast", "/api/v1/reproduction/warehouse"};
     private static int rejectedStatus(HttpServletRequest req, boolean signedIn) {
         String path = req.getServletPath().isEmpty()
             ? req.getRequestURI().substring(req.getContextPath().length()) : req.getServletPath();
@@ -34,7 +35,8 @@ public class SecurityConfig {
             "/api/v1/auth/login", "/api/v1/auth/csrf", "/api/v1/auth/register", "/api/v1/auth/registration", "/api/v1/operations/tasks",
             "/api/v1/operations/uploads").contains(path)
             || path.matches("/api/v1/operations/imports/[^/]+/(confirm|execute|retry)")
-            || path.matches("/api/v1/operations/forecasts(/check|/[^/]+/retry)?");
+            || path.matches("/api/v1/operations/forecasts(/check|/[^/]+/retry)?")
+            || path.startsWith("/api/v1/operations/reproduction/") || path.startsWith("/api/v1/account/") || path.startsWith("/api/v1/admin/");
         // Denial, not a forward to MVC: an unlisted future Controller cannot execute.
         return protectedRoute ? (signedIn ? 403 : 401) : 404;
     }
@@ -55,7 +57,7 @@ public class SecurityConfig {
                     case 405 -> "Method not allowed"; case 503 -> "Service unavailable"; default -> "Access denied"; }, null,
                 ResponseMeta.error(RequestIdFilter.requestId(req))));
     }
-    @Bean SecurityFilterChain security(HttpSecurity http, ObjectMapper mapper, Audit audit) throws Exception {
+    @Bean SecurityFilterChain security(HttpSecurity http, ObjectMapper mapper, Audit audit, JdbcTemplate jdbc) throws Exception {
         var denied = (org.springframework.security.web.access.AccessDeniedHandler) (req, res, ex) -> {
             var auth = org.springframework.security.core.context.SecurityContextHolder.getContext().getAuthentication();
             boolean signedIn = auth != null && auth.isAuthenticated() && !(auth instanceof org.springframework.security.authentication.AnonymousAuthenticationToken);
@@ -64,6 +66,17 @@ public class SecurityConfig {
             error(mapper, req, res, rejectedStatus(req, signedIn));
         };
         http.authorizeHttpRequests(auth -> auth
+                .requestMatchers(HttpMethod.GET, "/api/v1/account/profile").authenticated()
+                .requestMatchers(HttpMethod.PUT, "/api/v1/account/profile").authenticated()
+                .requestMatchers(HttpMethod.POST, "/api/v1/account/password").authenticated()
+                .requestMatchers(HttpMethod.GET, "/api/v1/account/avatar").authenticated()
+                .requestMatchers(HttpMethod.POST, "/api/v1/account/avatar").authenticated()
+                .requestMatchers(HttpMethod.GET, "/api/v1/admin/users").hasRole("ADMIN")
+                .requestMatchers(HttpMethod.POST, "/api/v1/admin/users").hasRole("ADMIN")
+                .requestMatchers(HttpMethod.DELETE, "/api/v1/admin/users/{id}").hasRole("ADMIN")
+                .requestMatchers(HttpMethod.PATCH, "/api/v1/admin/users/{id}").hasRole("ADMIN")
+                .requestMatchers(HttpMethod.GET, "/api/v1/operations/reproduction/tasks/{id}", "/api/v1/operations/reproduction/imports").hasAnyRole("ADMIN","READER")
+                .requestMatchers(HttpMethod.POST, "/api/v1/operations/reproduction/import", "/api/v1/operations/reproduction/forecast", "/api/v1/operations/reproduction/tasks/{id}/retry", "/api/v1/operations/reproduction/records/{id}/revision").hasRole("ADMIN")
                 .requestMatchers(HttpMethod.GET, PUBLIC_READ).permitAll()
                 .requestMatchers(HttpMethod.HEAD, PUBLIC_READ).permitAll()
                 .requestMatchers(HttpMethod.GET, "/api/v1/auth/csrf", "/api/v1/auth/registration").permitAll()
@@ -81,7 +94,7 @@ public class SecurityConfig {
             .exceptionHandling(e -> e.authenticationEntryPoint((req, res, ex) -> { audit.rejection("anonymous","AUTH_REQUIRED",req); error(mapper, req, res, rejectedStatus(req,false)); })
                     .accessDeniedHandler(denied))
             .csrf(csrf -> csrf.requireCsrfProtectionMatcher(req ->
-                (req.getServletPath().startsWith("/api/v1/auth/") || req.getServletPath().startsWith("/api/v1/operations/"))
+                (req.getServletPath().startsWith("/api/v1/auth/") || req.getServletPath().startsWith("/api/v1/operations/") || req.getServletPath().startsWith("/api/v1/account/") || req.getServletPath().startsWith("/api/v1/admin/"))
                 && !java.util.Set.of("GET", "HEAD", "OPTIONS", "TRACE").contains(req.getMethod())))
             .formLogin(form -> form.loginPage("/api/v1/auth/me").loginProcessingUrl("/api/v1/auth/login")
                 .successHandler((req, res, auth) -> {
@@ -106,6 +119,7 @@ public class SecurityConfig {
                 .logoutSuccessHandler((req, res, auth) -> { res.setContentType("application/json"); res.getWriter().write("{\"authenticated\":false}"); }));
         http.addFilterAfter(new ManagementActorFilter(mapper,audit),
             org.springframework.security.web.access.intercept.AuthorizationFilter.class);
+        http.addFilterAfter(new AccountAccessFilter(jdbc,mapper),org.springframework.security.web.context.SecurityContextHolderFilter.class);
         return http.build();
     }
 }

@@ -1,0 +1,22 @@
+{
+  "inputSha256": "492a74a23d66763cc3717eb1f02711b391e042f0e061de7ba6e530274eef7832",
+  "observations": 81213,
+  "checks": {
+    "unique_ids": true,
+    "complete_lineage": true,
+    "entity_binding": true,
+    "reference_history_9000": true,
+    "reference_index_not_clipped": true,
+    "negative_optional_preserved": true,
+    "daily_has_no_fabricated_time": true,
+    "no_negative_speed": true,
+    "chicago_zero_not_missing": true,
+    "hourly_3x28x24": true,
+    "daily_server_count": true,
+    "mph_conversion": true,
+    "uci_hour_unique": true,
+    "uci_zero_retained": true,
+    "source_identity": true
+  },
+  "passed": true
+}

@@ -1,0 +1,83 @@
+{
+  "capturedAt": "2026-11-16T15:14:26.889809+00:00",
+  "build": {
+    "command": "npm.cmd --prefix frontend run build",
+    "exitCode": 0,
+    "typeCheck": true
+  },
+  "tests": {
+    "command": "npm.cmd --prefix frontend test -- --reporter=json --outputFile=outputs/teacher-stage2-tests.json",
+    "exitCode": 0,
+    "total": 142,
+    "passed": 142,
+    "failed": 0
+  },
+  "sourceHashes": {
+    "App.vue": "b4252b50f564f883405e9c20d77c0a6032f0edf4ecf845f19f62474489262a1c",
+    "reproductionSelection.ts": "8f5a39cb1db0997ec224de1850b506e1f0f551da1bb4df7a6e37e3bf0e236e17",
+    "components/TeacherWorkbench.vue": "28edfe6f09c332dc93d5c789df5b2270335c03a43de3b2a673b2f540a7e69c3b",
+    "components/ReproductionRecords.vue": "63f2c323e7be37edc69754ead01216c051c20a613e9ac05be7c479f6eb7eeb63",
+    "components/AccountPanel.vue": "336bec5304ed3001afa826b68451193d3e142cb1ed197ec93332806de666ef0c",
+    "api/reproduction.ts": "fd353fd0dc02200df9c0a5d5b2741b24c213ff2ac8f1fd3a755575f4ebc1e79d"
+  },
+  "browserStatus": "PASS including candidate static and actual retry",
+  "actualReadOnlyBrowser": {
+    "command": "ml/.venv/Scripts/python.exe frontend/scripts/verify-stage2-local.py --read-only --output frontend/outputs/teacher-stage2-readonly-run1",
+    "exitCode": 0,
+    "passed": true,
+    "regionLinkage": {
+      "datasetId": "CHICAGO_DAILY_V2",
+      "regionId": "8",
+      "officialBoundary": {
+        "west": -87.67459,
+        "east": -87.619112,
+        "south": 41.910561,
+        "north": 41.960669
+      },
+      "expectedRoadIds": [
+        "127"
+      ],
+      "emptyRegionId": "1"
+    }
+  },
+  "actualWriteBrowser": {
+    "command": "ml/.venv/Scripts/python.exe frontend/scripts/verify-stage2-local.py --output frontend/outputs/teacher-stage2-complete-run1",
+    "exitCode": 0,
+    "passed": true
+  },
+  "candidateReadonlyBrowser": {
+    "command": "ml/.venv/Scripts/python.exe frontend/scripts/verify-stage2-local.py --read-only --output frontend/outputs/teacher-stage2-candidate-readonly-run1",
+    "exitCode": 0,
+    "passed": true,
+    "checks": 12,
+    "sourceHashes": {
+      "App.vue": "b4252b50f564f883405e9c20d77c0a6032f0edf4ecf845f19f62474489262a1c",
+      "reproductionSelection.ts": "8f5a39cb1db0997ec224de1850b506e1f0f551da1bb4df7a6e37e3bf0e236e17",
+      "components/TeacherWorkbench.vue": "28edfe6f09c332dc93d5c789df5b2270335c03a43de3b2a673b2f540a7e69c3b",
+      "components/ReproductionRecords.vue": "63f2c323e7be37edc69754ead01216c051c20a613e9ac05be7c479f6eb7eeb63",
+      "components/AccountPanel.vue": "336bec5304ed3001afa826b68451193d3e142cb1ed197ec93332806de666ef0c",
+      "api/reproduction.ts": "fd353fd0dc02200df9c0a5d5b2741b24c213ff2ac8f1fd3a755575f4ebc1e79d"
+    }
+  },
+  "candidateBrowserRetry": {
+    "command": "node frontend/scripts/verify-stage2-retry.mjs frontend/outputs/teacher-stage2-retry-run1",
+    "environmentNames": [
+      "SERVICE_BASE",
+      "COMMUTE_BROWSER_RETRY_TASK_ID",
+      "COMMUTE_VERIFY_USER",
+      "COMMUTE_VERIFY_PASSWORD"
+    ],
+    "exitCode": 0,
+    "passed": true,
+    "taskId": "00d51c59-a87d-4d3f-ba2e-a0012abf8cda",
+    "states": [
+      "FAILED",
+      "RUNNING",
+      "SUCCEEDED"
+    ],
+    "attempts": 2,
+    "modelVersion": "c5740fd9b83ee125f4cdaa8e167218fbc79db650d8ad269ab1020a0402210f3e",
+    "scriptSha256": "f1377a3d10d1c633467c205f9880b0bc9cd563dfbed1f118fa949aedca6fc65c"
+  },
+  "sourceHashesVerified": true
+}

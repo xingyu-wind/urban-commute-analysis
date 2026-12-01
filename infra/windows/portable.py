@@ -349,6 +349,9 @@ def start_java(job,config,secret,bootstrap=False):
                DB_USER=config['dbUser'],DB_PASSWORD=secret['dbPassword'],
                COMMUTE_PYTHON=str(runtime('python')),COMMUTE_BRIDGE=str(ROOT/'app/scripts/windows_bridge_entry.py'),
                COMMUTE_PRIVATE_ROOT=str(STATE/'uploads'),COMMUTE_UPLOAD_TMP=str(STATE/'multipart'))
+    if (ROOT/'database/desktop-demo.json').is_file():
+        env.update(COMMUTE_REPRODUCTION_INGEST=str(ROOT/'app/scripts/desktop_demo_ingest.py'),
+                   COMMUTE_REPRODUCTION_ROOT=str(STATE/'reproduction-tasks'))
     if bootstrap:
         for role in ('ADMIN','READER'):
             env['COMMUTE_BOOTSTRAP_'+role+'_USER']=secret[role]['username']
@@ -444,6 +447,13 @@ def setup():
                                     cursor.executemany('INSERT INTO `'+table+'` ('+','.join('`'+c+'`' for c in columns)+') VALUES ('+','.join(['%s']*len(columns))+')',data['rows'])
                         connection.commit()
                     except Exception:connection.rollback();raise
+                desktop_seed = ROOT/'database/desktop-demo.json'
+                if desktop_seed.is_file() and scenario == 'model':
+                    env = clean_env()
+                    env.update(DB_URL=f'jdbc:mysql://127.0.0.1:{config["dbPort"]}/{schema}',
+                               DB_USER=config['dbUser'], DB_PASSWORD=secret['dbPassword'])
+                    subprocess.run([runtime('python'), '-I', ROOT/'app/scripts/desktop_demo_ingest.py'],
+                                   env=env, creationflags=CREATE, check=True)
                 backend.terminate();backend.wait(timeout=20)
                 counts[scenario]={t:len(d['rows']) for t,d in seed['tables'].items()}
                 config['seedSha256'][scenario]=sha(ROOT/('database/'+scenario+'-seed.json'))

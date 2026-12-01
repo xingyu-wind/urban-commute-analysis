@@ -1,0 +1,8 @@
+{
+  "command": "ml/.venv/Scripts/python.exe -m pytest ml/tests scripts/tests -q",
+  "chunk_id": "1714d1",
+  "wall_time_seconds": 0.0000105,
+  "exit_code": 0,
+  "original_token_count": 30,
+  "output": "........ [ 54%]\r\n............................................................             [100%]\r\n132 passed in 15.94s\r\n"
+}

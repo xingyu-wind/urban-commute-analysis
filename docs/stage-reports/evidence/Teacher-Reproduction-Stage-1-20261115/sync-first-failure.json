@@ -1,0 +1,13 @@
+{
+  "command": [
+    "teacher_stage1.py",
+    "demo",
+    "--output",
+    "data\\private\\teacher-stage1-demo-run1"
+  ],
+  "startedAt": "2026-11-15T15:42:15.605042+00:00",
+  "status": "FAIL",
+  "checks": [],
+  "exitCode": 1,
+  "failureType": "AssertionError"
+}

@@ -1,0 +1,12 @@
+{
+  "capturedAt": "2026-11-16T15:04:12.4576907Z",
+  "baselineCommand": "ml/.venv/Scripts/python.exe scripts/teacher_stage2_models_verify.py --existing data/private/teacher-stage1-models-20261115-v2 --output data/private/teacher-stage2/models-baseline-final",
+  "baselineExitCode": 0,
+  "actualFitCommand": "ml/.venv/Scripts/python.exe scripts/teacher_stage2_models_verify.py --bundle data/private/teacher-stage2/active/normalized.json --output data/private/teacher-stage2/models-run1",
+  "actualFitExitCode": 0,
+  "boundaryTestCommand": "ml/.venv/Scripts/python.exe -m pytest ml/tests/test_teacher_forecast.py -q",
+  "boundaryTestExitCode": 0,
+  "sourceBundleSha256": "ebb5f1361d0d525445908fd4e36dc21aa936cc9c41fd8ed9117f80ee9be79303",
+  "coreModelCodeSha256": "b94b2e4cf397134e5b28b8e906f14937a45056ba76523890e4f0d3d694c601b5",
+  "verifierCodeSha256": "55d0907444392d14ae1cb93b0ddfa5587ceebdabecb4e3580d5df2855bd79fab"
+}

@@ -1,0 +1,552 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "check": "catalog-mysql-bundle-counts",
+      "passed": true,
+      "datasets": 53,
+      "observations": 81213,
+      "byDataset": {
+        "REF_0b08dc37d649cf_HISTORY": 600,
+        "REF_170423a23ba79c_HISTORY": 600,
+        "REF_1bb5e398643356_HISTORY": 600,
+        "REF_28575b2e37b82c_HISTORY": 600,
+        "REF_48afd8d3b92697_HISTORY": 600,
+        "REF_4906a49adc5c47_HISTORY": 600,
+        "REF_65ba77fdcc2708_HISTORY": 600,
+        "REF_68c77e15513256_HISTORY": 600,
+        "REF_85da183b0683e5_HISTORY": 600,
+        "REF_a66e82e6953383_HISTORY": 600,
+        "REF_a8027f71a8e38b_HISTORY": 600,
+        "REF_c690fe6240419c_HISTORY": 600,
+        "REF_d222587118255c_HISTORY": 600,
+        "REF_e2d11378ac1898_HISTORY": 600,
+        "REF_ea31f4d6d27dd7_HISTORY": 600,
+        "CHICAGO_DAILY": 2552,
+        "CHICAGO_HOURLY": 2016,
+        "CHICAGO_REGIONS": 4176,
+        "CHICAGO_ROADS": 1552,
+        "CHICAGO_ROADS_7D": 2110,
+        "NYC_HISTORY_V2": 16879,
+        "NYC_RECENT_V2": 2000,
+        "REF_0b08dc37d649cf_REGIONS": 8,
+        "REF_0b08dc37d649cf_ROADS": 10,
+        "REF_170423a23ba79c_REGIONS": 9,
+        "REF_170423a23ba79c_ROADS": 10,
+        "REF_1bb5e398643356_REGIONS": 9,
+        "REF_1bb5e398643356_ROADS": 10,
+        "REF_28575b2e37b82c_REGIONS": 8,
+        "REF_28575b2e37b82c_ROADS": 10,
+        "REF_48afd8d3b92697_REGIONS": 13,
+        "REF_48afd8d3b92697_ROADS": 10,
+        "REF_4906a49adc5c47_REGIONS": 16,
+        "REF_4906a49adc5c47_ROADS": 10,
+        "REF_65ba77fdcc2708_REGIONS": 9,
+        "REF_65ba77fdcc2708_ROADS": 10,
+        "REF_68c77e15513256_REGIONS": 16,
+        "REF_68c77e15513256_ROADS": 10,
+        "REF_85da183b0683e5_REGIONS": 11,
+        "REF_85da183b0683e5_ROADS": 10,
+        "REF_a66e82e6953383_REGIONS": 10,
+        "REF_a66e82e6953383_ROADS": 10,
+        "REF_a8027f71a8e38b_REGIONS": 13,
+        "REF_a8027f71a8e38b_ROADS": 10,
+        "REF_c690fe6240419c_REGIONS": 11,
+        "REF_c690fe6240419c_ROADS": 10,
+        "REF_d222587118255c_REGIONS": 20,
+        "REF_d222587118255c_ROADS": 10,
+        "REF_e2d11378ac1898_REGIONS": 13,
+        "REF_e2d11378ac1898_ROADS": 10,
+        "REF_ea31f4d6d27dd7_REGIONS": 37,
+        "REF_ea31f4d6d27dd7_ROADS": 10,
+        "UCI_VOLUME": 40575
+      },
+      "supersededDatasets": [
+        "NYC_HISTORY",
+        "NYC_RECENT"
+      ]
+    },
+    {
+      "check": "reference-60-business-day-independent-raw-means",
+      "passed": true,
+      "datasetId": "REF_68c77e15513256_HISTORY",
+      "days": 60
+    },
+    {
+      "check": "reference-weekend-ISO-week-month-severe-distinct-and-top20-independent",
+      "passed": true,
+      "severeDistinctEntities": 10,
+      "slowestRegionCount": 20
+    },
+    {
+      "check": "reference-native-index-above-ten-retained-and-unknown-CRS-excluded",
+      "passed": true,
+      "maximumIndex": 14.389
+    },
+    {
+      "check": "CHICAGO_DAILY-daily-hourly-independent-weighted-recompute",
+      "passed": true,
+      "rows": 2552,
+      "days": 88,
+      "hours": 24
+    },
+    {
+      "check": "CHICAGO_HOURLY-daily-hourly-independent-weighted-recompute",
+      "passed": true,
+      "rows": 2016,
+      "days": 28,
+      "hours": 24
+    },
+    {
+      "check": "UCI_VOLUME-daily-hourly-independent-weighted-recompute",
+      "passed": true,
+      "rows": 40575,
+      "days": 1860,
+      "hours": 24
+    },
+    {
+      "check": "CHICAGO_ROADS-mileage-and-WGS84",
+      "passed": true,
+      "slices": 42,
+      "plottedEntities": 679,
+      "thresholdKmh": 32.18688
+    },
+    {
+      "check": "CHICAGO_ROADS_7D-mileage-and-WGS84",
+      "passed": true,
+      "slices": 964,
+      "plottedEntities": 3,
+      "thresholdKmh": 32.18688
+    },
+    {
+      "check": "NYC_RECENT_V2-mileage-and-WGS84",
+      "passed": true,
+      "slices": 0,
+      "plottedEntities": 125,
+      "thresholdKmh": 32.18688
+    },
+    {
+      "check": "NYC-unverified-travel-time-unit-not-converted-to-minutes",
+      "passed": true
+    },
+    {
+      "check": "REF_68c77e15513256_HISTORY-real-http-training-persistence-four-metrics-seven-days",
+      "passed": true,
+      "candidateMetricSets": 8
+    },
+    {
+      "check": "CHICAGO_DAILY-real-http-training-persistence-four-metrics-seven-days",
+      "passed": true,
+      "candidateMetricSets": 8
+    },
+    {
+      "check": "CHICAGO_DAILY-target-1-real-http-training-persistence-four-metrics-seven-days",
+      "passed": true,
+      "candidateMetricSets": 8
+    },
+    {
+      "check": "UCI_VOLUME-real-http-training-persistence-four-metrics-seven-days",
+      "passed": true,
+      "candidateMetricSets": 8
+    }
+  ],
+  "http": [
+    {
+      "method": "GET",
+      "path": "/api/v1/reproduction/catalog",
+      "status": 200,
+      "seconds": 3.766
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/reproduction/analysis?datasetId=REF_68c77e15513256_HISTORY",
+      "status": 200,
+      "seconds": 0.718
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/reproduction/analysis?datasetId=REF_68c77e15513256_ROADS",
+      "status": 200,
+      "seconds": 0.032
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/reproduction/analysis?datasetId=REF_a8027f71a8e38b_ROADS",
+      "status": 200,
+      "seconds": 0.031
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/reproduction/analysis?datasetId=REF_d222587118255c_ROADS",
+      "status": 200,
+      "seconds": 0.031
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/reproduction/analysis?datasetId=REF_0b08dc37d649cf_ROADS",
+      "status": 200,
+      "seconds": 0.031
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/reproduction/analysis?datasetId=REF_48afd8d3b92697_ROADS",
+      "status": 200,
+      "seconds": 0.032
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/reproduction/analysis?datasetId=REF_4906a49adc5c47_ROADS",
+      "status": 200,
+      "seconds": 0.031
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/reproduction/analysis?datasetId=REF_ea31f4d6d27dd7_ROADS",
+      "status": 200,
+      "seconds": 0.031
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/reproduction/analysis?datasetId=REF_85da183b0683e5_ROADS",
+      "status": 200,
+      "seconds": 0.031
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/reproduction/analysis?datasetId=REF_65ba77fdcc2708_ROADS",
+      "status": 200,
+      "seconds": 0.032
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/reproduction/analysis?datasetId=REF_c690fe6240419c_ROADS",
+      "status": 200,
+      "seconds": 0.031
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/reproduction/analysis?datasetId=REF_1bb5e398643356_ROADS",
+      "status": 200,
+      "seconds": 0.031
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/reproduction/analysis?datasetId=REF_170423a23ba79c_ROADS",
+      "status": 200,
+      "seconds": 0.031
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/reproduction/analysis?datasetId=REF_a66e82e6953383_ROADS",
+      "status": 200,
+      "seconds": 0.032
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/reproduction/analysis?datasetId=REF_28575b2e37b82c_ROADS",
+      "status": 200,
+      "seconds": 0.031
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/reproduction/analysis?datasetId=REF_e2d11378ac1898_ROADS",
+      "status": 200,
+      "seconds": 0.031
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/reproduction/analysis?datasetId=CHICAGO_DAILY",
+      "status": 200,
+      "seconds": 0.469
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/reproduction/analysis?datasetId=CHICAGO_HOURLY",
+      "status": 200,
+      "seconds": 0.14
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/reproduction/analysis?datasetId=UCI_VOLUME",
+      "status": 200,
+      "seconds": 3.844
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/reproduction/analysis?datasetId=CHICAGO_ROADS",
+      "status": 200,
+      "seconds": 0.219
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/reproduction/analysis?datasetId=CHICAGO_ROADS_7D",
+      "status": 200,
+      "seconds": 0.187
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/reproduction/analysis?datasetId=NYC_RECENT_V2",
+      "status": 200,
+      "seconds": 0.235
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/reproduction/analysis?datasetId=NYC_RECENT_V2",
+      "status": 200,
+      "seconds": 0.094
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/operations/reproduction/forecast",
+      "status": 200,
+      "seconds": 0.109
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/operations/reproduction/forecast",
+      "status": 200,
+      "seconds": 0.047
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/operations/reproduction/tasks/4cf86669-4e80-4c77-b971-b2631b49e176",
+      "status": 200,
+      "seconds": 0.016
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/operations/reproduction/tasks/4cf86669-4e80-4c77-b971-b2631b49e176",
+      "status": 200,
+      "seconds": 0.015
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/reproduction/forecast?datasetId=REF_68c77e15513256_HISTORY",
+      "status": 200,
+      "seconds": 0.032
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/operations/reproduction/forecast",
+      "status": 200,
+      "seconds": 0.125
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/operations/reproduction/forecast",
+      "status": 200,
+      "seconds": 0.062
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/operations/reproduction/tasks/f0816763-31db-4cef-af12-1f4eec3d6f84",
+      "status": 200,
+      "seconds": 0.0
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/operations/reproduction/tasks/f0816763-31db-4cef-af12-1f4eec3d6f84",
+      "status": 200,
+      "seconds": 0.016
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/operations/reproduction/tasks/f0816763-31db-4cef-af12-1f4eec3d6f84",
+      "status": 200,
+      "seconds": 0.031
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/reproduction/forecast?datasetId=CHICAGO_DAILY",
+      "status": 200,
+      "seconds": 0.203
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/operations/reproduction/forecast",
+      "status": 200,
+      "seconds": 0.125
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/operations/reproduction/forecast",
+      "status": 200,
+      "seconds": 0.109
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/operations/reproduction/tasks/ef0fa0cf-84b0-4d4c-8924-cbb025db7fc5",
+      "status": 200,
+      "seconds": 0.016
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/operations/reproduction/tasks/ef0fa0cf-84b0-4d4c-8924-cbb025db7fc5",
+      "status": 200,
+      "seconds": 0.015
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/operations/reproduction/tasks/ef0fa0cf-84b0-4d4c-8924-cbb025db7fc5",
+      "status": 200,
+      "seconds": 0.016
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/reproduction/forecast?datasetId=CHICAGO_DAILY&targetId=1",
+      "status": 200,
+      "seconds": 0.156
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/operations/reproduction/forecast",
+      "status": 200,
+      "seconds": 6.64
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/operations/reproduction/forecast",
+      "status": 200,
+      "seconds": 7.344
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/operations/reproduction/tasks/8c6ab3d8-41db-4301-86e7-202fb22dc3c4",
+      "status": 200,
+      "seconds": 0.031
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/operations/reproduction/tasks/8c6ab3d8-41db-4301-86e7-202fb22dc3c4",
+      "status": 200,
+      "seconds": 0.0
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/reproduction/forecast?datasetId=UCI_VOLUME",
+      "status": 200,
+      "seconds": 7.157
+    }
+  ],
+  "tasks": [
+    {
+      "datasetId": "REF_68c77e15513256_HISTORY",
+      "targetId": null,
+      "taskId": "4cf86669-4e80-4c77-b971-b2631b49e176",
+      "states": [
+        "WAITING",
+        "RUNNING",
+        "SUCCEEDED"
+      ],
+      "duplicateTaskSameId": true,
+      "modelName": "random_forest",
+      "modelVersion": "32abfb02a97948236cce0a5f380a039ed8e01b4870d6100f850d62ee0d8d7f37",
+      "metrics": {
+        "r2": 0.1580757496342099,
+        "mae": 0.05389947258991008,
+        "mse": 0.006434788085071496,
+        "rmse": 0.08021713087035397,
+        "sampleCount": 14
+      },
+      "candidateMetricSets": 8,
+      "dataAsOf": "2026-03-31",
+      "dataCutoff": "2026-04-01",
+      "publishedAt": "2026-11-15T15:37:33.526889300Z",
+      "forecastPoints": 7,
+      "persisted": true
+    },
+    {
+      "datasetId": "CHICAGO_DAILY",
+      "targetId": null,
+      "taskId": "f0816763-31db-4cef-af12-1f4eec3d6f84",
+      "states": [
+        "WAITING",
+        "RUNNING",
+        "SUCCEEDED"
+      ],
+      "duplicateTaskSameId": true,
+      "modelName": "naive",
+      "modelVersion": "8d03f4babfcf060294fbb49bc442992685d3d43593dc789672c0009b2644b539",
+      "metrics": {
+        "r2": -0.06157801766405813,
+        "mae": 0.2891911138461504,
+        "mse": 0.14418504085678613,
+        "rmse": 0.37971705368179887,
+        "sampleCount": 14
+      },
+      "candidateMetricSets": 8,
+      "dataAsOf": "2025-03-31",
+      "dataCutoff": "2025-04-01",
+      "publishedAt": "2026-11-15T15:37:36.488913200Z",
+      "forecastPoints": 7,
+      "persisted": true
+    },
+    {
+      "datasetId": "CHICAGO_DAILY",
+      "targetId": "1",
+      "taskId": "ef0fa0cf-84b0-4d4c-8924-cbb025db7fc5",
+      "states": [
+        "WAITING",
+        "RUNNING",
+        "SUCCEEDED"
+      ],
+      "duplicateTaskSameId": true,
+      "modelName": "xgboost",
+      "modelVersion": "f4fcc8c4c8792e170e29902ca6138d2c643c45a4a0ddc17cc49542cc5392ddc0",
+      "metrics": {
+        "r2": -0.44798858660323737,
+        "mae": 0.5881520882288799,
+        "mse": 0.7042587537565239,
+        "rmse": 0.8392012593868791,
+        "sampleCount": 14
+      },
+      "candidateMetricSets": 8,
+      "dataAsOf": "2025-03-31",
+      "dataCutoff": "2025-04-01",
+      "publishedAt": "2026-11-15T15:37:39.645167600Z",
+      "forecastPoints": 7,
+      "persisted": true
+    },
+    {
+      "datasetId": "UCI_VOLUME",
+      "targetId": null,
+      "taskId": "8c6ab3d8-41db-4301-86e7-202fb22dc3c4",
+      "states": [
+        "WAITING",
+        "RUNNING",
+        "SUCCEEDED"
+      ],
+      "duplicateTaskSameId": true,
+      "modelName": "random_forest",
+      "modelVersion": "fc780daa82536b9a46ba5f12cdd2f8b78de2d32633c6f3697391d501df160519",
+      "metrics": {
+        "r2": 0.7502426579543853,
+        "mae": 3699.209262339842,
+        "mse": 25464284.476349022,
+        "rmse": 5046.214866248664,
+        "sampleCount": 14
+      },
+      "candidateMetricSets": 8,
+      "dataAsOf": "2017-07-01",
+      "dataCutoff": "2017-07-02",
+      "publishedAt": "2026-11-15T15:37:49.320561300Z",
+      "forecastPoints": 7,
+      "persisted": true
+    }
+  ],
+  "command": [
+    "D:\\WindXingyu\\Code\\urban-commute-analysis\\ml\\.venv\\Scripts\\python.exe",
+    "scripts/teacher_api_verify.py",
+    "--local-dev",
+    "--extra-bundle",
+    "data/private/teacher-stage1-nyc-v2/normalized.json",
+    "--output",
+    "docs/stage-reports/evidence/Teacher-Reproduction-Stage-1-20261115/api/integrated-run1"
+  ],
+  "codeSha256": "5c9491542f6b9ec1504f2f0455a313527a96bca20dc52d96e796bd49288974b5",
+  "bundleSha256": "492a74a23d66763cc3717eb1f02711b391e042f0e061de7ba6e530274eef7832",
+  "extraBundleSha256": {
+    "data\\private\\teacher-stage1-nyc-v2\\normalized.json": "855975ab683098a71cfc32d8da163f60953ae4a579541fb6ca874563edb74bf2"
+  },
+  "exitCode": 0
+}

@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { onMounted, onUnmounted, ref, type Ref } from 'vue'
 import CityUploadWizard from './CityUploadWizard.vue'
+import AccountPanel from './AccountPanel.vue'
 const emit = defineEmits<{ imported: [value: { cityId: string; datasetId: string; target?:string }] }>()
 
 const identity = ref<{ username: string; role: string } | null>(null)
@@ -145,6 +146,7 @@ onMounted(async () => { window.addEventListener('commute-auth-changed',identityC
       <div class="management-tabs" aria-label="数据管理区域">
 <button :aria-pressed="tab==='current'" @click="tab='current'">本次导入</button>
 <button :aria-pressed="tab==='history'" @click="tab='history';refreshHistory()">历史任务</button>
+<button :aria-pressed="tab==='account'" @click="tab='account'">账户管理</button>
 </div>
       <div v-show="tab==='current'" class="current-upload">
         <p v-if="identity.role!=='ADMIN'" class="reader-notice">只读账号可以查看历史任务，无权上传、确认或入库。</p>
@@ -157,11 +159,11 @@ onMounted(async () => { window.addEventListener('commute-auth-changed',identityC
 <span class="step-number">1</span>
 <div>
 <h3>选择文件与预览</h3>
-<p>{{proposal?'文件已分析，原始文件保留在私有目录。':'选择有权使用的城市级 CSV 或平面 JSON。'}}</p>
+<p>{{proposal?'文件预览已生成。':'选择有权使用的城市级 CSV 或平面 JSON。'}}</p>
 </div>
 </div>
             <details class="sample-downloads">
-<summary>下载模板与原创合成样例</summary>
+<summary>下载模板与示例数据</summary>
 <p>
 <a href="/demo/template.csv" download>模板</a> · <a href="/demo/alpha-synthetic.csv" download>ALPHA 城演示数据</a> · <a href="/demo/beta-synthetic.csv" download>BETA 城演示数据</a> · <a href="/demo/problem-synthetic.csv" download>问题样例</a>
 </p>
@@ -178,7 +180,7 @@ onMounted(async () => { window.addEventListener('commute-auth-changed',identityC
           <CityUploadWizard v-if="proposal" :key="importId" :proposal="proposal" :import-id="importId" :locked="advancedConfirmed" @confirmed="confirmed=true" @changed="refresh" @imported="emit('imported',$event)" />
           <details v-if="proposal" class="advanced-research">
 <summary>高级研究 JSON 路径</summary>
-<p>与城市正式入库分开。成功只产生隔离研究输入，不自动训练或正式发布。确认绑定当前文件，保存后不可改写；修改配置请重新上传。</p>
+
 <details>
 <summary>提案与候选映射</summary>
 <pre data-testid="proposal">{{JSON.stringify(proposal,null,2)}}</pre>
@@ -195,7 +197,7 @@ onMounted(async () => { window.addEventListener('commute-auth-changed',identityC
       <section v-if="tab==='history'" class="operations-tasks" aria-label="历史任务记录">
 <header>
 <h3>历史任务记录</h3>
-<p>这些记录属于先前任务，不代表本次上传结果。失败重试仍遵循原权限与次数限制。</p>
+
 <button :disabled="busy" @click="refreshHistory()">刷新任务</button>
 <p role="status">{{historyMessage}}</p>
 </header>
@@ -211,7 +213,7 @@ onMounted(async () => { window.addEventListener('commute-auth-changed',identityC
 <p>{{contextOf(item)}}</p>
 <p v-if="(item as any).error_code">历史失败原因：{{(item as any).error_code}}</p>
 <details>
-<summary>技术 ID、哈希与操作追溯</summary>
+<summary>任务详情</summary>
 <pre>{{JSON.stringify(item,null,2)}}</pre>
 <button @click="copyTask(item)">{{copied===item?'已复制':'复制追溯 JSON'}}</button>
 </details>
@@ -220,6 +222,7 @@ onMounted(async () => { window.addEventListener('commute-auth-changed',identityC
 </details>
 </template>
 </section>
+      <AccountPanel v-if="tab==='account'" :role="identity.role" />
     </template>
   </section>
 </template>

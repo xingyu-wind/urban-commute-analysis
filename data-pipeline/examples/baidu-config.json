@@ -1,0 +1,12 @@
+{
+  "akEnv": "BAIDU_MAP_AK",
+  "timeoutSeconds": 15,
+  "requestsPerSecond": 1,
+  "retries": 2,
+  "workers": 2,
+  "intervalSeconds": 60,
+  "requests": [
+    {"id": "beijing-xinxilu", "kind": "road", "params": {"city": "北京市", "road_name": "信息路"}},
+    {"id": "beijing-bound", "kind": "bound", "params": {"bounds": "39.9,116.3;40.0,116.4", "coord_type_input": "bd09ll"}}
+  ]
+}

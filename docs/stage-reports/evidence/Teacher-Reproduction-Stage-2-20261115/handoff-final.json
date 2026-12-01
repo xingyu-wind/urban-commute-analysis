@@ -1,0 +1,47 @@
+{
+  "passed": true,
+  "capturedAt": "2026-11-17T14:56:16.006799+00:00",
+  "checks": [
+    {
+      "check": "actual-candidate-process-profile-and-file-identities",
+      "passed": true,
+      "candidate": "D:\\WindXingyu\\Code\\urban-commute-analysis\\dist\\teacher-reproduction-stage2-demo-20261116",
+      "files": 29,
+      "externalSourceFiles": 11,
+      "backendSha256": "9e78432aba4fb2cae9be872aa9f3785146e9896ec36b0c82e668720fd9cebc3b"
+    },
+    {
+      "check": "live-candidate-data-hive-and-model-after-restart",
+      "passed": true,
+      "datasets": 53,
+      "observations": 81213,
+      "hiveRows": 60,
+      "modelVersion": "32bd0a3b79768400d9c8c6751b8747f8509a16b4aa50091a3522335844199f88"
+    },
+    {
+      "check": "independent-API-browser-offline-and-actual-failure-retry-restart-evidence",
+      "passed": true
+    },
+    {
+      "check": "current-tested-sources-and-regression-results",
+      "passed": true,
+      "java": 149,
+      "frontend": 142,
+      "python": 136,
+      "frontendFiles": 6
+    },
+    {
+      "check": "original-input-and-stage1-database-models-retained-and-ci-secrets-cleaned",
+      "passed": true,
+      "originalActiveDatasets": 53,
+      "originalActiveRows": 81213,
+      "originalSuccessfulModels": 7,
+      "temporarySecretsRemoved": 12
+    },
+    {
+      "check": "five-required-delivery-and-competition-documents-present",
+      "passed": true
+    }
+  ],
+  "exitCode": 0
+}

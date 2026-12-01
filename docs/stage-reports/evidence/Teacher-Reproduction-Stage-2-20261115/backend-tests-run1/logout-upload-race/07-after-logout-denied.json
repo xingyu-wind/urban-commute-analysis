@@ -1,0 +1,43 @@
+{
+  "case" : "after-logout-denied",
+  "httpStatus" : 401,
+  "responseRequestId" : "7fb5e83f-4f5a-4839-910e-8fbd107a04ac",
+  "events" : [ {
+    "order" : 1,
+    "event" : "login_completed",
+    "dynamicRequestActor" : "race-admin-a"
+  }, {
+    "order" : 2,
+    "event" : "logout_completed",
+    "dynamicRequestActor" : null
+  } ],
+  "sqlFailures" : [ ],
+  "imports" : [ {
+    "id" : "3a76d743-2cef-49e5-a3a4-8cfe1126d66b",
+    "created_by" : "race-admin-a"
+  }, {
+    "id" : "d512ee4f-32be-438f-9cf6-7a7772c7366b",
+    "created_by" : "race-admin-a"
+  }, {
+    "id" : "d50d0fce-cd8b-4737-be3c-d8bc00b7fc4d",
+    "created_by" : "race-admin-a"
+  }, {
+    "id" : "93604aa0-efaf-40b7-86ee-efb3fee37fd6",
+    "created_by" : "race-admin-a"
+  }, {
+    "id" : "f0d7527e-aa5a-4cfe-b6a8-edfbdf926cc1",
+    "created_by" : "race-admin-a"
+  }, {
+    "id" : "60f78c3a-019c-4345-a632-a2e0b32920b0",
+    "created_by" : "race-admin-b"
+  } ],
+  "audit" : [ {
+    "actor" : "anonymous",
+    "action" : "AUTH_REQUIRED",
+    "outcome" : "DENIED",
+    "object_id" : null,
+    "request_id" : "7fb5e83f-4f5a-4839-910e-8fbd107a04ac"
+  } ],
+  "privateDirectoryCount" : 6,
+  "multipartFiles" : 0
+}

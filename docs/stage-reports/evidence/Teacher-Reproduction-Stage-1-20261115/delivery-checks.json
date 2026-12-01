@@ -1,0 +1,40 @@
+{
+  "passed": true,
+  "capturedAt": "2026-11-16T08:20:01.407266+00:00",
+  "checks": [
+    {
+      "check": "live-health-catalog-hive-and-model",
+      "passed": true,
+      "datasets": 53,
+      "observations": 81213,
+      "hiveRows": 60,
+      "modelVersion": "32abfb02a97948236cce0a5f380a039ed8e01b4870d6100f850d62ee0d8d7f37"
+    },
+    {
+      "check": "real-ingestion-training-failure-retry-restart-and-final-api-evidence",
+      "passed": true
+    },
+    {
+      "check": "passed-test-results",
+      "passed": true,
+      "java": 149,
+      "frontend": 136,
+      "python": 132
+    },
+    {
+      "check": "actual-browser-proof-and-final-frontend-source-hashes",
+      "passed": true,
+      "files": 5
+    },
+    {
+      "check": "original-source-hashes-retained-and-temporary-ci-secrets-removed",
+      "passed": true,
+      "removedSecrets": 12
+    },
+    {
+      "check": "delivery-report-guide-and-source-contract-present",
+      "passed": true
+    }
+  ],
+  "exitCode": 0
+}

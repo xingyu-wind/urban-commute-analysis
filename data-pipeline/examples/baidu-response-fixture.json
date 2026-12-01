@@ -1,0 +1,1 @@
+{"fixture":true,"status":0,"message":"成功","road_traffic":[{"road_name":"测试道路","congestion_sections":[{"status":3,"speed":12.5,"congestion_distance":1500,"section_desc":"明确测试夹具"}]}]}

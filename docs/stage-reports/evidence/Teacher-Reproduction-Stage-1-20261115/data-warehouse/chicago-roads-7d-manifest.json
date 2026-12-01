@@ -1,0 +1,30 @@
+{
+  "dataset_id": "4g9f-3jbs",
+  "dataset_kind": "segment",
+  "grain": "raw",
+  "raw_or_server_aggregate": "raw_records",
+  "query": {
+    "$where": "time >= '2025-02-01T00:00:00' AND time < '2025-02-08T00:00:00' AND segment_id in (127,129,133)",
+    "$order": "time,segment_id,record_id"
+  },
+  "end_exclusive": true,
+  "timestamp_semantics": "source floating local timestamp, not UTC; local hour/day fields available",
+  "fetched_at": "2026-11-15T02:24:58.047458+00:00",
+  "metadata_url": "https://data.cityofchicago.org/api/views/4g9f-3jbs.json",
+  "metadata_sha256": "f55b872c6c50f5235ebe504c5fc864864b7ca404a5bd4f8cdb41fca6c3ae9985",
+  "metadata_title": "Chicago Traffic Tracker - Historical Congestion Estimates by Segment - 2024-2026",
+  "source_license": {
+    "name": "See Terms of Use"
+  },
+  "pages": [
+    {
+      "file": "page-0000.json",
+      "url": "https://data.cityofchicago.org/resource/4g9f-3jbs.json?%24where=time+%3E%3D+%272025-02-01T00%3A00%3A00%27+AND+time+%3C+%272025-02-08T00%3A00%3A00%27+AND+segment_id+in+%28127%2C129%2C133%29&%24order=time%2Csegment_id%2Crecord_id&%24limit=5000&%24offset=0",
+      "rows": 3003,
+      "bytes": 1753175,
+      "sha256": "ed909c4042226c239dad83f08ccfe682c0b18a8c37e25926f53d17e31492f54f"
+    }
+  ],
+  "rows": 3003,
+  "complete": true
+}

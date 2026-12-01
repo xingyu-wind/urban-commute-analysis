@@ -1,0 +1,70 @@
+{
+  "case" : "audit-constraint-rollback",
+  "httpStatus" : 503,
+  "responseRequestId" : "ca0010a8-9487-4e9c-998a-652cdf75f746",
+  "events" : [ {
+    "order" : 1,
+    "event" : "login_completed",
+    "dynamicRequestActor" : "race-admin-a"
+  }, {
+    "order" : 2,
+    "event" : "upload_service_enter",
+    "dynamicRequestActor" : "race-admin-a",
+    "requestId" : "ca0010a8-9487-4e9c-998a-652cdf75f746"
+  }, {
+    "order" : 3,
+    "event" : "parser_enter_blocked",
+    "dynamicRequestActor" : "race-admin-a",
+    "requestId" : "ca0010a8-9487-4e9c-998a-652cdf75f746"
+  }, {
+    "order" : 4,
+    "event" : "logout_completed",
+    "dynamicRequestActor" : null
+  }, {
+    "order" : 5,
+    "event" : "parser_released",
+    "dynamicRequestActor" : null,
+    "requestId" : "ca0010a8-9487-4e9c-998a-652cdf75f746"
+  }, {
+    "order" : 6,
+    "event" : "upload_service_leave",
+    "dynamicRequestActor" : null,
+    "requestId" : "ca0010a8-9487-4e9c-998a-652cdf75f746"
+  } ],
+  "sqlFailures" : [ {
+    "table" : "security_audit",
+    "sqlState" : "HY000",
+    "mysqlCode" : 3819,
+    "constraintMessage" : "Check constraint 'race_test_no_upload_success' is violated.",
+    "transactionActive" : true,
+    "applicationFrames" : [ "com.urbancommute.security.Audit.record(Audit.java:13)", "com.urbancommute.security.Operations.lambda$upload$1(Operations.java:72)", "com.urbancommute.security.Operations.upload(Operations.java:69)", "com.urbancommute.security.Operations.upload(Operations.java:51)", "com.urbancommute.security.OperationsController.upload(OperationsController.java:14)", "com.urbancommute.security.ManagementActorFilter.doFilterInternal(ManagementActorFilter.java:55)", "com.urbancommute.security.AccountAccessFilter.doFilterInternal(AccountAccessFilter.java:31)" ]
+  } ],
+  "imports" : [ {
+    "id" : "3a76d743-2cef-49e5-a3a4-8cfe1126d66b",
+    "created_by" : "race-admin-a"
+  }, {
+    "id" : "d512ee4f-32be-438f-9cf6-7a7772c7366b",
+    "created_by" : "race-admin-a"
+  }, {
+    "id" : "d50d0fce-cd8b-4737-be3c-d8bc00b7fc4d",
+    "created_by" : "race-admin-a"
+  }, {
+    "id" : "93604aa0-efaf-40b7-86ee-efb3fee37fd6",
+    "created_by" : "race-admin-a"
+  }, {
+    "id" : "f0d7527e-aa5a-4cfe-b6a8-edfbdf926cc1",
+    "created_by" : "race-admin-a"
+  }, {
+    "id" : "60f78c3a-019c-4345-a632-a2e0b32920b0",
+    "created_by" : "race-admin-b"
+  } ],
+  "audit" : [ {
+    "actor" : "race-admin-a",
+    "action" : "UPLOAD",
+    "outcome" : "UPLOAD_FAILED",
+    "object_id" : "6a8c143e-6395-4124-a4d2-40a9fdeb1131",
+    "request_id" : "ca0010a8-9487-4e9c-998a-652cdf75f746"
+  } ],
+  "privateDirectoryCount" : 6,
+  "multipartFiles" : 0
+}

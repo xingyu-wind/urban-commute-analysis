@@ -11,6 +11,7 @@ from pathlib import Path
 import re
 import shutil
 import subprocess
+import sys
 import zipfile
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -66,8 +67,13 @@ def build(output,jar=None,application_source=None,version='0.9.0-t2-candidate',o
     python_files += [p.relative_to(ROOT).as_posix() for p in (ROOT/'data-pipeline/commute_etl').glob('*.py')]
     for path in python_files:copy(path,'app/'+path)
     copy('infra/windows/bridge_entry.py','app/scripts/windows_bridge_entry.py')
+    if version == '1.1.0':
+        for path in ('scripts/teacher_import.py', 'ml/teacher_forecast.py'):
+            copy(path, 'app/'+path)
+        copy('infra/windows/desktop_demo_ingest.py','app/scripts/desktop_demo_ingest.py')
+        subprocess.run([sys.executable, str(ROOT/'scripts/desktop_demo_seed.py'),
+                        str(package/'database/desktop-demo.json')], check=True)
     # Original research-only input for the administrator UI smoke, not preconfirmed.
-    import sys
     sys.path.insert(0,str(ROOT/'ml'))
     from examples.fixtures import make_long
     generated=output/'research-fixture'

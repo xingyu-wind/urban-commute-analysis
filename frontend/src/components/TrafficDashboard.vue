@@ -4,10 +4,12 @@ import { getTraffic } from '../api/traffic'
 import { ApiClientError } from '../api/client'
 import type { TrafficFilter, TrafficResponse } from '../types/traffic'
 import TrafficChart from './TrafficChart.vue'
+import { observationText, profileOption } from '../preview/commuteProfile'
+import { validDates } from '../preview/useOverview'
 import { recentWindow, type DatasetAvailability } from '../api/availability'
 
 const props = defineProps<{ cityId: string; cityName: string; availability: DatasetAvailability; view: 'overview' | 'analysis' | 'screen'; dateWindow?: { from:string; to:string } }>()
-const emit = defineEmits<{ windowChanged: [value: {from:string;to:string}] }>()
+const emit = defineEmits<{ prediction: []; windowChanged: [value: {from:string;to:string}] }>()
 function datesChanged() { emit('windowChanged', {from:from.value,to:to.value}) }
 const from = ref(''), to = ref(''), granularity = ref('day')
 const windowAvailable = computed(() => recentWindow(props.availability))
@@ -26,12 +28,9 @@ const observedRoads = computed(() => {
   return props.view === 'screen' ? items.slice(0, 5) : items
 })
 const points = computed(() => observedRegions.value.filter(r => r.coordinateSystem === 'WGS84' && r.latitude !== null && r.longitude !== null) ?? [])
-const missing = computed(() => (regions.value?.data.items.length ?? 0) - points.value.length)
 const selectedRegion = computed(() => regions.value?.data.items.find(r => r.id === region.value))
 const pageCount = computed(() => Math.max(1, Math.ceil((roads.value?.data.total ?? 0) / pageSize.value)))
 const empty = computed(() => metrics.value?.sampleCount === 0)
-const sparse = computed(() => series.value?.data.items.some(r => r.metrics.sampleCount === 0) || (metrics.value?.sampleCount ?? 0) < 5)
-const provenance = computed(() => summary.value?.meta)
 const common = computed(() => ({ animation: false, backgroundColor: 'transparent', textStyle: { color: props.view === 'screen' ? '#acbfd5' : '#52657e', fontFamily: 'Microsoft YaHei, Segoe UI, sans-serif', fontSize: props.view === 'screen' ? 16 : 14 },
   tooltip: { trigger: 'axis', renderMode: 'richText', confine: true }, aria: { enabled: true },
   grid: { left: 48, right: 48, top: 45, bottom: 65 } }))
@@ -39,6 +38,11 @@ const axis = computed(() => ({ axisLabel: { color: props.view === 'screen' ? '#9
 // MySQL coordinates have six decimals. Keep padded bounds at the same precision;
 // binary tails such as 120.03999999999999 can violate ECharts' tick extent checks.
 const coordinateBound = (value: number) => Number(value.toFixed(6))
+const profile = computed(() => ({ ...profileOption(series.value?.data.items ?? [], granularity.value),
+  grid: [{ left: 65, right: 25, top: '10%', height: '25%' }, { left: 65, right: 25, top: '55%', height: '23%' }],
+  dataZoom: [{ type: 'inside', xAxisIndex: [0, 1] }, { type: 'slider', xAxisIndex: [0, 1], bottom: 0, height: 18 }],
+}))
+const observation = computed(() => observationText(series.value?.data.items ?? [], granularity.value))
 const trendOption = computed(() => ({ ...common.value, color: ['#17A398', '#E8A34B'],
   legend: { textStyle: { fontSize: props.view === 'screen' ? 16 : 14, color: props.view === 'screen' ? '#acbfd5' : '#52657e' }, top: 5, data: ['平均速度 km/h', '拥堵指数 0–10'] },
   xAxis: { ...axis.value, type: 'category', data: series.value?.data.items.map(r => r.bucket.slice(5, granularity.value === 'day' ? 10 : 16).replace('T', ' ')) ?? [] },
@@ -68,7 +72,8 @@ async function load() {
   summary.value = null; series.value = null; regions.value = null; roads.value = null
   try {
     if (!windowAvailable.value) return
-    if (!from.value || !to.value || from.value >= to.value) throw new Error('请选择有效的 UTC 起止日期，结束日期必须晚于开始日期。')
+    if (!validDates(from.value, to.value)) throw new Error('请选择有效的 UTC 起止日期，结束日期必须晚于开始日期，按日最长 366 天。')
+    if (granularity.value === 'hour' && Date.parse(to.value) - Date.parse(from.value) > 31 * 86400000) throw new Error('按小时查询最长 31 天，请缩短分析日期范围。')
     const filter: TrafficFilter = { cityId: props.cityId, from: `${from.value}T00:00:00Z`, to: `${to.value}T00:00:00Z` }
     filter.datasetId = props.availability.datasetId
     const [a, b, c, d] = await Promise.all([getTraffic('summary', filter), getTraffic('series', filter, { granularity: granularity.value }),
@@ -98,54 +103,54 @@ onUnmounted(() => { version++ })
 
 <template>
   <section class="traffic-workspace" :class="[view, { presentation: view === 'screen' }]" data-testid="traffic-dashboard" :aria-busy="busy">
-    <div v-if="view !== 'screen'" class="analysis-header"><div><p class="analysis-kicker">TRAFFIC OBSERVATIONS</p><h2>{{ cityName }}<span>交通态势</span></h2></div><span class="live-pill">{{ availability.sourceType === 'synthetic_test' ? '合成演示数据' : '登记观测数据' }}</span></div>
-    <div v-if="!windowAvailable" class="state-box" data-testid="traffic-empty">此城市及数据集暂无交通观测。城市目录登记不代表已有统计数据。</div>
-    <details v-if="windowAvailable && view !== 'screen'" class="traffic-filter-disclosure" ><summary>趋势粒度与日期查询</summary><form class="traffic-filters" @submit.prevent="load">
-      <label>开始日期 · UTC<input v-model="from" aria-label="开始日期 UTC" @change="datesChanged" type="date" min="2000-01-01" max="2099-12-31" required></label>
-      <label>结束日期 · 不含当日<input v-model="to" aria-label="结束日期 UTC" @change="datesChanged" type="date" min="2000-01-01" max="2099-12-31" required></label>
+    <div v-if="view !== 'screen' && !dateWindow" class="analysis-header"><div><h2>{{ cityName }}<span>交通态势</span></h2></div></div>
+    <div v-if="!windowAvailable" class="state-box" data-testid="traffic-empty">暂无交通观测，请选择其他城市或数据集。</div>
+    <form v-if="windowAvailable && view !== 'screen'" class="traffic-filters" aria-label="趋势控制" @submit.prevent="load">
+      <label v-if="!dateWindow">开始日期 · UTC<input v-model="from" aria-label="开始日期 UTC" @change="datesChanged" type="date" min="2000-01-01" max="2099-12-31" required></label>
+      <label v-if="!dateWindow">结束日期 · 不含当日<input v-model="to" aria-label="结束日期 UTC" @change="datesChanged" type="date" min="2000-01-01" max="2099-12-31" required></label>
       <label>趋势粒度<select v-model="granularity" aria-label="趋势粒度"><option value="day">按天</option><option value="hour">按小时 · 最长 31 天</option></select></label>
       <button type="submit" class="primary-action" :disabled="busy">{{ busy ? '读取中…' : '刷新分析' }}</button>
       <button type="button" class="fixture-action" @click="latestWindow(true)">最近有效时段</button>
-    </form></details>
-    <p v-if="windowAvailable" class="window-caption">{{ from }} → {{ to }}（结束当日不含，UTC）· 调整日期自动刷新<span v-if="view === 'analysis'"> · 区域选择仅筛选道路排名</span></p>
-    <div v-if="busy" class="traffic-state" role="status">正在读取 MySQL 交通统计…</div>
+    </form>
+    <p v-if="windowAvailable" class="window-caption">{{ from }} → {{ to }}（结束当日不含，UTC）</p>
+    <div v-if="busy" class="traffic-state" role="status">正在加载交通数据…</div>
     <div v-else-if="error" class="traffic-state traffic-error" role="alert"><strong>分析暂不可用</strong><p>{{ error }}</p><button @click="load">重试分析</button></div>
     <template v-else-if="summary && series && regions && roads">
-      <div class="traffic-provenance"><span>所选历史观测截至 {{ provenance?.dataAsOf ?? '当前窗口无 CITY 观测' }}</span></div>
-      <p v-if="empty" class="traffic-state" data-testid="traffic-empty">当前时段无 CITY 观测，指标以 — 表示；区域、道路按各自层级独立展示。</p>
-      <p v-else-if="sparse" class="sparse-notice">样本稀疏：均值仅描述当前观测；缺失时段不补零、不连线，不推断车辆或通勤人数。</p>
-      <div class="kpi-grid">
-        <article class="kpi-card"><span>城市平均速度</span><strong data-testid="kpi-speed">{{ number(metrics?.avgSpeedKmh) }}<small>km/h</small></strong><p>CITY · 样本算术平均</p><div class="kpi-accent"></div></article>
-        <article class="kpi-card amber"><span>城市拥堵指数</span><strong data-testid="kpi-congestion">{{ number(metrics?.congestionIndex) }}<small>/ 10</small></strong><p>0–10 · 观测样本均值</p><div class="kpi-accent"></div></article>
-        <article class="kpi-card"><span>城市观测样本</span><strong data-testid="kpi-count">{{ metrics?.sampleCount }}<small>条</small></strong><p>CITY · 独立统计</p><div class="kpi-accent"></div></article>
-        <article class="kpi-card blue"><span>分析覆盖区域</span><strong>{{ regions.data.items.filter(r => r.metrics.sampleCount > 0).length }}<small>/ {{ regions.data.items.length }}</small></strong><p>{{ points.length }} 个 WGS84 点 · {{ missing }} 个无坐标</p><div class="kpi-accent"></div></article>
+      <p v-if="empty" class="traffic-state" data-testid="traffic-empty">当前时段暂无城市观测。</p>
+      <div class="kpi-grid" :class="{ 'analysis-metrics': view === 'analysis' }" aria-label="当前窗口关键指标">
+        <article class="kpi-card"><span>城市平均速度</span><strong data-testid="kpi-speed">{{ number(metrics?.avgSpeedKmh) }}<small>km/h</small></strong><div class="kpi-accent"></div></article>
+        <article class="kpi-card amber"><span>城市拥堵指数</span><strong data-testid="kpi-congestion">{{ number(metrics?.congestionIndex) }}<small>/ 10</small></strong><div class="kpi-accent"></div></article>
+        <article class="kpi-card"><span>有效观测</span><strong data-testid="kpi-count">{{ metrics?.sampleCount }}<small>条</small></strong><div class="kpi-accent"></div></article>
+        <article v-if="view === 'screen'" class="kpi-card blue"><span>分析覆盖区域</span><strong>{{ regions.data.items.filter(r => r.metrics.sampleCount > 0).length }}<small>/ {{ regions.data.items.length }}</small></strong><div class="kpi-accent"></div></article>
       </div>
       <div class="analysis-grid">
-        <article class="analysis-panel trend-panel"><div class="analysis-panel-title"><h3><i></i>城市历史趋势</h3><span>CITY / {{ granularity === 'day' ? 'DAILY' : 'HOURLY' }} · UTC</span></div>
-          <TrafficChart v-if="!empty" :option="trendOption" label="城市平均速度和拥堵指数趋势；可滚轮缩放，底部拖动时段" />
+        <article class="analysis-panel trend-panel"><div class="analysis-panel-title"><h3><i></i>城市历史趋势</h3><span>{{ granularity === 'day' ? '日趋势' : '小时趋势' }}</span></div>
+          <p v-if="view === 'analysis'" class="trend-legend">速度与拥堵趋势 · 周末以浅绿底色标记</p>
+          <p v-if="view === 'analysis' && !empty" class="profile-scroll-hint">窄屏可横向滑动图表查看完整日期。</p>
+          <div :class="{ 'profile-scroll': view === 'analysis' }"><TrafficChart v-if="!empty" :option="view === 'analysis' ? profile : trendOption" label="城市平均速度和拥堵指数趋势；可滚轮缩放，底部拖动时段" /></div>
           <div v-if="empty" class="chart-empty">当前时段没有城市观测，可选择最近有效时段。</div>
+          <div v-if="view === 'analysis'" class="analysis-observation"><strong>观测描述</strong><p>{{ observation }}</p></div>
           <details v-if="view === 'analysis'" class="chart-data"><summary>查看趋势数据表</summary><div class="table-scroll"><table><thead><tr><th>UTC 时段</th><th>样本</th><th>km/h</th><th>指数</th></tr></thead><tbody><tr v-for="item in series.data.items" :key="item.bucket"><td>{{ item.bucket }}</td><td>{{ item.metrics.sampleCount }}</td><td>{{ number(item.metrics.avgSpeedKmh) }}</td><td>{{ number(item.metrics.congestionIndex) }}</td></tr></tbody></table></div></details>
         </article>
-        <article v-if="view !== 'screen'" class="analysis-panel region-panel" :class="{ 'no-observations': !observedRegions.length }"><div class="analysis-panel-title"><h3><i></i>区域拥堵对比</h3><span>REGION / 0–10</span></div>
+        <article v-if="view !== 'screen'" class="analysis-panel region-panel" :class="{ 'no-observations': !observedRegions.length }"><div class="analysis-panel-title"><h3><i></i>区域拥堵对比</h3></div>
           <TrafficChart v-if="observedRegions.length" :option="regionOption" label="区域拥堵对比；点击区域筛选路段" @select="selectRegion" />
           <div class="region-buttons"><button v-for="item in observedRegions" :key="item.id" :aria-pressed="region === item.id" @click="selectRegion(item.id)">{{ item.name }} · {{ number(item.metrics.congestionIndex) }}</button></div>
-          <div v-if="!observedRegions.length" class="chart-empty">暂无区域观测<p>城市汇总不能替代 REGION 层级数据。</p></div>
+          <div v-if="!observedRegions.length" class="chart-empty">暂无区域观测</div>
         </article>
-        <article v-if="view === 'analysis' && points.length" class="analysis-panel map-panel"><div class="analysis-panel-title"><h3><i></i>区域点位地图</h3><span>WGS84 / 无外部底图</span></div>
+        <article v-if="view === 'analysis'" class="analysis-panel map-panel"><div class="analysis-panel-title"><h3><i></i>区域点位地图</h3></div>
           <TrafficChart v-if="points.length" :option="mapOption" label="WGS84 经纬度区域点位地图；可缩放，点击点位联动路段" @select="selectRegion" />
-          <div v-else class="traffic-state">当前城市无可用 WGS84 坐标，未绘制地图点位。</div>
+          <div v-else class="traffic-state">暂无地图点位</div>
           <div class="map-controls"><button v-for="point in points" :key="point.id" :aria-pressed="region === point.id" :data-map-point="point.id" @click="selectRegion(point.id)">⌖ {{ point.name }} <span>{{ point.longitude }}, {{ point.latitude }}</span></button></div>
-          <p class="chart-caption">经纬度点位视图，非道路底图；{{ missing }} 个区域缺少坐标已省略。无道路几何，不绘制道路。{{ provenance?.sourceType === 'synthetic_test' ? '点位为合成绘图测试值。' : '' }}</p>
         </article>
-        <article v-if="view === 'analysis'" class="analysis-panel roads-panel" :class="{ 'no-observations': !observedRoads.length }"><div class="analysis-panel-title"><h3><i></i>路段拥堵排名</h3><span>ROAD / 指数降序</span></div>
-          <div v-if="view === 'analysis'" class="road-filters"><label>区域<select v-model="region" aria-label="路段区域"><option value="">全部区域</option><option v-for="item in observedRegions" :key="item.id" :value="item.id">{{ item.name }}</option></select></label><label>路段名称<input v-model.lazy="search" aria-label="路段关键词" placeholder="输入后回车或移开焦点" maxlength="100"></label><label>每页<select v-model.number="pageSize" aria-label="每页路段数"><option :value="1">1</option><option :value="10">10</option><option :value="20">20</option></select></label></div>
+        <article v-if="view === 'analysis'" class="analysis-panel roads-panel" :class="{ 'no-observations': !observedRoads.length }"><div class="analysis-panel-title"><h3><i></i>路段拥堵排名</h3><span>按拥堵指数排序</span></div>
+          <div v-if="view === 'analysis'" class="road-filters"><label>路段区域<select v-model="region" aria-label="路段区域"><option value="">全部区域</option><option v-for="item in observedRegions" :key="item.id" :value="item.id">{{ item.name }}</option></select></label><label>路段名称<input v-model.lazy="search" aria-label="路段关键词" placeholder="输入后回车或移开焦点" maxlength="100"></label><label>每页<select v-model.number="pageSize" aria-label="每页路段数"><option :value="1">1</option><option :value="10">10</option><option :value="20">20</option></select></label></div>
           <p v-if="selectedRegion" class="filter-caption">当前联动：{{ selectedRegion.name }} <button @click="region = ''">清除</button></p>
           <div class="table-scroll"><table data-testid="roads-table"><thead><tr><th>排名 / 路段</th><th>速度 km/h</th><th>指数</th><th>样本</th></tr></thead><tbody><tr v-for="(road, index) in observedRoads" :key="road.id"><td :title="road.name"><span class="rank">{{ (page - 1) * pageSize + index + 1 }}</span>{{ road.name }}<small>{{ road.id }}</small></td><td>{{ number(road.metrics.avgSpeedKmh) }}</td><td><span class="index-pill">{{ number(road.metrics.congestionIndex) }}</span></td><td>{{ road.metrics.sampleCount }}</td></tr></tbody></table></div>
-          <p v-if="!observedRoads.length" class="chart-caption" data-testid="roads-empty">当前筛选无 ROAD 观测；未使用城市数据生成道路排名。</p>
+          <p v-if="!observedRoads.length" class="chart-caption" data-testid="roads-empty">当前筛选暂无路段数据。</p>
           <div v-if="view === 'analysis'" class="pagination"><span>共 {{ roads.data.total }} 条 · 第 {{ page }} / {{ pageCount }} 页</span><button :disabled="page <= 1" aria-label="路段上一页" @click="page--">←</button><button :disabled="page >= pageCount" aria-label="路段下一页" @click="page++">→</button></div>
         </article>
       </div>
-      <details v-if="view === 'analysis'" class="analysis-footnote"><summary>统计请求详情</summary><span>窗口 {{ summary.data.window.from }} → {{ summary.data.window.to }}</span><code>Request {{ provenance?.requestId }}</code></details>
+      <div v-if="view === 'analysis'" class="analysis-next"><button class="primary-action" @click="emit('prediction')">前往智能预测</button></div>
     </template>
   </section>
 </template>

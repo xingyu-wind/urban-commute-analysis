@@ -1,0 +1,110 @@
+{
+  "command": [
+    "D:\\WindXingyu\\Code\\urban-commute-analysis\\backend\\mvnw.cmd",
+    "-f",
+    "D:\\WindXingyu\\Code\\urban-commute-analysis\\backend\\pom.xml",
+    "-B",
+    "-ntp",
+    "-o",
+    "test"
+  ],
+  "exitCode": 1,
+  "isolatedSchema": "s3test_66d6930fb5564a38b0ee31d3de519b71",
+  "tests": 147,
+  "failures": 0,
+  "errors": 1,
+  "skipped": 6,
+  "suites": [
+    {
+      "name": "com.urbancommute.ApiIntegrationTest",
+      "tests": 59,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 8.045,
+      "xmlSha256": "3854c2ceefa0a3eda264a9a64bf2b3b2b3c9f42c0799cc7ee3a6cc18895b0854"
+    },
+    {
+      "name": "com.urbancommute.AvailabilityControllerTest",
+      "tests": 9,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 0.262,
+      "xmlSha256": "f379828c9aebdd6dd7ff86e097fe70baaa94a5040112dc28940340d25b7db40d"
+    },
+    {
+      "name": "com.urbancommute.DatabaseOutageIntegrationTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 1,
+      "skipped": 0,
+      "seconds": 3.592,
+      "xmlSha256": "cb11cf2ef6a4dbaf4e2251eda60e6dc87c014af5d82a27334a0677ee3bbdecdd"
+    },
+    {
+      "name": "com.urbancommute.DefaultDenialIntegrationTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 0.624,
+      "xmlSha256": "b14c71d79a6013161f54be11a5f8676184af103ab63274bfeeeb51cb26b04106"
+    },
+    {
+      "name": "com.urbancommute.LogoutUploadRaceIntegrationTest",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 6,
+      "seconds": 0.001,
+      "xmlSha256": "5f6f67befcf57d4afa8b7568767826ca309456a7c00590fc7a62f2fa7f6f80b7"
+    },
+    {
+      "name": "com.urbancommute.PredictionIntegrationTest",
+      "tests": 14,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 0.636,
+      "xmlSha256": "4df6ba57ca244785d3f3ff9af9d626f063dd9518d469e9c9768c64823ff38a5c"
+    },
+    {
+      "name": "com.urbancommute.security.ManagementActorFilterTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 0.086,
+      "xmlSha256": "09ebd6bca3a0a5eb75743aff06b1ca97a0f55a86d083b32a0c1c09b2ae98cfb2"
+    },
+    {
+      "name": "com.urbancommute.security.UploadFilenameTest",
+      "tests": 20,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 0.018,
+      "xmlSha256": "937fe1cb5f2033ed7a92daf78fecafcd96eb82c1d5b5ad8a688a4ef5bdfe111f"
+    },
+    {
+      "name": "com.urbancommute.TrafficIntegrationTest",
+      "tests": 24,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 0.887,
+      "xmlSha256": "c3b1002fcd91df9e4911da7621aa5f3100aef7b8b31e047438421e3d5b9a41d5"
+    },
+    {
+      "name": "com.urbancommute.WarehouseIntegrationTest",
+      "tests": 10,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 0.515,
+      "xmlSha256": "bd7890ab45b54c5b74cc9e89e78c1393ae8cc04f0db96f540aca5bc01d81a11f"
+    }
+  ],
+  "passed": false
+}

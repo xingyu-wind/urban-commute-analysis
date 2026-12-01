@@ -1,0 +1,77 @@
+{
+  "case" : "new-request-after-relogin",
+  "httpStatus" : 200,
+  "responseRequestId" : "c31afea7-80e8-4219-a0d1-5f38599b5d87",
+  "events" : [ {
+    "order" : 1,
+    "event" : "login_completed",
+    "dynamicRequestActor" : "race-admin-a"
+  }, {
+    "order" : 2,
+    "event" : "upload_service_enter",
+    "dynamicRequestActor" : "race-admin-a",
+    "requestId" : "2bcf526c-426b-44d9-bd32-09d7489628a3"
+  }, {
+    "order" : 3,
+    "event" : "parser_enter_blocked",
+    "dynamicRequestActor" : "race-admin-a",
+    "requestId" : "2bcf526c-426b-44d9-bd32-09d7489628a3"
+  }, {
+    "order" : 4,
+    "event" : "logout_completed",
+    "dynamicRequestActor" : null
+  }, {
+    "order" : 5,
+    "event" : "login_completed",
+    "dynamicRequestActor" : "race-admin-b"
+  }, {
+    "order" : 6,
+    "event" : "parser_released",
+    "dynamicRequestActor" : null,
+    "requestId" : "2bcf526c-426b-44d9-bd32-09d7489628a3"
+  }, {
+    "order" : 7,
+    "event" : "upload_service_leave",
+    "dynamicRequestActor" : null,
+    "requestId" : "2bcf526c-426b-44d9-bd32-09d7489628a3"
+  }, {
+    "order" : 8,
+    "event" : "upload_service_enter",
+    "dynamicRequestActor" : "race-admin-b",
+    "requestId" : "c31afea7-80e8-4219-a0d1-5f38599b5d87"
+  }, {
+    "order" : 9,
+    "event" : "upload_service_leave",
+    "dynamicRequestActor" : "race-admin-b",
+    "requestId" : "c31afea7-80e8-4219-a0d1-5f38599b5d87"
+  } ],
+  "sqlFailures" : [ ],
+  "imports" : [ {
+    "id" : "c0a27396-39af-41ec-ae4b-eed10e65affe",
+    "created_by" : "race-admin-a"
+  }, {
+    "id" : "3ed3f953-bb7e-4f43-ab0a-4579fd7b590b",
+    "created_by" : "race-admin-a"
+  }, {
+    "id" : "91829ccb-52c0-4df4-9aef-d1ecbd3584fc",
+    "created_by" : "race-admin-a"
+  }, {
+    "id" : "97a2e99a-85e0-46a9-8ecf-5887933530dd",
+    "created_by" : "race-admin-a"
+  }, {
+    "id" : "b4eb0538-b58a-476f-9e22-75f0f08fda77",
+    "created_by" : "race-admin-a"
+  }, {
+    "id" : "0c59fe64-bc32-4598-9520-c25cd8cc53c2",
+    "created_by" : "race-admin-b"
+  } ],
+  "audit" : [ {
+    "actor" : "race-admin-b",
+    "action" : "UPLOAD",
+    "outcome" : "SUCCESS",
+    "object_id" : "0c59fe64-bc32-4598-9520-c25cd8cc53c2",
+    "request_id" : "c31afea7-80e8-4219-a0d1-5f38599b5d87"
+  } ],
+  "privateDirectoryCount" : 6,
+  "multipartFiles" : 0
+}

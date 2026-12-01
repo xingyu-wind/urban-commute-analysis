@@ -1,0 +1,722 @@
+[
+  {
+    "cityId": "teacher-01",
+    "datasetId": "teacher-reference-20261115",
+    "taskType": "city_daily_reference_index",
+    "modelName": "random_forest",
+    "modelVersion": "6b7dde67469f379495c0ed20ac7887c3e4d7d1968e05e48581c4559c6536de67",
+    "metrics": {
+      "mse": 0.006509555485874729,
+      "rmse": 0.08068181632731584,
+      "mae": 0.05439528644272397,
+      "r2": 0.1482932226821415,
+      "sampleCount": 14
+    },
+    "dataAsOf": "2026-03-31",
+    "dataCutoff": "2026-04-01"
+  },
+  {
+    "cityId": "teacher-02",
+    "datasetId": "teacher-reference-20261115",
+    "taskType": "city_daily_reference_index",
+    "modelName": "random_forest",
+    "modelVersion": "035e93664c1ea1d2541a69ad94d7f7e268db7e3623a771342fd218740e1e53af",
+    "metrics": {
+      "mse": 0.0013475082157829493,
+      "rmse": 0.036708421592094496,
+      "mae": 0.0307462660195558,
+      "r2": -2.26142634876413,
+      "sampleCount": 14
+    },
+    "dataAsOf": "2026-03-31",
+    "dataCutoff": "2026-04-01"
+  },
+  {
+    "cityId": "teacher-03",
+    "datasetId": "teacher-reference-20261115",
+    "taskType": "city_daily_reference_index",
+    "modelName": "naive",
+    "modelVersion": "3dfb129e0de96589f6fc96dd449c42b190ea2088ec250ead02b006af24f27b40",
+    "metrics": {
+      "mse": 0.0016921542857142884,
+      "rmse": 0.04113580296668935,
+      "mae": 0.03555714285714288,
+      "r2": -0.372296992258613,
+      "sampleCount": 14
+    },
+    "dataAsOf": "2026-03-31",
+    "dataCutoff": "2026-04-01"
+  },
+  {
+    "cityId": "teacher-04",
+    "datasetId": "teacher-reference-20261115",
+    "taskType": "city_daily_reference_index",
+    "modelName": "seasonal7",
+    "modelVersion": "84bcadb744844f10d0d790425ad0582c7c37f5faa05f2f6ab5cb69f1c156a7b0",
+    "metrics": {
+      "mse": 0.005146444285714279,
+      "rmse": 0.07173872235908776,
+      "mae": 0.06419999999999997,
+      "r2": -0.4132943020384674,
+      "sampleCount": 14
+    },
+    "dataAsOf": "2026-03-31",
+    "dataCutoff": "2026-04-01"
+  },
+  {
+    "cityId": "teacher-05",
+    "datasetId": "teacher-reference-20261115",
+    "taskType": "city_daily_reference_index",
+    "modelName": "seasonal7",
+    "modelVersion": "388a989cc7035d5f24ef5f1a5a63faf9364c5e510f9239ecb63631d545bf6752",
+    "metrics": {
+      "mse": 0.009666624285714293,
+      "rmse": 0.09831899249745338,
+      "mae": 0.08172857142857146,
+      "r2": 0.548866217576097,
+      "sampleCount": 14
+    },
+    "dataAsOf": "2026-03-31",
+    "dataCutoff": "2026-04-01"
+  },
+  {
+    "cityId": "teacher-06",
+    "datasetId": "teacher-reference-20261115",
+    "taskType": "city_daily_reference_index",
+    "modelName": "naive",
+    "modelVersion": "0384cab5ebd85ede3334520bcd799e86d5f3efc20590e26101e57170d87315f3",
+    "metrics": {
+      "mse": 0.006033973571428565,
+      "rmse": 0.07767865582918235,
+      "mae": 0.06646428571428573,
+      "r2": -0.46275541907478623,
+      "sampleCount": 14
+    },
+    "dataAsOf": "2026-03-31",
+    "dataCutoff": "2026-04-01"
+  },
+  {
+    "cityId": "teacher-07",
+    "datasetId": "teacher-reference-20261115",
+    "taskType": "city_daily_reference_index",
+    "modelName": "random_forest",
+    "modelVersion": "7232255020691911e9ca52f6c6f50ef6facd33f39bd93c8872c8c2619aa7d006",
+    "metrics": {
+      "mse": 0.0010292403043415128,
+      "rmse": 0.032081775267922955,
+      "mae": 0.026016279248868148,
+      "r2": 0.016180484317974364,
+      "sampleCount": 14
+    },
+    "dataAsOf": "2026-03-31",
+    "dataCutoff": "2026-04-01"
+  },
+  {
+    "cityId": "teacher-08",
+    "datasetId": "teacher-reference-20261115",
+    "taskType": "city_daily_reference_index",
+    "modelName": "random_forest",
+    "modelVersion": "d268bb3eb14cf37e187b80cbbcee40c917cf220fc137a40fd196ca4ee7aaea75",
+    "metrics": {
+      "mse": 0.00767679746111128,
+      "rmse": 0.08761733539152672,
+      "mae": 0.06409382980932754,
+      "r2": 0.12006072599343387,
+      "sampleCount": 14
+    },
+    "dataAsOf": "2026-03-31",
+    "dataCutoff": "2026-04-01"
+  },
+  {
+    "cityId": "teacher-09",
+    "datasetId": "teacher-reference-20261115",
+    "taskType": "city_daily_reference_index",
+    "modelName": "naive",
+    "modelVersion": "70d0e5fff2bb0c3446413e3b4a98789aefeb1ec5ca360bdef8179146d7cc58ec",
+    "metrics": {
+      "mse": 0.004802347857142855,
+      "rmse": 0.06929897443067144,
+      "mae": 0.05192142857142858,
+      "r2": -0.8640220659803031,
+      "sampleCount": 14
+    },
+    "dataAsOf": "2026-03-31",
+    "dataCutoff": "2026-04-01"
+  },
+  {
+    "cityId": "teacher-10",
+    "datasetId": "teacher-reference-20261115",
+    "taskType": "city_daily_reference_index",
+    "modelName": "seasonal7",
+    "modelVersion": "5776cc0339957dbafc5793b41461ed85baac7fde651169b9d55a3c93870b14b5",
+    "metrics": {
+      "mse": 0.001168258571428574,
+      "rmse": 0.03417979770900603,
+      "mae": 0.025342857142857205,
+      "r2": 0.02385681604709944,
+      "sampleCount": 14
+    },
+    "dataAsOf": "2026-03-31",
+    "dataCutoff": "2026-04-01"
+  },
+  {
+    "cityId": "teacher-11",
+    "datasetId": "teacher-reference-20261115",
+    "taskType": "city_daily_reference_index",
+    "modelName": "random_forest",
+    "modelVersion": "52476511daa2a4c4c9f1d85e5ab7774eccbfb252c7f3db3bda9e0c512c2fe09d",
+    "metrics": {
+      "mse": 0.0034738821360430668,
+      "rmse": 0.058939648251775875,
+      "mae": 0.05303605102040806,
+      "r2": 0.02651741631297566,
+      "sampleCount": 14
+    },
+    "dataAsOf": "2026-03-31",
+    "dataCutoff": "2026-04-01"
+  },
+  {
+    "cityId": "teacher-12",
+    "datasetId": "teacher-reference-20261115",
+    "taskType": "city_daily_reference_index",
+    "modelName": "naive",
+    "modelVersion": "c0f941ff394c0963e3bec9d945f98d00e0e52b51163bc477c8aea0b04393d561",
+    "metrics": {
+      "mse": 0.006617420714285713,
+      "rmse": 0.081347530474414,
+      "mae": 0.06287857142857146,
+      "r2": -0.882650656060153,
+      "sampleCount": 14
+    },
+    "dataAsOf": "2026-03-31",
+    "dataCutoff": "2026-04-01"
+  },
+  {
+    "cityId": "teacher-13",
+    "datasetId": "teacher-reference-20261115",
+    "taskType": "city_daily_reference_index",
+    "modelName": "random_forest",
+    "modelVersion": "76f0db0a0785d2a4d906f8bf027542212db24455cc8ee8bba240317b9c3a9853",
+    "metrics": {
+      "mse": 0.0008136798274425575,
+      "rmse": 0.02852507366235112,
+      "mae": 0.02127939709037033,
+      "r2": -0.39812187953121203,
+      "sampleCount": 14
+    },
+    "dataAsOf": "2026-03-31",
+    "dataCutoff": "2026-04-01"
+  },
+  {
+    "cityId": "teacher-14",
+    "datasetId": "teacher-reference-20261115",
+    "taskType": "city_daily_reference_index",
+    "modelName": "naive",
+    "modelVersion": "f0a77d8175331373a221411b0aabb73616a5ed705b64c623941ce021c62e8d29",
+    "metrics": {
+      "mse": 0.002365782142857137,
+      "rmse": 0.04863930656225618,
+      "mae": 0.03544999999999993,
+      "r2": -0.4967298063151351,
+      "sampleCount": 14
+    },
+    "dataAsOf": "2026-03-31",
+    "dataCutoff": "2026-04-01"
+  },
+  {
+    "cityId": "teacher-15",
+    "datasetId": "teacher-reference-20261115",
+    "taskType": "city_daily_reference_index",
+    "modelName": "random_forest",
+    "modelVersion": "9f879b01864c614d6bc1da965d6660864c3be53a0c8183c2526aded092dfb2eb",
+    "metrics": {
+      "mse": 0.0013973194322243272,
+      "rmse": 0.03738073611132246,
+      "mae": 0.02756157580105913,
+      "r2": 0.4598471998666277,
+      "sampleCount": 14
+    },
+    "dataAsOf": "2026-03-31",
+    "dataCutoff": "2026-04-01"
+  },
+  {
+    "cityId": "chicago",
+    "datasetId": "chicago-region-daily-90d",
+    "taskType": "region_daily_speed",
+    "modelName": "xgboost",
+    "modelVersion": "eddef8b318ed287b19fca714812bdd45508822abac7b7a8c94db374ba59dade9",
+    "metrics": {
+      "mse": 0.2719154992594777,
+      "rmse": 0.5214551747365038,
+      "mae": 0.3654603758143032,
+      "r2": -0.4479868520025361,
+      "sampleCount": 14
+    },
+    "dataAsOf": "2025-03-31",
+    "dataCutoff": "2025-04-01"
+  },
+  {
+    "cityId": "chicago",
+    "datasetId": "chicago-region-daily-90d",
+    "taskType": "region_daily_speed",
+    "modelName": "naive",
+    "modelVersion": "64ef4d66e44777707f383afae38f6f524742303ce14971f0e9580b947514234b",
+    "metrics": {
+      "mse": 2.293968097712353,
+      "rmse": 1.514585123957169,
+      "mae": 1.088703761516263,
+      "r2": -1.4772342218850993,
+      "sampleCount": 14
+    },
+    "dataAsOf": "2025-03-31",
+    "dataCutoff": "2025-04-01"
+  },
+  {
+    "cityId": "chicago",
+    "datasetId": "chicago-region-daily-90d",
+    "taskType": "region_daily_speed",
+    "modelName": "xgboost",
+    "modelVersion": "631af28bedd04510516b1574caa9ded73823119d93b958ad47ae37a9a452e934",
+    "metrics": {
+      "mse": 0.1696709150249258,
+      "rmse": 0.4119112950926762,
+      "mae": 0.35631537244883354,
+      "r2": 0.6954827276374821,
+      "sampleCount": 14
+    },
+    "dataAsOf": "2025-03-31",
+    "dataCutoff": "2025-04-01"
+  },
+  {
+    "cityId": "chicago",
+    "datasetId": "chicago-region-daily-90d",
+    "taskType": "region_daily_speed",
+    "modelName": "random_forest",
+    "modelVersion": "0e4eb111dc7fa6e108a75572af6502994a7123ac94ce95bde44e84790b728ba0",
+    "metrics": {
+      "mse": 0.13061461582526482,
+      "rmse": 0.36140644131678784,
+      "mae": 0.28085569660509385,
+      "r2": 0.7517872107610097,
+      "sampleCount": 14
+    },
+    "dataAsOf": "2025-03-31",
+    "dataCutoff": "2025-04-01"
+  },
+  {
+    "cityId": "chicago",
+    "datasetId": "chicago-region-daily-90d",
+    "taskType": "region_daily_speed",
+    "modelName": "xgboost",
+    "modelVersion": "484fd6c3c72eb1b654d07dd1b6c087aa53fcea7f23a89326c89fabf75036799c",
+    "metrics": {
+      "mse": 0.07557902284911144,
+      "rmse": 0.27491639247071364,
+      "mae": 0.237202611231542,
+      "r2": -0.11902914749037641,
+      "sampleCount": 14
+    },
+    "dataAsOf": "2025-03-31",
+    "dataCutoff": "2025-04-01"
+  },
+  {
+    "cityId": "chicago",
+    "datasetId": "chicago-region-daily-90d",
+    "taskType": "region_daily_speed",
+    "modelName": "xgboost",
+    "modelVersion": "3860c3e3c793e3462179a94c2bb2d2b17d3ccc4624e16f3d047a518aa9f5977a",
+    "metrics": {
+      "mse": 0.22437448791416056,
+      "rmse": 0.47368184249996387,
+      "mae": 0.42410609249216996,
+      "r2": 0.05702507935299406,
+      "sampleCount": 14
+    },
+    "dataAsOf": "2025-03-31",
+    "dataCutoff": "2025-04-01"
+  },
+  {
+    "cityId": "chicago",
+    "datasetId": "chicago-region-daily-90d",
+    "taskType": "region_daily_speed",
+    "modelName": "random_forest",
+    "modelVersion": "39aee65daf1b1c5a8739cda0cc1c608d26691d81664dac04babf90ad3e1b7e7d",
+    "metrics": {
+      "mse": 0.1182538935166428,
+      "rmse": 0.34388063847306494,
+      "mae": 0.2698420496146254,
+      "r2": 0.5817240877458747,
+      "sampleCount": 14
+    },
+    "dataAsOf": "2025-03-31",
+    "dataCutoff": "2025-04-01"
+  },
+  {
+    "cityId": "chicago",
+    "datasetId": "chicago-region-daily-90d",
+    "taskType": "region_daily_speed",
+    "modelName": "xgboost",
+    "modelVersion": "fd2ddeca87f83d13f8d9f8364b098b019baeccf57389c4a2339484d686c3e6b7",
+    "metrics": {
+      "mse": 0.3107787918309904,
+      "rmse": 0.5574753732955299,
+      "mae": 0.45232705521390365,
+      "r2": 0.21697248215143827,
+      "sampleCount": 14
+    },
+    "dataAsOf": "2025-03-31",
+    "dataCutoff": "2025-04-01"
+  },
+  {
+    "cityId": "chicago",
+    "datasetId": "chicago-region-daily-90d",
+    "taskType": "region_daily_speed",
+    "modelName": "xgboost",
+    "modelVersion": "f4b3565f4f316203b61d01f784cea427ec815ecb1aa8c21cf16a73270aa43784",
+    "metrics": {
+      "mse": 0.17959529916225545,
+      "rmse": 0.42378685581581627,
+      "mae": 0.3306707731575741,
+      "r2": -0.6356951012019922,
+      "sampleCount": 14
+    },
+    "dataAsOf": "2025-03-31",
+    "dataCutoff": "2025-04-01"
+  },
+  {
+    "cityId": "chicago",
+    "datasetId": "chicago-region-daily-90d",
+    "taskType": "region_daily_speed",
+    "modelName": "seasonal7",
+    "modelVersion": "5d2f191c41477365cbbb86d5734a0e5d2d88bd42af7ea7db237aeb383fd6e45c",
+    "metrics": {
+      "mse": 0.4258690885078141,
+      "rmse": 0.6525864605612149,
+      "mae": 0.36661801869357824,
+      "r2": 0.25080587959961564,
+      "sampleCount": 14
+    },
+    "dataAsOf": "2025-03-31",
+    "dataCutoff": "2025-04-01"
+  },
+  {
+    "cityId": "chicago",
+    "datasetId": "chicago-region-daily-90d",
+    "taskType": "region_daily_speed",
+    "modelName": "random_forest",
+    "modelVersion": "0ecd55a4ccc2810c1502551daf6a2a1733c549c147e28481da7a06dfc898e751",
+    "metrics": {
+      "mse": 0.12232714085423746,
+      "rmse": 0.34975297118714727,
+      "mae": 0.2642435412582958,
+      "r2": 0.8676943981048613,
+      "sampleCount": 14
+    },
+    "dataAsOf": "2025-03-31",
+    "dataCutoff": "2025-04-01"
+  },
+  {
+    "cityId": "chicago",
+    "datasetId": "chicago-region-daily-90d",
+    "taskType": "region_daily_speed",
+    "modelName": "xgboost",
+    "modelVersion": "1c0ebba338ff93dc381f365efbef6113863241b89dc886a3188cb5392b80644f",
+    "metrics": {
+      "mse": 0.2561449926348535,
+      "rmse": 0.5061076887727093,
+      "mae": 0.395600324354025,
+      "r2": -0.5856139132648885,
+      "sampleCount": 14
+    },
+    "dataAsOf": "2025-03-31",
+    "dataCutoff": "2025-04-01"
+  },
+  {
+    "cityId": "chicago",
+    "datasetId": "chicago-region-daily-90d",
+    "taskType": "region_daily_speed",
+    "modelName": "xgboost",
+    "modelVersion": "11a150cb55449a7882279db792c6deeb031df8f34357c6f26c017a225650e8a6",
+    "metrics": {
+      "mse": 0.8028520810973557,
+      "rmse": 0.8960201343147126,
+      "mae": 0.5360000289559615,
+      "r2": -0.6470722834924465,
+      "sampleCount": 14
+    },
+    "dataAsOf": "2025-03-31",
+    "dataCutoff": "2025-04-01"
+  },
+  {
+    "cityId": "chicago",
+    "datasetId": "chicago-region-daily-90d",
+    "taskType": "region_daily_speed",
+    "modelName": "seasonal7",
+    "modelVersion": "5c2cd087ca5ce021695a3e09dfc45495edb207d30c6aa799efe00dac73a74ffc",
+    "metrics": {
+      "mse": 0.8238720455944636,
+      "rmse": 0.9076739753867925,
+      "mae": 0.5692412733410878,
+      "r2": -0.8296100449166925,
+      "sampleCount": 14
+    },
+    "dataAsOf": "2025-03-31",
+    "dataCutoff": "2025-04-01"
+  },
+  {
+    "cityId": "chicago",
+    "datasetId": "chicago-region-daily-90d",
+    "taskType": "region_daily_speed",
+    "modelName": "xgboost",
+    "modelVersion": "05485ea1343784babda061cb4987caba6951c7934fb38e1f6d60aecc7aa093b4",
+    "metrics": {
+      "mse": 0.3514361018058619,
+      "rmse": 0.5928204633831915,
+      "mae": 0.5193589035527053,
+      "r2": 0.25419135087387223,
+      "sampleCount": 14
+    },
+    "dataAsOf": "2025-03-31",
+    "dataCutoff": "2025-04-01"
+  },
+  {
+    "cityId": "chicago",
+    "datasetId": "chicago-region-daily-90d",
+    "taskType": "region_daily_speed",
+    "modelName": "naive",
+    "modelVersion": "052316f1ee973a2c7d6053f3ed3fb55c35906d996d50509d8a5321969627530d",
+    "metrics": {
+      "mse": 2.458663731356476,
+      "rmse": 1.5680126693864676,
+      "mae": 1.3271173271173269,
+      "r2": -2.309547712242884,
+      "sampleCount": 14
+    },
+    "dataAsOf": "2025-03-31",
+    "dataCutoff": "2025-04-01"
+  },
+  {
+    "cityId": "chicago",
+    "datasetId": "chicago-region-daily-90d",
+    "taskType": "region_daily_speed",
+    "modelName": "xgboost",
+    "modelVersion": "d071210f08e13953aeccbd5e5bf8572b77822d80db75ac6cb837a331635927b2",
+    "metrics": {
+      "mse": 2.2951434910069897,
+      "rmse": 1.5149730991034096,
+      "mae": 0.73894029743704,
+      "r2": -1.350922609566497,
+      "sampleCount": 14
+    },
+    "dataAsOf": "2025-03-31",
+    "dataCutoff": "2025-04-01"
+  },
+  {
+    "cityId": "chicago",
+    "datasetId": "chicago-region-daily-90d",
+    "taskType": "region_daily_speed",
+    "modelName": "seasonal7",
+    "modelVersion": "9c0efe6a7f7d556ef4f54fef78c5103feea261758818c391d4d0d034f9af5b52",
+    "metrics": {
+      "mse": 0.7719771292538834,
+      "rmse": 0.8786222904376393,
+      "mae": 0.5257276191884396,
+      "r2": 0.11048420404270243,
+      "sampleCount": 14
+    },
+    "dataAsOf": "2025-03-31",
+    "dataCutoff": "2025-04-01"
+  },
+  {
+    "cityId": "chicago",
+    "datasetId": "chicago-region-daily-90d",
+    "taskType": "region_daily_speed",
+    "modelName": "seasonal7",
+    "modelVersion": "236c8a75212c720c2ceb4ec95bff3b2bddcd20bac2a2b29091da1178174f3e6a",
+    "metrics": {
+      "mse": 0.6573810662376441,
+      "rmse": 0.8107903959949477,
+      "mae": 0.6025402328807176,
+      "r2": -1.125624339879975,
+      "sampleCount": 14
+    },
+    "dataAsOf": "2025-03-31",
+    "dataCutoff": "2025-04-01"
+  },
+  {
+    "cityId": "chicago",
+    "datasetId": "chicago-region-daily-90d",
+    "taskType": "region_daily_speed",
+    "modelName": "xgboost",
+    "modelVersion": "221776a5160eb8dfd99077d0add9aea267e2ece7e3137ad3f1ad0241574053e8",
+    "metrics": {
+      "mse": 0.6445504007763738,
+      "rmse": 0.8028389631653249,
+      "mae": 0.571137968464133,
+      "r2": -1.5574443861786516,
+      "sampleCount": 14
+    },
+    "dataAsOf": "2025-03-31",
+    "dataCutoff": "2025-04-01"
+  },
+  {
+    "cityId": "chicago",
+    "datasetId": "chicago-region-daily-90d",
+    "taskType": "region_daily_speed",
+    "modelName": "seasonal7",
+    "modelVersion": "7ea8b42f22062560ccb392bdeff66f79f6aebbfdd89b2a7170f4a089bc4e8bc6",
+    "metrics": {
+      "mse": 0.5717500358685597,
+      "rmse": 0.7561415448634995,
+      "mae": 0.5322707428351087,
+      "r2": -0.9111250485012319,
+      "sampleCount": 14
+    },
+    "dataAsOf": "2025-03-31",
+    "dataCutoff": "2025-04-01"
+  },
+  {
+    "cityId": "chicago",
+    "datasetId": "chicago-region-daily-90d",
+    "taskType": "region_daily_speed",
+    "modelName": "naive",
+    "modelVersion": "20def2a39c598c44e5e622a22d0be705893915c69cfb1a0dbccc7e12e5b8abf3",
+    "metrics": {
+      "mse": 0.3522438496343342,
+      "rmse": 0.5935013476263843,
+      "mae": 0.5291467907092908,
+      "r2": -0.20424215734658246,
+      "sampleCount": 14
+    },
+    "dataAsOf": "2025-03-31",
+    "dataCutoff": "2025-04-01"
+  },
+  {
+    "cityId": "chicago",
+    "datasetId": "chicago-region-daily-90d",
+    "taskType": "region_daily_speed",
+    "modelName": "random_forest",
+    "modelVersion": "72ecc69d2ec11ea786f306b8cb67929ce7fb6dd8ced8645d39cac3c02fdbb7da",
+    "metrics": {
+      "mse": 0.10898137532602324,
+      "rmse": 0.3301232729239537,
+      "mae": 0.2724232545278808,
+      "r2": 0.8284052579537702,
+      "sampleCount": 14
+    },
+    "dataAsOf": "2025-03-31",
+    "dataCutoff": "2025-04-01"
+  },
+  {
+    "cityId": "chicago",
+    "datasetId": "chicago-region-daily-90d",
+    "taskType": "region_daily_speed",
+    "modelName": "xgboost",
+    "modelVersion": "a2e541e0f5c11fa8751816987ffbe38255d4d040c0f5e66498b8467538231025",
+    "metrics": {
+      "mse": 0.17906567999068299,
+      "rmse": 0.4231615294313544,
+      "mae": 0.35162951171007784,
+      "r2": 0.21931582210427325,
+      "sampleCount": 14
+    },
+    "dataAsOf": "2025-03-31",
+    "dataCutoff": "2025-04-01"
+  },
+  {
+    "cityId": "chicago",
+    "datasetId": "chicago-region-daily-90d",
+    "taskType": "region_daily_speed",
+    "modelName": "naive",
+    "modelVersion": "208d89b9391d0cb2c75093deec35ebfbf84b887038b52a7d43b2db5b78c2c423",
+    "metrics": {
+      "mse": 0.9298606710024017,
+      "rmse": 0.9642928346733691,
+      "mae": 0.8479185397935398,
+      "r2": -0.19413320529400746,
+      "sampleCount": 14
+    },
+    "dataAsOf": "2025-03-31",
+    "dataCutoff": "2025-04-01"
+  },
+  {
+    "cityId": "chicago",
+    "datasetId": "chicago-region-daily-90d",
+    "taskType": "region_daily_speed",
+    "modelName": "seasonal7",
+    "modelVersion": "123e78669177a05343cb9b8ec418289d65bf340891f80cd46b9fda5d733ae520",
+    "metrics": {
+      "mse": 1.9790947412974937,
+      "rmse": 1.4068030214985656,
+      "mae": 1.005865309027622,
+      "r2": -1.8937005102734217,
+      "sampleCount": 14
+    },
+    "dataAsOf": "2025-03-31",
+    "dataCutoff": "2025-04-01"
+  },
+  {
+    "cityId": "chicago",
+    "datasetId": "chicago-region-daily-90d",
+    "taskType": "region_daily_speed",
+    "modelName": "naive",
+    "modelVersion": "e70e2d332c755f07ffeda6b730ecb3a8ac5ad9c802123515a5c76ce2db1a504e",
+    "metrics": {
+      "mse": 0.28557394602776454,
+      "rmse": 0.5343911919444074,
+      "mae": 0.4492777708402705,
+      "r2": -0.1483376582508762,
+      "sampleCount": 14
+    },
+    "dataAsOf": "2025-03-31",
+    "dataCutoff": "2025-04-01"
+  },
+  {
+    "cityId": "chicago",
+    "datasetId": "chicago-region-daily-90d",
+    "taskType": "region_daily_speed",
+    "modelName": "random_forest",
+    "modelVersion": "8f395daf0b54671688caab55cd671374614600c82bae3e1b2d4aa57fe3290890",
+    "metrics": {
+      "mse": 11.571783034690126,
+      "rmse": 3.4017323578862175,
+      "mae": 1.883312467087976,
+      "r2": -0.19709964339136432,
+      "sampleCount": 14
+    },
+    "dataAsOf": "2025-03-31",
+    "dataCutoff": "2025-04-01"
+  },
+  {
+    "cityId": "chicago",
+    "datasetId": "chicago-region-daily-90d",
+    "taskType": "region_daily_speed",
+    "modelName": "xgboost",
+    "modelVersion": "a31589b055a9b93cf54328e7b8970789fab13912bad0255b3ab581aff0d2a826",
+    "metrics": {
+      "mse": 1.919663590088932,
+      "rmse": 1.3855192492668342,
+      "mae": 0.8217514410832968,
+      "r2": 0.1580884666955128,
+      "sampleCount": 14
+    },
+    "dataAsOf": "2025-03-31",
+    "dataCutoff": "2025-04-01"
+  },
+  {
+    "cityId": "minneapolis-i94",
+    "datasetId": "uci-metro-traffic-volume",
+    "taskType": "station_daily_volume",
+    "modelName": "random_forest",
+    "modelVersion": "8d745db6af60f30e607b941c71462bf88557f876e66c112f382120cfd46e5e79",
+    "metrics": {
+      "mse": 25464284.476349022,
+      "rmse": 5046.214866248664,
+      "mae": 3699.209262339842,
+      "r2": 0.7502426579543853,
+      "sampleCount": 14
+    },
+    "dataAsOf": "2017-07-01",
+    "dataCutoff": "2017-07-02"
+  }
+]

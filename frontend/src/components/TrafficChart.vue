@@ -2,9 +2,9 @@
 import { onMounted, onUnmounted, ref, watch } from 'vue'
 import { init, use, type EChartsCoreOption } from 'echarts/core'
 import { LineChart, BarChart, ScatterChart } from 'echarts/charts'
-import { GridComponent, TooltipComponent, LegendComponent, DataZoomComponent, AriaComponent } from 'echarts/components'
+import { GridComponent, TooltipComponent, LegendComponent, DataZoomComponent, AriaComponent, MarkAreaComponent } from 'echarts/components'
 import { SVGRenderer } from 'echarts/renderers'
-use([LineChart, BarChart, ScatterChart, GridComponent, TooltipComponent, LegendComponent, DataZoomComponent, AriaComponent, SVGRenderer])
+use([LineChart, BarChart, ScatterChart, GridComponent, TooltipComponent, LegendComponent, DataZoomComponent, AriaComponent, MarkAreaComponent, SVGRenderer])
 const props = defineProps<{ option: EChartsCoreOption; label: string }>()
 const emit = defineEmits<{ select: [id: string] }>()
 const element = ref<HTMLDivElement>()

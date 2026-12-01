@@ -1,0 +1,51 @@
+{
+  "passed": true,
+  "commands": [
+    {
+      "command": "python scripts/teacher_data_checks.py data/private/teacher-stage1/normalized.json",
+      "exitCode": 0,
+      "assertions": 15
+    },
+    {
+      "command": "python -m pytest scripts/tests/test_baidu_traffic.py -q",
+      "exitCode": 0,
+      "tests": 5
+    },
+    {
+      "command": "python bigdata/teacher_datax.py --input <original normalized> --datax-home <official 202309> --output <run2>",
+      "exitCode": 0,
+      "rows": 81213
+    },
+    {
+      "command": "python bigdata/teacher_datax_mysql.py --local-dev --datax-home <official 202309> --output <mysql-run1>",
+      "exitCode": 0,
+      "rows": 81213
+    },
+    {
+      "command": "python bigdata/teacher_warehouse.py reconcile --bundle <private bundle> --evidence <actual private CI>",
+      "exitCode": 0,
+      "checkedValues": 11547
+    },
+    {
+      "command": "python bigdata/teacher_checks.py --bundle <private bundle> --evidence <actual private CI> --output <checks.json>",
+      "exitCode": 0,
+      "negativeCases": 3
+    },
+    {
+      "command": "python bigdata/teacher_publish.py --local-dev --bundle <private bundle> --evidence <actual private CI> --release teacher-reference-chicago-hive-20261115",
+      "exitCode": 0,
+      "reused": true
+    },
+    {
+      "command": "python scripts/baidu_traffic.py --offline <fixture> --captured-at 2026-11-15T08:00:00+08:00 --output <fixture-dir> --import-db --local-dev --fixture --city-id BAIDU_FIXTURE --city-name <test>",
+      "exitCode": 0,
+      "imports": 3,
+      "storedRows": 1
+    }
+  ],
+  "hiveRuns": [
+    43730773466,
+    43731590349
+  ],
+  "temporarySecretsRemaining": 0
+}

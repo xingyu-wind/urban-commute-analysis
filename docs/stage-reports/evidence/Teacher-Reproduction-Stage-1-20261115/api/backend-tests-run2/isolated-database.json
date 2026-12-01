@@ -1,0 +1,10 @@
+{
+  "mysqlVersion": "8.4.11",
+  "schema": "s3test_48f7959b08de48dfb584657201207e03",
+  "account": "s3t_35ef2297f6b52d392467",
+  "serverUuid": "f8a3d969-ce14-11f1-be11-00ffd09b65ea",
+  "newSchema": true,
+  "newScopedAccount": true,
+  "existingDataDeleted": false,
+  "exitCode": 0
+}

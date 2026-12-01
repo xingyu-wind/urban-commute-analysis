@@ -7,7 +7,6 @@ import { supportsAnalysis } from '../api/availability'
 import { useOverview } from './useOverview'
 import { number, observationText, profileOption, weekday } from './commuteProfile'
 use([MarkAreaComponent])
-const props = withDefaults(defineProps<{ embedded?: boolean }>(), { embedded: false })
 const { cities, cityId, datasetId, from, to, city, datasets, dataset, metrics, items, observed, summary,
   catalogBusy, busy, problem, chooseCity, chooseDataset, load, refresh } = useOverview()
 const option = computed(() => profileOption(items.value))
@@ -17,15 +16,15 @@ const timestamp = (value: string | null | undefined) => value ? value.replace('T
 </script>
 
 <template>
-  <div class="commute-c" :class="{ embedded: props.embedded }">
-    <aside v-if="!embedded" class="c-navigation">
+  <div class="commute-c">
+    <aside class="c-navigation">
       <a class="c-brand" href="#overview"><svg viewBox="0 0 30 32" aria-hidden="true"><path d="M3 30V8l12-6 12 6v22M10 30V14l5-3 5 3v16M15 20v5" /></svg><span>城市通勤<small>交通分析及预测</small></span></a>
       <nav aria-label="主要功能"><a href="#preview-c" aria-current="page">总览首页</a><a href="#traffic">交通分析</a><a href="#prediction">智能预测</a><a href="#management">数据管理</a><a href="#screen">全屏大屏</a></nav>
       <div class="c-preview-tools"><span>设计预览</span><a href="#preview-a">A</a><a href="#preview-b">B</a><a href="#preview-c" aria-current="page">C</a><a href="#overview">原版</a></div>
     </aside>
-    <component :is="embedded ? 'section' : 'main'" class="c-main">
-      <header v-if="!embedded" class="c-heading"><div><h1>{{ city?.name ?? '城市交通总览' }}</h1><p>城市级交通观测</p></div><span v-if="dataset" class="c-source">{{ source }}</span></header>
-      <form v-if="!embedded" class="c-filters" aria-label="分析条件" @submit.prevent="refresh">
+    <main class="c-main">
+      <header class="c-heading"><div><h1>{{ city?.name ?? '城市交通总览' }}</h1><p>城市级交通观测</p></div><span v-if="dataset" class="c-source">{{ source }}</span></header>
+      <form class="c-filters" aria-label="分析条件" @submit.prevent="refresh">
         <span class="c-period-label">分析时段 <small>UTC</small></span>
         <label><span>起始日期</span><input v-model="from" aria-label="起始日期" type="date" required :disabled="catalogBusy || !dataset" @change="load"></label>
         <span class="c-range-dash" aria-hidden="true">—</span>
@@ -54,14 +53,12 @@ const timestamp = (value: string | null | undefined) => value ? value.replace('T
       </template>
       <section class="c-next" aria-label="下一步操作"><a class="c-analysis-link" href="#traffic">查看交通分析 <span aria-hidden="true">↗</span></a><a href="#prediction">查看智能预测</a><a href="#management">管理城市数据</a><p v-if="dataset?.predictionAvailable">预测依据已发布模型，数据截止 {{ dataset.predictionCutoff?.slice(0, 10) }} UTC（不含）。</p></section>
       <section v-if="dataset" class="c-provenance" aria-label="数据来源"><p>来源：{{ source }}<span v-if="metrics?.dataAsOf"> · 窗口数据截止 <time data-testid="data-as-of">{{ timestamp(metrics.dataAsOf) }} UTC</time></span></p><details><summary>数据范围与逐日数值</summary><div class="c-data-content"><p>数据集：{{ dataset.datasetId }} / {{ dataset.sourceType }}</p><p>城市观测覆盖：{{ timestamp(dataset.levels.CITY.firstObservedAt) }} 至 {{ timestamp(dataset.levels.CITY.lastObservedAt) }} UTC。</p><p>区域观测 {{ dataset.levels.REGION.sampleCount }} 条，道路观测 {{ dataset.levels.ROAD.sampleCount }} 条。城市均值不代表单条道路。</p><p>{{ dataset.sourceType === 'synthetic_test' ? '原创合成数据仅用于演示，不能据此判断真实城市交通或预测准确率。' : '来源及许可为数据库登记信息，不代表外部授权已核实。' }}</p><div v-if="summary" class="c-table-scroll" tabindex="0"><table><thead><tr><th>日期 UTC</th><th>星期</th><th>速度 km/h</th><th>拥堵 / 10</th><th>观测 / 条</th></tr></thead><tbody><tr v-for="row in items" :key="row.bucket"><td>{{ row.bucket.slice(0, 10) }}</td><td>{{ weekday(row.bucket).label }}</td><td>{{ number(row.metrics.avgSpeedKmh) }}</td><td>{{ number(row.metrics.congestionIndex) }}</td><td>{{ row.metrics.sampleCount }}</td></tr></tbody></table></div></div></details></section>
-    </component>
+    </main>
   </div>
 </template>
 
 <style scoped>
 .commute-c { --c-ink:#20383e; --c-muted:#53696d; --c-green:#176b6b; --c-line:#d4dfdc; display:grid; grid-template-columns:196px minmax(0,1fr); min-height:100vh; background:#f3f6f5; color:var(--c-ink); font:16px/1.6 "Microsoft YaHei","PingFang SC","Segoe UI",sans-serif; font-variant-numeric:tabular-nums; }
-.commute-c.embedded { display:block; min-height:0; background:transparent; }
-.embedded .c-main { padding:0; max-width:none; }
 .commute-c * { box-sizing:border-box; }
 .commute-c a { text-decoration:none; color:inherit; }
 .commute-c h1,.commute-c h2,.commute-c p { margin:0; letter-spacing:normal; }

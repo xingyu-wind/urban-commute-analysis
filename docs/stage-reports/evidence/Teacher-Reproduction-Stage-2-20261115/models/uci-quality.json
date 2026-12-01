@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "rawRows": 48204,
+  "uniqueHours": 40575,
+  "duplicateWeatherRows": 7629,
+  "conflictingHours": 0,
+  "zeroVolumeHours": 2,
+  "missingHours": 11976,
+  "completeDays": 1214,
+  "incompleteDays": 646,
+  "selectedDays": 79,
+  "selectedFrom": "2017-04-14",
+  "selectedTo": "2017-07-01",
+  "rawZipSha256": "b99aeabcbd6cc86f642da3a79d90883425798f58abd3b3302da2fa19dda73768",
+  "selectedSeriesSha256": "c64a6dcc633f13bbf176920ab2816147e19b0111633a4f61449a57a02b30f463",
+  "policy": "source local civil hour labels; equal weather duplicates counted once, zero retained; no interpolation; sum 24 distinct hours and use longest consecutive segment"
+}

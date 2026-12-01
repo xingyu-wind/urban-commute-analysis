@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "action": "disable-exact-failed-browser-account",
+  "username": "browser_23cb86ebd3",
+  "createdAt": "2026-11-16 00:15:54.267000",
+  "failedRunSha256": "ae0702272a46d9ad6582efd094f167a69b80fbfcc711f55287d76030f7988de7",
+  "selection": "exact USER_CREATE audit in the 30 second failed-run interval; one result; matching reader role and test display name",
+  "auditRetained": true
+}

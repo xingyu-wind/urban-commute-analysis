@@ -1,0 +1,84 @@
+[
+  {
+    "path": "frontend/outputs/teacher-stage1-browser-initial/browser.json",
+    "sha256": "ba4b2eaf09a19b332c354f647d838a841f2f8c62dbe37c164944cc9cc23db7ae",
+    "passed": false,
+    "completedChecks": [
+      "Reference source selected; actual daily and regional analyses rendered",
+      "Chicago local hourly/weekend charts rendered"
+    ],
+    "reasonAndFix": "Test attempted to click a road moved outside view by map zoom; reset before click.",
+    "exitCode": 1
+  },
+  {
+    "path": "frontend/outputs/teacher-stage1-browser-v3/browser.json",
+    "sha256": "d668eb700987861825a8c7d205df424a07a1abb9b9d1da44016479b66832bbb1",
+    "passed": false,
+    "completedChecks": [
+      "Reference source selected; actual daily and regional analyses rendered",
+      "Chicago local hourly/weekend charts rendered",
+      "Actual road geometry; map zoom and road selection",
+      "Seven recursive predictions and all candidate metrics visible"
+    ],
+    "reasonAndFix": "Test attempted hidden sidebar navigation in screen mode; return-to-analysis first.",
+    "exitCode": 1
+  },
+  {
+    "path": "frontend/outputs/teacher-stage1-browser-hive-final/browser.json",
+    "sha256": "3012c925c8a014bfd51a38f4e77d479e50bebf4895bdd06269df29549550b612",
+    "passed": false,
+    "completedChecks": [
+      "Reference source selected; actual daily and regional analyses rendered"
+    ],
+    "reasonAndFix": "Real warehouse API returned 500; backend corrected ordering of large JSON result.",
+    "exitCode": 1
+  },
+  {
+    "path": "frontend/outputs/teacher-stage1-browser-complete-v2/browser.json",
+    "sha256": "6b5d4a5be951be37b9c8745caf0f793ed9ab3ad61f5d7e4f72caf1d16cf8e815",
+    "passed": false,
+    "completedChecks": [
+      "Reference source selected; actual daily and regional analyses rendered",
+      "Actual published Hive daily rows shown in a dedicated warehouse panel",
+      "Chicago local hourly/weekend charts rendered",
+      "Actual road geometry; map zoom and road selection",
+      "Seven recursive predictions and all candidate metrics visible"
+    ],
+    "reasonAndFix": "Exact accessible name of prediction scope included option texts; explicit aria-label added.",
+    "exitCode": 1
+  },
+  {
+    "path": "frontend/outputs/teacher-stage1-browser-complete-v3/browser.json",
+    "sha256": "ae0702272a46d9ad6582efd094f167a69b80fbfcc711f55287d76030f7988de7",
+    "passed": false,
+    "completedChecks": [
+      "Reference source selected; actual daily and regional analyses rendered",
+      "Actual published Hive daily rows shown in a dedicated warehouse panel",
+      "Chicago local hourly/weekend charts rendered",
+      "Actual road geometry; map zoom and road selection",
+      "Seven recursive predictions and all candidate metrics visible",
+      "Shared source survives navigation/reload; fullscreen enter/exit; management to analysis; 390px layout",
+      "Browser starts fixed cached-source cleaning and MySQL synchronization; durable task succeeds with actual quality counts",
+      "Browser submits Chicago region 2 RF/XGBoost task and waits for actual seven-day publication"
+    ],
+    "reasonAndFix": "File input and submit button share button role; verifier now selects actual upload button.",
+    "exitCode": 1
+  },
+  {
+    "path": "frontend/outputs/teacher-stage1-browser-complete-v3/browser.json",
+    "sha256": "ae0702272a46d9ad6582efd094f167a69b80fbfcc711f55287d76030f7988de7",
+    "passed": false,
+    "exitCode": 1,
+    "completedChecks": [
+      "Reference source selected; actual daily and regional analyses rendered",
+      "Actual published Hive daily rows shown in a dedicated warehouse panel",
+      "Chicago local hourly/weekend charts rendered",
+      "Actual road geometry; map zoom and road selection",
+      "Seven recursive predictions and all candidate metrics visible",
+      "Shared source survives navigation/reload; fullscreen enter/exit; management to analysis; 390px layout",
+      "Browser starts fixed cached-source cleaning and MySQL synchronization; durable task succeeds with actual quality counts",
+      "Browser submits Chicago region 2 RF/XGBoost task and waits for actual seven-day publication"
+    ],
+    "reasonAndFix": "Avatar verifier matched both file input and actual button; select actual upload button; failed-run reader disabled by exact audit identity."
+  }
+]

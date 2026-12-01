@@ -1,0 +1,102 @@
+[
+  {
+    "id": 133386917793,
+    "run_id": 43892430829,
+    "workflow_name": "Teacher private-input real HDFS Hive evidence",
+    "head_branch": "codex/teacher-hive-private-20261116150329",
+    "run_url": "https://api.github.com/repos/xingyu-wind/urban-commute-analysis/actions/runs/43892430829",
+    "run_attempt": 1,
+    "node_id": "CR_kwDOVLtJ288AAAAfDnrXoQ",
+    "head_sha": "1a884d91e3ff5d12e2a8a3723f03e6e9f0a77625",
+    "url": "https://api.github.com/repos/xingyu-wind/urban-commute-analysis/actions/jobs/133386917793",
+    "html_url": "https://github.com/xingyu-wind/urban-commute-analysis/actions/runs/43892430829/job/133386917793",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-11-16T15:04:20Z",
+    "started_at": "2026-11-16T15:04:23Z",
+    "completed_at": "2026-11-16T15:05:57Z",
+    "name": "real-private-hive",
+    "steps": [
+      {
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 1,
+        "started_at": "2026-11-16T15:04:24Z",
+        "completed_at": "2026-11-16T15:04:28Z"
+      },
+      {
+        "name": "Run actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 2,
+        "started_at": "2026-11-16T15:04:28Z",
+        "completed_at": "2026-11-16T15:04:34Z"
+      },
+      {
+        "name": "Receive private numeric traffic input without logging rows",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 3,
+        "started_at": "2026-11-16T15:04:34Z",
+        "completed_at": "2026-11-16T15:04:35Z"
+      },
+      {
+        "name": "Execute actual isolated HDFS and Hive",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 4,
+        "started_at": "2026-11-16T15:04:35Z",
+        "completed_at": "2026-11-16T15:05:52Z"
+      },
+      {
+        "name": "Independent source-row reconciliation",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 5,
+        "started_at": "2026-11-16T15:05:52Z",
+        "completed_at": "2026-11-16T15:05:52Z"
+      },
+      {
+        "name": "Persist only roundtrip SHA and remove private row files",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 6,
+        "started_at": "2026-11-16T15:05:52Z",
+        "completed_at": "2026-11-16T15:05:52Z"
+      },
+      {
+        "name": "Preserve aggregate execution evidence",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 7,
+        "started_at": "2026-11-16T15:05:52Z",
+        "completed_at": "2026-11-16T15:05:55Z"
+      },
+      {
+        "name": "Post Run actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 14,
+        "started_at": "2026-11-16T15:05:55Z",
+        "completed_at": "2026-11-16T15:05:55Z"
+      },
+      {
+        "name": "Complete job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 15,
+        "started_at": "2026-11-16T15:05:55Z",
+        "completed_at": "2026-11-16T15:05:55Z"
+      }
+    ],
+    "check_run_url": "https://api.github.com/repos/xingyu-wind/urban-commute-analysis/check-runs/133386917793",
+    "labels": [
+      "ubuntu-24.04"
+    ],
+    "runner_id": 1000000130,
+    "runner_name": "GitHub Actions 1000000130",
+    "runner_group_id": 0,
+    "runner_group_name": "GitHub Actions"
+  }
+]

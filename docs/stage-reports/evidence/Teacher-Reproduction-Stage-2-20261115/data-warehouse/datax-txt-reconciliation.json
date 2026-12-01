@@ -1,0 +1,41 @@
+{
+  "engine": "Alibaba DataX 202309 official distribution",
+  "exitCode": 0,
+  "inputSha256": "ebb5f1361d0d525445908fd4e36dc21aa936cc9c41fd8ed9117f80ee9be79303",
+  "sourceTsvSha256": "78259fe42b740c41a7cefab6b96a09847906663d471e2e1e680097899aedb34f",
+  "inputRows": 81213,
+  "outputRows": 81213,
+  "allRowsEqual": true,
+  "fields": [
+    "id",
+    "datasetId",
+    "cityId",
+    "targetType",
+    "targetId",
+    "localDate",
+    "observedAt",
+    "speedKmh",
+    "congestionIndex",
+    "volume",
+    "lengthKm",
+    "sampleCount"
+  ],
+  "runtimeCommand": [
+    "java",
+    "-Xms256m",
+    "-Xmx512m",
+    "-Dfile.encoding=UTF-8",
+    "-Ddatax.home=D:\\WindXingyu\\Code\\urban-commute-analysis\\data\\private\\teacher-tools\\datax",
+    "-Dlogback.configurationFile=D:\\WindXingyu\\Code\\urban-commute-analysis\\data\\private\\teacher-tools\\datax\\conf\\logback.xml",
+    "-classpath",
+    "D:\\WindXingyu\\Code\\urban-commute-analysis\\data\\private\\teacher-tools\\datax\\lib\\*",
+    "com.alibaba.datax.core.Engine",
+    "-mode",
+    "standalone",
+    "-jobid",
+    "-1",
+    "-job",
+    "D:\\WindXingyu\\Code\\urban-commute-analysis\\data\\private\\teacher-stage2\\datax-txt-run1\\job.json"
+  ],
+  "scope": "normalized TSV \u2192 DataX reader/channel/writer \u2192 TSV archive; not Hive or MySQL execution"
+}

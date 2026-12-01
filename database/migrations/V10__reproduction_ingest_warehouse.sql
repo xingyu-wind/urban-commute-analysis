@@ -1,0 +1,20 @@
+CREATE TABLE reproduction_ingest_task (
+ id CHAR(36) PRIMARY KEY,
+ status VARCHAR(16) NOT NULL,
+ active_scope VARCHAR(32) UNIQUE,
+ actor VARCHAR(64) NOT NULL,
+ result JSON NULL,
+ error_code VARCHAR(48) NULL,
+ created_at DATETIME(3) NOT NULL DEFAULT (UTC_TIMESTAMP(3)),
+ updated_at DATETIME(3) NOT NULL DEFAULT (UTC_TIMESTAMP(3)),
+ CHECK(status IN ('WAITING','RUNNING','SUCCEEDED','FAILED'))
+) ENGINE=InnoDB;
+CREATE TABLE reproduction_warehouse_release (
+ id VARCHAR(96) PRIMARY KEY,
+ input_sha256 CHAR(64) NOT NULL,
+ status VARCHAR(16) NOT NULL,
+ manifest JSON NOT NULL,
+ result JSON NOT NULL,
+ created_at DATETIME(3) NOT NULL DEFAULT (UTC_TIMESTAMP(3)),
+ CHECK(status IN ('PUBLISHED','FAILED'))
+) ENGINE=InnoDB;

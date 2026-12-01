@@ -1,0 +1,105 @@
+{
+  "files": {
+    "account-profile.png": {
+      "bytes": 145291,
+      "sha256": "5522a5f31fae4729b42bdd8a1090e79ead88cf55685994fbf6d93a5bcdcfd49a"
+    },
+    "browser-region-training.png": {
+      "bytes": 114848,
+      "sha256": "945eb387503ced62fd8da3cb3fa1abf30bcff697c7ef02a0438f479f2b4fb201"
+    },
+    "browser-retry.json": {
+      "bytes": 572,
+      "sha256": "6c8655f053108f9f34edcbd4fa7332d2137372a3790d247552902f89b8d0ceb3"
+    },
+    "candidate-readonly-browser.json": {
+      "bytes": 16416,
+      "sha256": "a9725b3e500b975b5b3ad41b0b1d72fb2f97fec8cac98ce413271434bfc04ac0"
+    },
+    "candidate-region8-road-linkage.png": {
+      "bytes": 13188,
+      "sha256": "f2c433e938b241c573a1bf8b91313843446e501a96ddb39e524c916bbbb85b7a"
+    },
+    "candidate-screen.png": {
+      "bytes": 286696,
+      "sha256": "363cd7c5b4e4bbffc2d0d181d4f07e44ce337812f62a24f7d4bb0cab62e35db9"
+    },
+    "chicago-region-forecast.png": {
+      "bytes": 115841,
+      "sha256": "cd022ea1f6299f17021c162068a014e859b904810dcd4f413e0df1d724157a55"
+    },
+    "complete-browser.json": {
+      "bytes": 21154,
+      "sha256": "e635e5e2759520de3ee328b02dc2614e8d5432f894936ac520feced002367025"
+    },
+    "data-sync.png": {
+      "bytes": 141057,
+      "sha256": "dee9dec3546634472b969473eebf34aff5b7066e5a6c8c81f1ee00320e094f8f"
+    },
+    "failed-before-retry.png": {
+      "bytes": 4424,
+      "sha256": "8f710b53183d25fbceb675c5eaba3daf04c7406aba058dc9171dc7993b41c9aa"
+    },
+    "frontend-checks.json": {
+      "bytes": 3481,
+      "sha256": "9aa162d1a61e262cfae6ddd512edfb28ac65abef911112c3b9f7a642f9654605"
+    },
+    "hive-results.png": {
+      "bytes": 32189,
+      "sha256": "1fc8d106eed21b5dd3a367643f2a018f9eb9bfa7ae673ffd77d38248ebf075b3"
+    },
+    "readonly-browser.json": {
+      "bytes": 16416,
+      "sha256": "fe4e080f462c2b45f2b5fdcb1354d132c9110fe96f14cd8ff24545102ace7c74"
+    },
+    "reference-1366.png": {
+      "bytes": 263289,
+      "sha256": "678f8609332f7933d9c083c6d42df26b309e24d267d027a8d235952a17c3a881"
+    },
+    "reference-1920.png": {
+      "bytes": 282830,
+      "sha256": "19627d37a3d29254d039938e5f5aea87433f8e2cd64cef22473c41e501ecf0c4"
+    },
+    "reference-forecast.png": {
+      "bytes": 107971,
+      "sha256": "25bfdb3af316e894a7afa7eea9c02409dbe3d12e0d046907fd2d03f228a58f17"
+    },
+    "reference-mobile.png": {
+      "bytes": 224892,
+      "sha256": "d92a6dbfee778e9280e0c903cbfcb885b9616967d4b8170e845c4ac9bc80e8a4"
+    },
+    "reference-unknown-length.png": {
+      "bytes": 22853,
+      "sha256": "e526818fdbbdb3508c596970ae71524d3871f06429df5a5fffd9748bd7fd1424"
+    },
+    "region8-road-linkage.png": {
+      "bytes": 13188,
+      "sha256": "f2c433e938b241c573a1bf8b91313843446e501a96ddb39e524c916bbbb85b7a"
+    },
+    "retry-success.png": {
+      "bytes": 109510,
+      "sha256": "479cdc8aae84fb13ee9a35926859cd6aadfe4d89ded5f144ebdda9c29807a9ca"
+    },
+    "road-map.png": {
+      "bytes": 241178,
+      "sha256": "95ab190434f00bf6d7ee717bef9b9223a22a9a80e1f2bc5dfcac9403a91efdd9"
+    },
+    "screen.png": {
+      "bytes": 286696,
+      "sha256": "363cd7c5b4e4bbffc2d0d181d4f07e44ce337812f62a24f7d4bb0cab62e35db9"
+    },
+    "upload-quality-import.png": {
+      "bytes": 17369,
+      "sha256": "598790c8555a9ab76be99293a2d95c2565f229fa3d93c19b08cdc4208bf0fcdc"
+    }
+  },
+  "sourceHashes": {
+    "App.vue": "b4252b50f564f883405e9c20d77c0a6032f0edf4ecf845f19f62474489262a1c",
+    "reproductionSelection.ts": "8f5a39cb1db0997ec224de1850b506e1f0f551da1bb4df7a6e37e3bf0e236e17",
+    "components/TeacherWorkbench.vue": "28edfe6f09c332dc93d5c789df5b2270335c03a43de3b2a673b2f540a7e69c3b",
+    "components/ReproductionRecords.vue": "63f2c323e7be37edc69754ead01216c051c20a613e9ac05be7c479f6eb7eeb63",
+    "components/AccountPanel.vue": "336bec5304ed3001afa826b68451193d3e142cb1ed197ec93332806de666ef0c",
+    "api/reproduction.ts": "fd353fd0dc02200df9c0a5d5b2741b24c213ff2ac8f1fd3a755575f4ebc1e79d"
+  },
+  "allBrowserProofsPass": true
+}

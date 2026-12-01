@@ -40,14 +40,14 @@ onUnmounted(() => { disposed = true; identityGeneration++; clearInterval(timer);
 </script>
 <template>
   <div class="forecast-task">
-    <p class="forecast-requirement">使用至少365个连续UTC日、每日四时段的实际入库观测进行训练与评估。</p>
-    <p v-if="hasRelease && (busy || ['WAITING','RUNNING','FAILED'].includes(task?.status))" class="retained-release" role="status">下方是上一次成功发布的结果，不是本次新结果；本次成功后自动更新。</p>
+
+    <p v-if="hasRelease && (busy || ['WAITING','RUNNING','FAILED'].includes(task?.status))" class="retained-release" role="status">正在更新预测，下方显示上次结果。</p>
     <button class="primary-action" v-if="role === 'ADMIN'" :disabled="busy || ['WAITING','RUNNING'].includes(task?.status)" @click="start()">{{ busy ? '正在检查历史…' : '生成七日预测' }}</button>
     <p v-else>{{ role === 'READER' ? '只读账号可查看任务与预测，无权发起训练。' : '发起训练请先在数据管理页登录管理员，再返回本页。' }}</p>
     <div v-if="task" data-testid="forecast-task-status" role="status">
       <p>{{ labels[task.status] }}</p>
-      <p v-if="task.error_code">{{ ({ SERVER_RESTARTED: '服务在任务结束前停止，请重试；已发布结果保留。', WORKER_UNAVAILABLE: '训练进程异常退出，请重试并查看服务日志。', WORKER_TIMEOUT: '训练超过30分钟，进程已终止，可重试。', ADAPTER_REJECTED: '模型或发布校验未通过，请核对输入与运行环境。', QUEUE_FULL: '等待队列已满，请稍后重试。', TRAINING_FAILED: '后台任务执行失败，请检查运行日志。' } as Record<string,string>)[task.error_code] ?? task.error_code }}（任务失败不会替换当前成功发布）</p>
-      <p v-if="task.result">实际训练及重算发布耗时 {{ task.result.elapsedSeconds }} 秒 · 模型 {{ task.result.model }}</p>
+      <p v-if="task.error_code">{{ ({ SERVER_RESTARTED: '服务在任务结束前停止，请重试；已发布结果保留。', WORKER_UNAVAILABLE: '训练进程异常退出，请重试并查看服务日志。', WORKER_TIMEOUT: '训练超过30分钟，进程已终止，可重试。', ADAPTER_REJECTED: '模型或发布校验未通过，请核对输入与运行环境。', QUEUE_FULL: '等待队列已满，请稍后重试。', TRAINING_FAILED: '后台任务执行失败，请检查运行日志。' } as Record<string,string>)[task.error_code] ?? task.error_code }}</p>
+      <p v-if="task.result">训练耗时 {{ task.result.elapsedSeconds }} 秒 · 模型 {{ task.result.model }}</p>
       <details><summary>本次任务与上传追溯</summary><p>任务编号 {{ task.id }}</p><p>城市 {{ task.city_id }} · 数据集 {{ task.dataset_id }}</p><p>上传编号 {{ task.import_ids?.join('、') }}</p><p>操作者 {{ task.operated_by }} · 更新时间 {{ task.updated_at }}</p><p v-if="task.result">发布任务 {{ task.result.publication.jobId }} · 数据截止 {{ task.result.dataCutoff }}</p>
         <div v-if="task.events?.length" data-testid="forecast-events"><p>执行记录（UTC，最近100条；重试后保留先前失败原因）</p><ul><li v-for="(event, i) in task.events" :key="i">{{ event.occurredAt }} · {{ event.actor }} · {{ event.action }} · {{ event.outcome }}</li></ul></div>
         <p v-else>该历史任务尚无本次版本新增的执行记录。</p>

@@ -1,0 +1,51 @@
+{
+  "case" : "inflight-logout",
+  "httpStatus" : 200,
+  "responseRequestId" : "a24aa122-30ed-410d-a9c2-7911d03d83b2",
+  "events" : [ {
+    "order" : 1,
+    "event" : "login_completed",
+    "dynamicRequestActor" : "race-admin-a"
+  }, {
+    "order" : 2,
+    "event" : "upload_service_enter",
+    "dynamicRequestActor" : "race-admin-a",
+    "requestId" : "a24aa122-30ed-410d-a9c2-7911d03d83b2"
+  }, {
+    "order" : 3,
+    "event" : "parser_enter_blocked",
+    "dynamicRequestActor" : "race-admin-a",
+    "requestId" : "a24aa122-30ed-410d-a9c2-7911d03d83b2"
+  }, {
+    "order" : 4,
+    "event" : "logout_completed",
+    "dynamicRequestActor" : null
+  }, {
+    "order" : 5,
+    "event" : "parser_released",
+    "dynamicRequestActor" : null,
+    "requestId" : "a24aa122-30ed-410d-a9c2-7911d03d83b2"
+  }, {
+    "order" : 6,
+    "event" : "upload_service_leave",
+    "dynamicRequestActor" : null,
+    "requestId" : "a24aa122-30ed-410d-a9c2-7911d03d83b2"
+  } ],
+  "sqlFailures" : [ ],
+  "imports" : [ {
+    "id" : "3a76d743-2cef-49e5-a3a4-8cfe1126d66b",
+    "created_by" : "race-admin-a"
+  }, {
+    "id" : "d512ee4f-32be-438f-9cf6-7a7772c7366b",
+    "created_by" : "race-admin-a"
+  } ],
+  "audit" : [ {
+    "actor" : "race-admin-a",
+    "action" : "UPLOAD",
+    "outcome" : "SUCCESS",
+    "object_id" : "d512ee4f-32be-438f-9cf6-7a7772c7366b",
+    "request_id" : "a24aa122-30ed-410d-a9c2-7911d03d83b2"
+  } ],
+  "privateDirectoryCount" : 2,
+  "multipartFiles" : 0
+}

@@ -1,0 +1,168 @@
+{
+  "sourceHashes": [
+    "b99aeabcbd6cc86f642da3a79d90883425798f58abd3b3302da2fa19dda73768"
+  ],
+  "rawRows": 48204,
+  "uniqueHours": 40575,
+  "duplicateWeatherRows": 7629,
+  "conflictingHours": 0,
+  "zeroVolumeHours": 2,
+  "completeDays": 1214,
+  "incompleteDays": 646,
+  "selectedDays": 79,
+  "selectedFrom": "2017-04-14",
+  "selectedTo": "2017-07-01",
+  "missingLabelPolicy": "no interpolation or replacement, zero observations retained",
+  "timezonePolicy": "source local civil timestamps; no invented UTC offset; 24 unique labels required for daily sum",
+  "hourlyProfile": [
+    {
+      "hour": 0,
+      "value": 844.8543238537435,
+      "sampleCount": 1723
+    },
+    {
+      "hour": 1,
+      "value": 521.3187134502924,
+      "sampleCount": 1710
+    },
+    {
+      "hour": 2,
+      "value": 392.6370064820271,
+      "sampleCount": 1697
+    },
+    {
+      "hour": 3,
+      "value": 373.21030557219893,
+      "sampleCount": 1669
+    },
+    {
+      "hour": 4,
+      "value": 701.3176746917205,
+      "sampleCount": 1703
+    },
+    {
+      "hour": 5,
+      "value": 2103.66706231454,
+      "sampleCount": 1685
+    },
+    {
+      "hour": 6,
+      "value": 4172.058229352347,
+      "sampleCount": 1683
+    },
+    {
+      "hour": 7,
+      "value": 4769.831339712919,
+      "sampleCount": 1672
+    },
+    {
+      "hour": 8,
+      "value": 4593.599763173475,
+      "sampleCount": 1689
+    },
+    {
+      "hour": 9,
+      "value": 4394.778523489933,
+      "sampleCount": 1639
+    },
+    {
+      "hour": 10,
+      "value": 4204.876832844575,
+      "sampleCount": 1705
+    },
+    {
+      "hour": 11,
+      "value": 4498.458908218357,
+      "sampleCount": 1667
+    },
+    {
+      "hour": 12,
+      "value": 4739.118794326241,
+      "sampleCount": 1692
+    },
+    {
+      "hour": 13,
+      "value": 4741.578003586372,
+      "sampleCount": 1673
+    },
+    {
+      "hour": 14,
+      "value": 4957.022981732469,
+      "sampleCount": 1697
+    },
+    {
+      "hour": 15,
+      "value": 5271.737823211064,
+      "sampleCount": 1663
+    },
+    {
+      "hour": 16,
+      "value": 5708.6145284124195,
+      "sampleCount": 1707
+    },
+    {
+      "hour": 17,
+      "value": 5350.830528846154,
+      "sampleCount": 1664
+    },
+    {
+      "hour": 18,
+      "value": 4306.4673008323425,
+      "sampleCount": 1682
+    },
+    {
+      "hour": 19,
+      "value": 3311.0213903743315,
+      "sampleCount": 1683
+    },
+    {
+      "hour": 20,
+      "value": 2869.703920421299,
+      "sampleCount": 1709
+    },
+    {
+      "hour": 21,
+      "value": 2699.3609154929577,
+      "sampleCount": 1704
+    },
+    {
+      "hour": 22,
+      "value": 2224.418848167539,
+      "sampleCount": 1719
+    },
+    {
+      "hour": 23,
+      "value": 1490.7103448275861,
+      "sampleCount": 1740
+    }
+  ],
+  "weekdayWeekend": [
+    {
+      "period": "weekday",
+      "value": 3557.4404568825703,
+      "sampleCount": 28979
+    },
+    {
+      "period": "weekend",
+      "value": 2623.9285960676093,
+      "sampleCount": 11596
+    }
+  ],
+  "provenance": {
+    "cityId": "minneapolis-i94",
+    "datasetId": "uci-metro-traffic-volume",
+    "taskType": "station_daily_volume",
+    "unit": "vehicles/day",
+    "timezone": "America/Chicago",
+    "sourceType": "official_open_data",
+    "sourceHashes": [
+      "b99aeabcbd6cc86f642da3a79d90883425798f58abd3b3302da2fa19dda73768"
+    ],
+    "sourceUrl": "https://archive.ics.uci.edu/dataset/492/metro+interstate+traffic+volume",
+    "license": "CC BY 4.0",
+    "authors": "John Hogue",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "doi": "10.24432/C5X60B",
+    "aggregation": "deduplicate equal hourly traffic labels across weather rows; sum 24 unique source-local hours only; longest complete daily segment"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "archive": "dist/teacher-reproduction-stage2-source-20261117.zip",
+  "archiveBytes": 31142890,
+  "archiveSha256": "a510ef2767a1667fe944036fb79ac0373a96ed8d9121eac2e618b411d28f378d",
+  "manifestSha256": "fdf277cec72c6d77fe5cb71fdd6f46735175afdd31b282e0fd6c4f7873197ad7",
+  "sourceFiles": 1562,
+  "allArchivedFileHashesVerified": true,
+  "rawDataAndCredentialsIncluded": false,
+  "gitHead": "9e0fce5a2d97992e1330d5f7e192465901646098"
+}

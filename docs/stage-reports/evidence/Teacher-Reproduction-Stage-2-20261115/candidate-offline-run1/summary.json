@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "capturedAt": "2026-11-17T14:30:43.129Z",
+  "base": "http://127.0.0.1:5173",
+  "externalRequestsBlocked": [],
+  "errors": [],
+  "checks": [
+    "Actual built candidate renders local Chicago data, map/hourly analyses and new Hive publication with all external requests blocked",
+    "Seven published prediction points and all eight model metric rows remain available without external network"
+  ],
+  "exitCode": 0,
+  "browser": "157.0.8103.79"
+}

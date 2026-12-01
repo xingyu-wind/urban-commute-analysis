@@ -1,5 +1,7 @@
 # S6 Hadoop / HDFS / Hive 离线数仓
 
+2026-11-16：新增参考与Chicago多指标数仓已实际执行、对账并发布，源码为 `teacher_warehouse.py`、`teacher_publish.py`、`sql/teacher-reproduction.hql`；真实运行与隐私传输步骤见[本阶段数据数仓报告](../docs/stage-reports/Teacher-Reproduction-Data-Warehouse-20261115.md)。新入口支持显式本地容器/CI模式，不伪造CI身份。以下为保留的S6旧契约。
+
 数据链路：S5 成功 ETL 报告 + MySQL 逐条血缘核验 → HDFS → Hive ODS/DWD/DWS/ADS → 独立 Decimal 对账 → MySQL 待发布批次 → 事务切换可见版本 → Java API → Vue 离线比较。
 
 ## 文件与统计口径

@@ -1,6 +1,6 @@
 # 前端模块
 
-正式首页现使用 C，五个业务入口共用 App 框架。`PreviewRoot` 仅保留开发用 `#preview-a/b/c`，正式导航不展示预览。App 提供共享城市、数据集、UTC 日期；`OverviewC embedded` 仅渲染分析内容，不再单独创建数据状态或导航。详见 [正式 C 使用说明](../docs/guides/c-workbench.md)。
+正式入口默认进入交通分析，侧栏保留交通分析、智能预测、数据管理；右上角“进入大屏”替代原大屏导航。`#overview` 兼容替换为 `#traffic` 并保留查询条件。App 管理唯一城市、数据集和 UTC 日期，TrafficDashboard 独立查询并展示合并后的三项指标、日/小时趋势、UTC 周末、观测描述及区域/道路详情。App 使用 `createOverview({statistics:false})` 只管理目录和上下文，避免重复统计请求。`PreviewRoot` 按需加载历史 A/B/C 预览；`OverviewC` 只用于设计预览，嵌入模式和旧注入路径已清理。详见 [正式 C 使用说明](../docs/guides/c-workbench.md)。
 
 当前验收入口：`scripts/run_product_acceptance.py` 在原有 s3_database 隔离机制下启动独立 Java/Vite 并执行真实上传/预测；`frontend/scripts/verify-formal-shell.mjs` 仅对既有演示服务做只读验证。旧界面阶段的文档与截图保留为历史记录，不代表当前 DOM。
 

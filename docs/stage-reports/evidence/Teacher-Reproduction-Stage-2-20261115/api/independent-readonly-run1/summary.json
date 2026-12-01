@@ -1,0 +1,348 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "check": "new-version-catalog-with-correct-counts-and-superseded-sources-hidden",
+      "passed": true,
+      "datasets": 53,
+      "observations": 81213,
+      "correctedSources": 48
+    },
+    {
+      "check": "reference-150-roads-have-unknown-physical-length-and-no-minute-derivation-with-raw-retained",
+      "passed": true,
+      "datasets": 15,
+      "rows": 150
+    },
+    {
+      "check": "global-top20-is-historical-family-only-after-version-suffix",
+      "passed": true,
+      "candidateEntities": 369,
+      "ranked": 20
+    },
+    {
+      "check": "chicago-official-bounds-and-valid-km-minute-mileage-continue-working",
+      "passed": true,
+      "roadRegions": {
+        "127": [
+          "8"
+        ],
+        "129": [
+          "4"
+        ],
+        "133": []
+      },
+      "mileageSlices": 964,
+      "hourBuckets": 24,
+      "weekdayHourBuckets": 48
+    },
+    {
+      "check": "new-corrected-source-hive-publication-matches-live-daily-values",
+      "passed": true,
+      "releaseId": "teacher-stage2-reference-chicago-20261116",
+      "dailyRows": 60
+    },
+    {
+      "check": "four-new-web-model-releases-independent-labels-metrics-selection-and-seven-days",
+      "passed": true,
+      "tasks": [
+        {
+          "datasetId": "REF_68c77e15513256_HISTORY_V2",
+          "targetId": null,
+          "taskId": "cf5b6b2b-7b67-4c5c-81f0-16e340af1c07",
+          "modelVersion": "32bd0a3b79768400d9c8c6751b8747f8509a16b4aa50091a3522335844199f88",
+          "modelName": "random_forest",
+          "metrics": {
+            "r2": 0.14897297827509248,
+            "mae": 0.054326520073676256,
+            "mse": 0.006504360145333842,
+            "rmse": 0.08064961342333789,
+            "sampleCount": 14
+          },
+          "candidateSets": 8,
+          "forecastPoints": 7,
+          "days": 60,
+          "matchingPublishedTaskCount": 1
+        },
+        {
+          "datasetId": "CHICAGO_DAILY_V2",
+          "targetId": null,
+          "taskId": "d0325db9-5421-4488-80a3-c7fee04adc0c",
+          "modelVersion": "928d8d13d258ce3ab3a25faf002ee171316bddfbdefabf8a126824b7718f0056",
+          "modelName": "naive",
+          "metrics": {
+            "r2": -0.06157801766408144,
+            "mae": 0.2891911138461555,
+            "mse": 0.14418504085679043,
+            "rmse": 0.3797170536818046,
+            "sampleCount": 14
+          },
+          "candidateSets": 8,
+          "forecastPoints": 7,
+          "days": 70,
+          "matchingPublishedTaskCount": 1
+        },
+        {
+          "datasetId": "CHICAGO_DAILY_V2",
+          "targetId": "1",
+          "taskId": "a740d86d-57bf-413a-baeb-ca955e749e12",
+          "modelVersion": "281b870b587153bf8c23a9752ec128ca6472a4b83b7d4eb1a57365d313be59c6",
+          "modelName": "xgboost",
+          "metrics": {
+            "r2": -0.44798858660323737,
+            "mae": 0.5881520882288799,
+            "mse": 0.7042587537565239,
+            "rmse": 0.8392012593868791,
+            "sampleCount": 14
+          },
+          "candidateSets": 8,
+          "forecastPoints": 7,
+          "days": 70,
+          "matchingPublishedTaskCount": 1
+        },
+        {
+          "datasetId": "UCI_VOLUME",
+          "targetId": null,
+          "taskId": "986274fa-a6c7-4702-81ba-32d2a24c78ea",
+          "modelVersion": "853682a4dfa66cc949d80de13cd0e04f4cc2e3bba5def68f551e6db9905e4ab2",
+          "modelName": "random_forest",
+          "metrics": {
+            "r2": 0.7502426579543853,
+            "mae": 3699.209262339842,
+            "mse": 25464284.476349022,
+            "rmse": 5046.214866248664,
+            "sampleCount": 14
+          },
+          "candidateSets": 8,
+          "forecastPoints": 7,
+          "days": 79,
+          "matchingPublishedTaskCount": 1
+        }
+      ]
+    },
+    {
+      "check": "superseded-source-old-observations-and-old-model-retained-for-audit",
+      "passed": true,
+      "oldReferenceRows": 600,
+      "oldSuccessfulModels": 1
+    }
+  ],
+  "http": [
+    {
+      "method": "GET",
+      "path": "/health",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/reproduction/catalog",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/reproduction/analysis?datasetId=REF_68c77e15513256_ROADS_V2",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/reproduction/records?datasetId=REF_68c77e15513256_ROADS_V2&kind=ROAD&page=1",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/reproduction/analysis?datasetId=REF_a8027f71a8e38b_ROADS_V2",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/reproduction/records?datasetId=REF_a8027f71a8e38b_ROADS_V2&kind=ROAD&page=1",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/reproduction/analysis?datasetId=REF_d222587118255c_ROADS_V2",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/reproduction/records?datasetId=REF_d222587118255c_ROADS_V2&kind=ROAD&page=1",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/reproduction/analysis?datasetId=REF_0b08dc37d649cf_ROADS_V2",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/reproduction/records?datasetId=REF_0b08dc37d649cf_ROADS_V2&kind=ROAD&page=1",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/reproduction/analysis?datasetId=REF_48afd8d3b92697_ROADS_V2",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/reproduction/records?datasetId=REF_48afd8d3b92697_ROADS_V2&kind=ROAD&page=1",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/reproduction/analysis?datasetId=REF_4906a49adc5c47_ROADS_V2",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/reproduction/records?datasetId=REF_4906a49adc5c47_ROADS_V2&kind=ROAD&page=1",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/reproduction/analysis?datasetId=REF_ea31f4d6d27dd7_ROADS_V2",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/reproduction/records?datasetId=REF_ea31f4d6d27dd7_ROADS_V2&kind=ROAD&page=1",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/reproduction/analysis?datasetId=REF_85da183b0683e5_ROADS_V2",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/reproduction/records?datasetId=REF_85da183b0683e5_ROADS_V2&kind=ROAD&page=1",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/reproduction/analysis?datasetId=REF_65ba77fdcc2708_ROADS_V2",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/reproduction/records?datasetId=REF_65ba77fdcc2708_ROADS_V2&kind=ROAD&page=1",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/reproduction/analysis?datasetId=REF_c690fe6240419c_ROADS_V2",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/reproduction/records?datasetId=REF_c690fe6240419c_ROADS_V2&kind=ROAD&page=1",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/reproduction/analysis?datasetId=REF_1bb5e398643356_ROADS_V2",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/reproduction/records?datasetId=REF_1bb5e398643356_ROADS_V2&kind=ROAD&page=1",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/reproduction/analysis?datasetId=REF_170423a23ba79c_ROADS_V2",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/reproduction/records?datasetId=REF_170423a23ba79c_ROADS_V2&kind=ROAD&page=1",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/reproduction/analysis?datasetId=REF_a66e82e6953383_ROADS_V2",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/reproduction/records?datasetId=REF_a66e82e6953383_ROADS_V2&kind=ROAD&page=1",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/reproduction/analysis?datasetId=REF_28575b2e37b82c_ROADS_V2",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/reproduction/records?datasetId=REF_28575b2e37b82c_ROADS_V2&kind=ROAD&page=1",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/reproduction/analysis?datasetId=REF_e2d11378ac1898_ROADS_V2",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/reproduction/records?datasetId=REF_e2d11378ac1898_ROADS_V2&kind=ROAD&page=1",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/reproduction/analysis?datasetId=REF_68c77e15513256_HISTORY_V2",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/reproduction/records?datasetId=REF_68c77e15513256_HISTORY_V2&kind=HISTORY&page=1",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/reproduction/analysis?datasetId=CHICAGO_DAILY_V2&from=2025-02-01&to=2025-02-07",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/reproduction/warehouse?datasetId=REF_68c77e15513256_HISTORY_V2",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/reproduction/forecast?datasetId=REF_68c77e15513256_HISTORY_V2",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/reproduction/forecast?datasetId=CHICAGO_DAILY_V2",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/reproduction/forecast?datasetId=CHICAGO_DAILY_V2&targetId=1",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/reproduction/forecast?datasetId=UCI_VOLUME",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/reproduction/analysis?datasetId=REF_68c77e15513256_HISTORY",
+      "status": 409
+    }
+  ],
+  "capturedAt": "2026-11-17T14:22:46.586418+00:00",
+  "command": [
+    "teacher_stage2_api_verify.py",
+    "--base",
+    "http://127.0.0.1:8080",
+    "--bundle",
+    "D:\\WindXingyu\\Code\\urban-commute-analysis\\data\\private\\teacher-stage2\\active\\normalized.json"
+  ],
+  "codeSha256": "59b82b83532f97a2b21e282563d1433a90db3693b4573a91541cf5c56e6cfe29",
+  "sourceBundleSha256": "ebb5f1361d0d525445908fd4e36dc21aa936cc9c41fd8ed9117f80ee9be79303",
+  "exitCode": 0
+}

@@ -1,0 +1,46 @@
+{
+  "capturedAt": "2026-11-16T00:24:56.053133+00:00",
+  "build": {
+    "command": "npm.cmd --prefix frontend run build",
+    "exitCode": 0,
+    "typeCheck": true
+  },
+  "tests": {
+    "command": "npm.cmd --prefix frontend test -- --reporter=json --outputFile=outputs/teacher-reproduction-final-tests.json",
+    "exitCode": 0,
+    "total": 136,
+    "passed": 136,
+    "failed": 0
+  },
+  "browser": {
+    "command": "ml/.venv/Scripts/python.exe frontend/scripts/verify-reproduction-local.py --output frontend/outputs/teacher-stage1-browser-complete-v4",
+    "exitCode": 0,
+    "passed": true
+  },
+  "sourceHashes": {
+    "App.vue": "6b943041ac230fcdfc4269c2c4136459e33946a3ad382a5773990206de5ea37f",
+    "components/TeacherWorkbench.vue": "1df309141e54b9a2e42c8f44b9305a6955052c32f350ca4441f7b82fb23b2bd1",
+    "components/ReproductionRecords.vue": "d4631e6fc55e1429614bf087937534be97a83eb35900687bbbcd713474bf235d",
+    "components/AccountPanel.vue": "336bec5304ed3001afa826b68451193d3e142cb1ed197ec93332806de666ef0c",
+    "api/reproduction.ts": "cbc0ad66431b51d8c1fb8d9cafe6ef2b12b6c1b30ae497d748e951bdab4b8427"
+  },
+  "finalReadonlyBrowser": {
+    "command": "node frontend/scripts/verify-reproduction.mjs frontend/outputs/teacher-stage1-browser-readonly-final",
+    "exitCode": 0,
+    "passed": true,
+    "checks": [
+      "Reference source selected; actual daily and regional analyses rendered",
+      "Global same-source slowest 20 regions render and drill into another city dataset",
+      "Actual published Hive daily rows shown in a dedicated warehouse panel",
+      "Chicago local hourly/weekend charts rendered",
+      "Actual road geometry; map zoom and road selection",
+      "Seven recursive predictions and all candidate metrics visible",
+      "Management offers history/region/road/top/trend categories; computed top20 and 60-day trend paginate from actual API",
+      "Shared source survives navigation/reload; fullscreen enter/exit; management to analysis; 390px layout"
+    ],
+    "warehouse": {
+      "releaseId": "teacher-reference-chicago-hive-20261115",
+      "dailyRows": 60
+    }
+  }
+}

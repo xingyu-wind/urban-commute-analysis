@@ -32,26 +32,18 @@ const number = (v: number | null | undefined) => v == null ? '—' : v.toFixed(2
 
 <template>
   <section class="panel warehouse-panel" aria-labelledby="warehouse-title" :aria-busy="busy" data-testid="warehouse-panel">
-    <div class="panel-heading"><span class="panel-number">04</span><h2 id="warehouse-title">Hive 离线分析与比较</h2></div>
-    <p class="panel-description">已发布的离线快照 · UTC 半开窗口 [起始, 结束) · 各层级分别统计，样本数为观测条数。</p>
+    <div class="panel-heading"><h2 id="warehouse-title">Hive 离线分析与比较</h2></div>
+    <p class="panel-description">查看离线统计与历史数据对比</p>
     <form class="warehouse-filter" @submit.prevent="load"><label>数据集（留空使用城市登记）<input v-model="dataset" aria-label="离线数据集" maxlength="64" /></label><button class="refresh-button" :disabled="busy">{{ busy ? '查询中…' : '查询离线结果' }}</button></form>
     <p v-if="error" class="error-message" role="alert">{{ error }}</p>
     <template v-if="result">
-      <p>数据来源：<code>{{ result.meta.sourceType }}</code> · <code>{{ result.meta.datasetId }}</code>。合成测试不代表真实交通采集或通勤人数。</p>
-      <p v-if="!result.data.release" role="status">当前城市及数据集尚无已发布的 Hive 离线结果。</p>
+      <p v-if="!result.data.release" role="status">暂无离线分析结果。</p>
       <template v-else>
-        <details><summary>快照技术详情</summary><dl class="warehouse-provenance">
-          <div><dt>最新发布版本</dt><dd data-testid="warehouse-release">{{ result.data.release.id }} / {{ result.data.release.datasetVersion }}</dd></div>
-          <div><dt>快照统计范围 UTC</dt><dd>{{ result.data.release.from }} → {{ result.data.release.to }}（不含结束）</dd></div>
-          <div><dt>发布时间 UTC</dt><dd>{{ result.data.release.publishedAt }}</dd></div>
-          <div><dt>成功 ETL 批次</dt><dd>{{ result.data.release.batchIds.join('、') }}</dd></div>
-          <div><dt>ADS SHA-256</dt><dd><code>{{ result.data.release.adsSha256 }}</code></dd></div>
-        </dl></details>
         <div class="warehouse-table-scroll"><table class="warehouse-table" data-testid="warehouse-metrics">
           <thead><tr><th>观测层级 / 目标</th><th>样本数</th><th>平均速度 km/h</th><th>拥堵指数 0–10</th><th>观测覆盖 UTC</th></tr></thead>
           <tbody><tr v-for="row in result.data.items" :key="row.targetType + row.targetId"><td>{{ row.targetType }} / {{ row.targetId }}<small v-if="row.roadRegionId">道路目录区域：{{ row.roadRegionId }}</small></td><td>{{ row.sampleCount }}</td><td>{{ number(row.avgSpeedKmh) }}</td><td>{{ number(row.congestionIndex) }}</td><td>{{ row.observedFrom }} → {{ row.observedTo }}</td></tr></tbody>
         </table></div>
-        <p v-if="comparison" data-testid="warehouse-comparison">相同窗口的 MySQL 历史观测统计（CITY）：{{ comparison.sampleCount }} 条，均速 {{ number(comparison.avgSpeedKmh) }} km/h，指数 {{ number(comparison.congestionIndex) }}。离线快照保留发布时结果；后续观测提交可能使两者不同。</p>
+        <p v-if="comparison" data-testid="warehouse-comparison">同期历史统计：{{ comparison.sampleCount }} 条，均速 {{ number(comparison.avgSpeedKmh) }} km/h，指数 {{ number(comparison.congestionIndex) }}。</p>
       </template>
     </template>
   </section>

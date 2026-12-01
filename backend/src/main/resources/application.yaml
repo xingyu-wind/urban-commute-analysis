@@ -38,6 +38,9 @@ server:
     include-stacktrace: never
     include-binding-errors: never
 commute:
+  reproduction:
+    model: ${COMMUTE_REPRODUCTION_MODEL:ml/teacher_forecast.py}
+    root: ${COMMUTE_REPRODUCTION_ROOT:data/private/reproduction-tasks}
   demo-registration:
     enabled: ${COMMUTE_DEMO_REGISTRATION_ENABLED:false}
   operations:

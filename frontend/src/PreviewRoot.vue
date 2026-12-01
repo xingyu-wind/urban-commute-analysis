@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import { computed, onUnmounted, ref } from 'vue'
+import { computed, defineAsyncComponent, onUnmounted, ref } from 'vue'
 import App from './App.vue'
-import OverviewPreview from './preview/OverviewPreview.vue'
-import OverviewC from './preview/OverviewC.vue'
+const OverviewPreview = defineAsyncComponent(() => import('./preview/OverviewPreview.vue'))
+const OverviewC = defineAsyncComponent(() => import('./preview/OverviewC.vue'))
 const hash = ref(location.hash)
 const changed = () => { hash.value = location.hash }
 window.addEventListener('hashchange', changed)

@@ -1,0 +1,24 @@
+{
+  "passed": true,
+  "inputSha256": "ebb5f1361d0d525445908fd4e36dc21aa936cc9c41fd8ed9117f80ee9be79303",
+  "originalBundleSha256": "492a74a23d66763cc3717eb1f02711b391e042f0e061de7ba6e530274eef7832",
+  "datasets": 53,
+  "observations": 81213,
+  "referenceRowsComparedWithOriginal": 9353,
+  "referenceRawAndIndexSpeedCalendarPreserved": true,
+  "unverifiedPhysicalQuantitiesNull": true,
+  "independentlyCheckedRoadObservations": 3662,
+  "boundarySourceSha256": "3767579e0a88a570c5eb56c664f59e94a5aa165822bc762b9600388ee0ea5d58",
+  "membershipMethod": "independent Decimal full-endpoint containment against source official region rectangles",
+  "sevenDayRoadRegions": {
+    "127": [
+      "8"
+    ],
+    "129": [
+      "4"
+    ],
+    "133": []
+  },
+  "unmatchedSegments": 136,
+  "unmatchedPolicy": "no nearest or guessed assignment"
+}

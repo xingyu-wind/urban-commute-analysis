@@ -1,0 +1,160 @@
+{
+  "status": "PASS",
+  "command": [
+    "D:\\WindXingyu\\Code\\urban-commute-analysis\\ml\\.venv\\Scripts\\python.exe",
+    "scripts/teacher_account_verify.py",
+    "--output",
+    "docs/stage-reports/evidence/Teacher-Reproduction-Stage-1-20261115/api/accounts-run1"
+  ],
+  "checks": [
+    {
+      "check": "administrator-create-search-and-reader-access-denial",
+      "passed": true,
+      "temporaryUsername": "stage1verify_63165c910c3c"
+    },
+    {
+      "check": "self-profile-edit-persists-and-CSRF-required",
+      "passed": true
+    },
+    {
+      "check": "avatar-decode-reencode-read-and-invalid-image-rejection",
+      "passed": true,
+      "storedBytes": 69
+    },
+    {
+      "check": "password-change-invalidates-old-session-and-old-password",
+      "passed": true
+    },
+    {
+      "check": "role-changes-enforced-on-existing-session",
+      "passed": true
+    },
+    {
+      "check": "soft-delete-invalidates-session-and-login-with-password-hash-and-audit",
+      "passed": true,
+      "auditEvents": 13
+    },
+    {
+      "check": "local-registration-login-logout-and-cleanup",
+      "passed": true
+    },
+    {
+      "check": "logout-invalidates-session",
+      "passed": true
+    }
+  ],
+  "http": [
+    {
+      "method": "GET",
+      "path": "/api/v1/account/profile",
+      "status": 401
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/users",
+      "status": 401
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/admin/users",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/users?q=stage1verify_63165c910c3c&page=1",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/users",
+      "status": 403
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/operations/reproduction/forecast",
+      "status": 403
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/account/profile",
+      "status": 403
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/account/profile",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/account/profile",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/account/avatar",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/account/avatar",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/account/avatar",
+      "status": 400
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/account/password",
+      "status": 403
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/account/password",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/account/profile",
+      "status": 401
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v1/admin/users/stage1verify_63165c910c3c",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/users",
+      "status": 200
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v1/admin/users/stage1verify_63165c910c3c",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/users",
+      "status": 403
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/admin/users/stage1verify_63165c910c3c",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/account/profile",
+      "status": 401
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/admin/users/stage1register_eaa6f5a43d1d",
+      "status": 200
+    }
+  ],
+  "codeSha256": "d9a79308acbdd7b5c7843ad1f489b8b7f371e20258e8f4d03dd73161069f6140",
+  "exitCode": 0
+}

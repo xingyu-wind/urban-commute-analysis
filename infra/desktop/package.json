@@ -1,7 +1,7 @@
 {
   "name": "urban-commute-desktop",
-  "version": "1.0.0",
-  "description": "城市通勤数据分析及智能预测系统 — 合成数据单机演示版",
+  "version": "1.1.0",
+  "description": "城市交通分析与智能预测 Windows 版",
   "main": "main.cjs",
   "private": true
 }

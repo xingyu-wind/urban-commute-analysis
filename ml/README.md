@@ -1,5 +1,15 @@
 # S7 离线七日拥堵指数预测
 
+老师资料第一阶段新增入口为 `teacher_forecast.py`，与下述旧365日配置独立。它接受业务日序列与明确的城市、数据集、任务、单位和时区身份，使用7日历史特征、末14日验证和末14日独立滚动测试；RF、XGBoost以及两个基线均实际计算，验证选模后才计算测试指标。输出 MSE、RMSE、MAE、R²与样本数，常数真值R²为null，负R²保留。模型不再套用旧0–10裁剪。连续历史最少49日；最后7日未来预测全程递归使用自身输出。
+
+```powershell
+ml/.venv/Scripts/python.exe scripts/teacher_models.py --output data/private/teacher-models-new --train --all
+ml/.venv/Scripts/python.exe scripts/teacher_models_verify.py --root data/private/teacher-models-new --output data/private/teacher-models-new/independent-verification.json
+ml/.venv/Scripts/python.exe ml/teacher_forecast.py --input <业务日序列JSON> --output <新的训练目录>
+```
+
+统一准备器读取现有老师白名单JSON、Chicago官方日聚合与UCI公开缓存，生成15城、29区域及1个流量任务；同小时重复天气流量不重复相加，UCI只对24个唯一小时齐全的日求和并选择最长连续片段。原始数据、清洗逐行数据和模型权重继续留在Git忽略目录，精选四指标与质量证据位于第一阶段交付证据的 `models/`。公开UCI数据作者John Hogue，DOI `10.24432/C5X60B`，许可 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)，本项目进行了小时去重、完整日聚合和连续片段选择。旧模型及旧发布表保持原样。
+
 目标是单城市、单数据集/版本、CITY 日均拥堵指数（0–10），不是车流量、通勤人数或个人 OD。当前可重复演示全部为 `synthetic_test`；合成回测误差不能作为真实交通预测准确率。
 
 `scripts/s7_fixture.py` 固定 seed=20261020，生成 1092 日 / 156 完整周 / 接近三年季节变化的 4368 条观测。必须经过真实 S5 CLI 成功提交，再使用 S6 `snapshot()` 在 repeatable-read 中核验来源配置、原始文件 SHA、成功批次、数据登记版本及完整逐条血缘。没有以本地候选文件直接伪造已发布观测。S7 消费 S6 准入契约，不重复运行或宣称生成了新的 Hive ADS。

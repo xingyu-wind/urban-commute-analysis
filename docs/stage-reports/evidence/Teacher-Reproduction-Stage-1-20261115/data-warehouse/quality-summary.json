@@ -1,0 +1,190 @@
+{
+  "schemaVersion": "teacher-traffic-v1",
+  "datasets": 53,
+  "entities": 1592,
+  "observations": 81213,
+  "normalizedSha256": "492a74a23d66763cc3717eb1f02711b391e042f0e061de7ba6e530274eef7832",
+  "sourceFiles": [
+    {
+      "path": "data/private/teacher-reference-20261115/his_traffic_data.json",
+      "sha256": "f764d7f3a4f7b79d7f58ddcb2acc14d1e7a0644a509d09ae79d680cd845fa824",
+      "bytes": 16834362
+    },
+    {
+      "path": "data/private/teacher-reference-20261115/district_traffic_data.json",
+      "sha256": "1c5e7452d9698148903b5b58485099b36560aa1aa961ddbb2c6b8964862d741d",
+      "bytes": 93544
+    },
+    {
+      "path": "data/private/teacher-reference-20261115/road_traffic_data.json",
+      "sha256": "9f0faa9d32f7c87a0693ad814a33c8d69c95cb6b60a8725dfc9ec58044db3fb7",
+      "bytes": 87708
+    },
+    {
+      "path": "data/private/source-completion-20261115/chicago-region-sample.json",
+      "sha256": "3767579e0a88a570c5eb56c664f59e94a5aa165822bc762b9600388ee0ea5d58",
+      "bytes": 2002313
+    },
+    {
+      "path": "data/private/source-completion-20261115/chicago-region-daily-90d/page-0000.json",
+      "sha256": "ff32c3d075e76556c0e66b2d8913053983d068ea0c4ccd6a94ff79777592aa07",
+      "bytes": 568255
+    },
+    {
+      "path": "data/private/source-completion-20261115/chicago-region-hourly-28d-v2/page-0000.json",
+      "sha256": "b049ed14f0fbf87894d8587c92bf7a2c544b7779c9ff09e10c70e6a9ca50398f",
+      "bytes": 464595
+    },
+    {
+      "path": "data/private/source-completion-20261115/chicago-segment-sample.json",
+      "sha256": "fe7c6e8918fe8910b3653a1e588236d6ab2577707cf4422aab254bd26795d6e4",
+      "bytes": 2915623
+    },
+    {
+      "path": "data/private/source-completion-20261115/chicago-segments-7d/page-0000.json",
+      "sha256": "ed909c4042226c239dad83f08ccfe682c0b18a8c37e25926f53d17e31492f54f",
+      "bytes": 1753175
+    },
+    {
+      "path": "data/private/source-completion-20261115/nyc/recent-2000.json",
+      "sha256": "e10eb7c4bc7474507b4df76bd0a4b514be01298f2a81424dbb6e34912e3d400b",
+      "bytes": 1253101
+    },
+    {
+      "path": "data/private/source-completion-20261115/nyc/link-4362250-20260901-20261101.json",
+      "sha256": "8713c50c258eeb45c66b9a65598f8759b25ddc4992f2b9d03d4e61a1d4904622",
+      "bytes": 2695177
+    },
+    {
+      "path": "data/private/source-review-20261115/uci-metro-traffic-volume.zip",
+      "sha256": "b99aeabcbd6cc86f642da3a79d90883425798f58abd3b3302da2fa19dda73768",
+      "bytes": 405547
+    }
+  ],
+  "quality": {
+    "his_traffic_data": {
+      "input": 9000,
+      "accepted": 9000,
+      "rejected": 0,
+      "quarantinedOptional": {
+        "congest_ratio": 4154,
+        "flow_ratio": 5339
+      }
+    },
+    "district_traffic_data": {
+      "input": 203,
+      "accepted": 203,
+      "rejected": 0,
+      "quarantinedOptional": {}
+    },
+    "road_traffic_data": {
+      "input": 150,
+      "accepted": 150,
+      "rejected": 0,
+      "quarantinedOptional": {}
+    },
+    "CHICAGO_DAILY": {
+      "input": 2552,
+      "accepted": 2552,
+      "rejected": 0
+    },
+    "CHICAGO_HOURLY": {
+      "input": 2016,
+      "accepted": 2016,
+      "rejected": 0
+    },
+    "CHICAGO_REGIONS": {
+      "input": 4176,
+      "accepted": 4176,
+      "rejected": 0
+    },
+    "CHICAGO_ROADS": {
+      "input": 5000,
+      "accepted": 1552,
+      "rejected": 3448,
+      "missingSpeed": 3448
+    },
+    "CHICAGO_ROADS_7D": {
+      "input": 3003,
+      "accepted": 2110,
+      "rejected": 893
+    },
+    "NYC_RECENT": {
+      "input": 2000,
+      "accepted": 2000,
+      "rejected": 0,
+      "duplicate": 0
+    },
+    "NYC_HISTORY": {
+      "input": 16879,
+      "accepted": 16879,
+      "rejected": 0,
+      "duplicate": 0
+    },
+    "UCI_VOLUME": {
+      "input": 48204,
+      "accepted": 40575,
+      "rejected": 0,
+      "duplicate": 7629,
+      "zeroVolume": 2,
+      "conflictingHours": 0,
+      "missingHours": 11976,
+      "note": "Zero counts retained; absent timestamps and DST ambiguous local times are not invented or interpolated."
+    }
+  },
+  "byDataset": {
+    "REF_68c77e15513256_HISTORY": 600,
+    "REF_0b08dc37d649cf_HISTORY": 600,
+    "REF_a8027f71a8e38b_HISTORY": 600,
+    "REF_d222587118255c_HISTORY": 600,
+    "REF_48afd8d3b92697_HISTORY": 600,
+    "REF_4906a49adc5c47_HISTORY": 600,
+    "REF_65ba77fdcc2708_HISTORY": 600,
+    "REF_85da183b0683e5_HISTORY": 600,
+    "REF_ea31f4d6d27dd7_HISTORY": 600,
+    "REF_c690fe6240419c_HISTORY": 600,
+    "REF_1bb5e398643356_HISTORY": 600,
+    "REF_28575b2e37b82c_HISTORY": 600,
+    "REF_170423a23ba79c_HISTORY": 600,
+    "REF_a66e82e6953383_HISTORY": 600,
+    "REF_e2d11378ac1898_HISTORY": 600,
+    "REF_68c77e15513256_REGIONS": 16,
+    "REF_a8027f71a8e38b_REGIONS": 13,
+    "REF_d222587118255c_REGIONS": 20,
+    "REF_0b08dc37d649cf_REGIONS": 8,
+    "REF_48afd8d3b92697_REGIONS": 13,
+    "REF_4906a49adc5c47_REGIONS": 16,
+    "REF_ea31f4d6d27dd7_REGIONS": 37,
+    "REF_85da183b0683e5_REGIONS": 11,
+    "REF_65ba77fdcc2708_REGIONS": 9,
+    "REF_c690fe6240419c_REGIONS": 11,
+    "REF_1bb5e398643356_REGIONS": 9,
+    "REF_170423a23ba79c_REGIONS": 9,
+    "REF_a66e82e6953383_REGIONS": 10,
+    "REF_28575b2e37b82c_REGIONS": 8,
+    "REF_e2d11378ac1898_REGIONS": 13,
+    "REF_68c77e15513256_ROADS": 10,
+    "REF_a8027f71a8e38b_ROADS": 10,
+    "REF_d222587118255c_ROADS": 10,
+    "REF_0b08dc37d649cf_ROADS": 10,
+    "REF_48afd8d3b92697_ROADS": 10,
+    "REF_4906a49adc5c47_ROADS": 10,
+    "REF_ea31f4d6d27dd7_ROADS": 10,
+    "REF_85da183b0683e5_ROADS": 10,
+    "REF_65ba77fdcc2708_ROADS": 10,
+    "REF_c690fe6240419c_ROADS": 10,
+    "REF_1bb5e398643356_ROADS": 10,
+    "REF_170423a23ba79c_ROADS": 10,
+    "REF_a66e82e6953383_ROADS": 10,
+    "REF_28575b2e37b82c_ROADS": 10,
+    "REF_e2d11378ac1898_ROADS": 10,
+    "CHICAGO_DAILY": 2552,
+    "CHICAGO_HOURLY": 2016,
+    "CHICAGO_REGIONS": 4176,
+    "CHICAGO_ROADS": 1552,
+    "CHICAGO_ROADS_7D": 2110,
+    "NYC_RECENT": 2000,
+    "NYC_HISTORY": 16879,
+    "UCI_VOLUME": 40575
+  }
+}

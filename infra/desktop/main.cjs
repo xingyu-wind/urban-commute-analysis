@@ -6,7 +6,7 @@ const payload = path.join(process.resourcesPath, 'payload');
 const testing = process.argv.includes('--acceptance-test');
 const data = testing && process.env.UC_DESKTOP_TEST_ROOT
   ? path.resolve(process.env.UC_DESKTOP_TEST_ROOT)
-  : path.join(process.env.LOCALAPPDATA, 'UrbanCommute', 'DesktopData');
+  : path.join(process.env.LOCALAPPDATA, 'UrbanCommute', 'DesktopData-v1.1');
 // Electron supports appData, not localAppData on all versions.
 fs.mkdirSync(path.join(data, 'browser'), {recursive:true});
 app.setPath('userData', path.join(data, 'browser'));
